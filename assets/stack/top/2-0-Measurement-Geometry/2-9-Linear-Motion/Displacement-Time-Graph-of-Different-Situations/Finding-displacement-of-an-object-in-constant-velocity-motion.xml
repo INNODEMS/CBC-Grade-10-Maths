@@ -5,109 +5,123 @@
       <text>Finding displacement of an object in constant velocity motion</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>
-A car moves in a straight line with constant velocity \( v = {@v@}\,\mathrm{m/s} \) for a total time of \( {@T@}\,\mathrm{s} \).</p>
+      <text><![CDATA[<p>A car moves in a straight line with a constant velocity \( v = {@v@} \text{ m/s} \) for a total time of \( {@T@} \text{ s} \).</p>
 
-<p>
-<b>(a)</b> The graph below shows the displacement–time relationship \( s = {@v@}t \).
-A <span style="color:red;">red dashed vertical line</span> marks the time \( t {@t0@}\,\mathrm{s} \).</p>
+<p><b>(a)</b> The graph below shows the displacement–time relationship \( s = {@v@}t \). A <span style="color:red;">red dashed vertical line</span> marks the time \( t = {@t0@} \text{ s} \).</p>
 
-<p>
-Use the graph to determine the displacement of the car at time \( t = {@t0@}\,\mathrm{s} \). Then drag the <span style="color:green;"><b>green point</b></span> vertically so that it lies on the blue line.</p>
+<p>Use the graph (or the formula) to determine the displacement of the car at time \( t = {@t0@} \text{ s} \). Then slide the <span style="color:green;"><b>green point</b></span> up the red line until it lies exactly on the blue line to visually check your answer.</p>
 
 [[jsxgraph width="550px" height="400px"]]
-var board = JXG.JSXGraph.initBoard(divid, {
-    boundingbox: [-1, {#v#}*{#T#}+5, {#T#}+2, -5],
-    axis: true,
-    showCopyright: false,
-    defaultAxes: {
-        x: { name: 'Displacement (m)', withLabel: true },
-        y: { name: 'Time (s)', withLabel: true }
-    }
-});
+    var v = {#v#};
+    var T = {#T#};
+    var t0 = {#t0#};
+    var maxDisp = v * T;
 
-var v = {#v#};
-var T = {#T#};
-var t0 = {#t0#};
-var maxDisp = v * T;
+    // Dynamic bounding box with panning and zooming strictly disabled
+    var board = JXG.JSXGraph.initBoard(BOARDID, {
+        boundingbox: [-T*0.1, maxDisp*1.15, T*1.1, -maxDisp*0.15],
+        axis: true,
+        showCopyright: false,
+        pan: {enabled: false},
+        zoom: {enabled: false},
+        defaultAxes: {
+            x: { name: 'Time (s)', withLabel: true, label: {position: 'rt', offset: [-25, 15]} },
+            y: { name: 'Displacement (m)', withLabel: true, label: {position: 'rt', offset: [-60, -10]} }
+        }
+    });
 
-// Displacement-time line
-board.create('segment', [[0,0],[T,maxDisp]], {
-    strokeColor: 'blue',
-    strokeWidth: 3
-});
+    // Explicitly add '0' at the origin (Locked)
+    board.create('text', [-T*0.015, -maxDisp*0.02, '0'], {
+        anchorX: 'right', 
+        anchorY: 'top', 
+        fontSize: 14,
+        fixed: true,
+        highlight: false
+    });
 
-// Line label
-board.create('text', [T/2, maxDisp/2, 's = ' + v + 't'], {
-    anchorX: 'middle',
-    color: 'blue'
-});
+    // Displacement-time line (Locked)
+    board.create('segment', [[0,0],[T,maxDisp]], {
+        strokeColor: 'blue',
+        strokeWidth: 3,
+        fixed: true,
+        highlight: false
+    });
 
-// Vertical line at t = t0
-board.create('line', [[t0,0],[t0,maxDisp]], {
-    strokeColor: 'red',
-    dash: 2
-});
+    // Line label (Locked)
+    board.create('text', [T/2, maxDisp/2 + maxDisp*0.05, 's = ' + v + 't'], {
+        anchorX: 'middle',
+        color: 'blue',
+        fixed: true,
+        highlight: false
+    });
 
-// Label for t0
-board.create('text', [t0, -maxDisp*0.08, 't = ' + t0 + ' s'], {
-    anchorX: 'middle',
-    color: 'red'
-});
+    // Vertical red dashed segment at t = t0 (Locked)
+    var redLine = board.create('segment', [[t0,0],[t0,maxDisp]], {
+        strokeColor: 'red',
+        dash: 2,
+        fixed: true,
+        highlight: false
+    });
 
-// Draggable point
-var studentPoint = board.create('point', [t0, 0], {
-    name: '',
-    color: 'green',
-    size: 4
-});
+    // Label for t0 (Locked)
+    board.create('text', [t0, -maxDisp*0.06, 't = ' + t0 + ' s'], {
+        anchorX: 'middle',
+        color: 'red',
+        fixed: true,
+        highlight: false
+    });
 
-// Feedback text
-var feedback = board.create('text', [T/2, maxDisp*0.95,
-    'Drag the green point to find the displacement at t = ' + t0 + ' s'], {
-    anchorX: 'middle',
-    color: 'darkblue'
-});
+    // Glider point (This is the ONLY interactive element)
+    var studentPoint = board.create('glider', [t0, 0, redLine], {
+        name: '',
+        color: 'green',
+        size: 5
+    });
 
-var correctY = v * t0;
+    // Feedback text (Locked)
+    var feedback = board.create('text', [T/2, maxDisp*1.05,
+        'Slide the green point to find the displacement at t = ' + t0 + ' s'], {
+        anchorX: 'middle',
+        color: 'darkblue',
+        fixed: true,
+        highlight: false
+    });
 
-// Interactive feedback
-studentPoint.on('drag', function() {
-    var y = studentPoint.Y();
-    if (Math.abs(y - correctY) < 0.5) {
-        feedback.setText('✓ Correct!  s(' + t0 + ') = ' + correctY + ' m');
-        feedback.setAttribute({color:'green'});
-    } else {
-        feedback.setText('Current displacement: ' + y.toFixed(1) + ' m');
-        feedback.setAttribute({color:'black'});
-    }
-});
+    var correctY = v * t0;
 
-board.create('grid', []);
+    // Interactive feedback
+    studentPoint.on('drag', function() {
+        var y = studentPoint.Y();
+        if (Math.abs(y - correctY) < 0.5) {
+            feedback.setText('✓ Correct!  s(' + t0 + ') = ' + correctY + ' m');
+            feedback.setAttribute({color:'green'});
+        } else {
+            feedback.setText('Current displacement: ' + y.toFixed(1) + ' m');
+            feedback.setAttribute({color:'black'});
+        }
+    });
+
+    board.create('grid', []);
 [[/jsxgraph]]
 
-<p>
-Therefore, the displacement at time \( t = {@t0@}\,\mathrm{s} \) is</p>
-<p>\(s({@t0@}) =\) [[input:ans1]] \(\mathrm{m}\) [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+<p>Therefore, the displacement at time \( t = {@t0@} \text{ s} \) is:</p>
+<p>\(s({@t0@}) =\) [[input:ans1]] <b>m</b> [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
-      <text><![CDATA[<h3>Worked solution</h3>
+      <text><![CDATA[<h3>Worked Solution</h3>
 
 <p>For motion with constant velocity, the displacement increases linearly with time.</p>
+<p>The formula for displacement is:</p>
 
-<p>The displacement is given by:</p>
+<p>
+\[ \begin{aligned}
+s(t) &= v \times t \\
+&= {@v@} \times {@t0@} \\
+&= {@ta@} \text{ m}
+\end{aligned} \]
+</p>
 
-\[s(t) = v \times t\]
-
-<p>In this question:</p>
-
-\[v = {@v@}\,\text{m/s}, \quad t_0 = {@t0@}\,\text{s}\]
-
-<p>Therefore:</p>
-
-\[s({@t0@}) = {@v@} \times {@t0@} = {@ta@}\,\text{m}\]
-
-<p>On the displacement–time graph, this corresponds to reading the vertical value of the straight line at time \(t_0\) and displacement {@ta@}</p>]]></text>
+<p>On the displacement–time graph, this corresponds to finding the time \(t = {@t0@} \text{ s}\) on the horizontal axis, moving vertically to the blue line, and reading the corresponding displacement value on the vertical axis.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -122,22 +136,18 @@ v : rand(7) + 3;          /* velocity between 3 and 9 m/s */
 T : rand(6) + 6;          /* total time between 6 and 11 s */
 t0 : rand(T-2) + 2;       /* query time strictly inside interval */
 
-/* Displacement function */
-s(t) := v*t;
+/* Teacher's exact answer */
+ta_exact : v * t0;
+ta : float(ta_exact);
 
-/* Teacher's answer */
-ta : s(t0);
-
-</text>
+/* Common mistakes */
+mistake_divide : float(v / t0);</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@ta@}</p>
-<p>{@v@}</p>
-<p>{@T@}</p>
-<p>{@t0@}</p>]]></text>
+      <text><![CDATA[<p>v: {@v@}, T: {@T@}, t0: {@t0@}, Disp: {@ta@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -168,14 +178,14 @@ ta : s(t0);
       <name>ans1</name>
       <type>algebraic</type>
       <tans>ta</tans>
-      <boxsize>6</boxsize>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -193,10 +203,10 @@ ta : s(t0);
       <node>
         <name>0</name>
         <description>Checks for the correct displacement</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>ta</tans>
-        <testoptions/>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -209,76 +219,111 @@ ta : s(t0);
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>You have visually estimated the displacement by looking at the graph instead of using the formula s=v×t</p>]]></text>
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Caught division mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_divide</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You divided velocity by time. To find displacement, you must <b>multiply</b> velocity by time (\(s = v \times t\)).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Double-check your calculation or drag the green dot on the graph to the red dashed line to see the correct displacement visually.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>709728905</deployedseed>
-    <deployedseed>513074471</deployedseed>
-    <deployedseed>580002364</deployedseed>
-    <deployedseed>18269216</deployedseed>
-    <deployedseed>353774793</deployedseed>
-    <deployedseed>41533065</deployedseed>
-    <deployedseed>1645659507</deployedseed>
-    <deployedseed>835818530</deployedseed>
-    <deployedseed>1282675852</deployedseed>
-    <deployedseed>1421875283</deployedseed>
-    <deployedseed>231633332</deployedseed>
-    <deployedseed>737282550</deployedseed>
-    <deployedseed>770634504</deployedseed>
-    <deployedseed>352742674</deployedseed>
-    <deployedseed>1076314128</deployedseed>
-    <deployedseed>1635387197</deployedseed>
-    <deployedseed>1002139028</deployedseed>
-    <deployedseed>1040879335</deployedseed>
-    <deployedseed>2122150374</deployedseed>
-    <deployedseed>1039596605</deployedseed>
-    <deployedseed>1658681934</deployedseed>
-    <deployedseed>1321511681</deployedseed>
-    <deployedseed>1796462365</deployedseed>
-    <deployedseed>692439680</deployedseed>
-    <deployedseed>1208952849</deployedseed>
-    <deployedseed>779480260</deployedseed>
-    <deployedseed>1126099577</deployedseed>
-    <deployedseed>1167322410</deployedseed>
-    <deployedseed>362705535</deployedseed>
-    <deployedseed>979106520</deployedseed>
-    <deployedseed>1095204110</deployedseed>
-    <deployedseed>1672286414</deployedseed>
-    <deployedseed>159383793</deployedseed>
-    <deployedseed>1704111437</deployedseed>
-    <deployedseed>68090260</deployedseed>
-    <deployedseed>973393930</deployedseed>
-    <deployedseed>607259906</deployedseed>
-    <deployedseed>503403673</deployedseed>
-    <deployedseed>677278749</deployedseed>
-    <deployedseed>1874225099</deployedseed>
-    <deployedseed>742801304</deployedseed>
-    <deployedseed>1760976750</deployedseed>
-    <deployedseed>1090709348</deployedseed>
-    <deployedseed>1187024816</deployedseed>
-    <deployedseed>719521538</deployedseed>
-    <deployedseed>567621727</deployedseed>
-    <deployedseed>1661055633</deployedseed>
-    <deployedseed>711580833</deployedseed>
-    <deployedseed>1712621725</deployedseed>
-    <deployedseed>311416187</deployedseed>
-    <deployedseed>1480555013</deployedseed>
-    <deployedseed>57954144</deployedseed>
-    <deployedseed>1883540616</deployedseed>
-    <deployedseed>1778271367</deployedseed>
-    <deployedseed>306462812</deployedseed>
-    <deployedseed>1483878764</deployedseed>
-    <deployedseed>1915278175</deployedseed>
-    <deployedseed>1321876956</deployedseed>
-    <deployedseed>1094017928</deployedseed>
-    <deployedseed>1749947168</deployedseed>
-    <deployedseed>1825375381</deployedseed>
-    <deployedseed>1787819788</deployedseed>
-    <deployedseed>2080419625</deployedseed>
-    <deployedseed>1004247538</deployedseed>
+    <deployedseed>164769429</deployedseed>
+    <deployedseed>1832046836</deployedseed>
+    <deployedseed>1153589639</deployedseed>
+    <deployedseed>1398911798</deployedseed>
+    <deployedseed>1328074680</deployedseed>
+    <deployedseed>734020971</deployedseed>
+    <deployedseed>1156720912</deployedseed>
+    <deployedseed>569397493</deployedseed>
+    <deployedseed>1772105249</deployedseed>
+    <deployedseed>1169952882</deployedseed>
+    <deployedseed>2106517288</deployedseed>
+    <deployedseed>663381211</deployedseed>
+    <deployedseed>1356610820</deployedseed>
+    <deployedseed>1354027533</deployedseed>
+    <deployedseed>2084242857</deployedseed>
+    <deployedseed>326464795</deployedseed>
+    <deployedseed>283729095</deployedseed>
+    <deployedseed>1473121656</deployedseed>
+    <deployedseed>621896759</deployedseed>
+    <deployedseed>1522067457</deployedseed>
+    <deployedseed>1275652776</deployedseed>
+    <deployedseed>526400892</deployedseed>
+    <deployedseed>833787289</deployedseed>
+    <deployedseed>299632147</deployedseed>
+    <deployedseed>57455923</deployedseed>
+    <deployedseed>1302528202</deployedseed>
+    <deployedseed>2009161835</deployedseed>
+    <deployedseed>1632747744</deployedseed>
+    <deployedseed>1574431151</deployedseed>
+    <deployedseed>1381893461</deployedseed>
+    <deployedseed>1115695174</deployedseed>
+    <deployedseed>2092245078</deployedseed>
+    <deployedseed>777149978</deployedseed>
+    <deployedseed>668651025</deployedseed>
+    <deployedseed>2141060924</deployedseed>
+    <deployedseed>990776319</deployedseed>
+    <deployedseed>637674145</deployedseed>
+    <deployedseed>841943117</deployedseed>
+    <deployedseed>560023682</deployedseed>
+    <deployedseed>502854242</deployedseed>
+    <deployedseed>751608009</deployedseed>
+    <deployedseed>458121634</deployedseed>
+    <deployedseed>1937592307</deployedseed>
+    <deployedseed>963381957</deployedseed>
+    <deployedseed>901023000</deployedseed>
+    <deployedseed>952985838</deployedseed>
+    <deployedseed>1563327577</deployedseed>
+    <deployedseed>404591502</deployedseed>
+    <deployedseed>724592848</deployedseed>
+    <deployedseed>317226633</deployedseed>
+    <deployedseed>193123666</deployedseed>
+    <deployedseed>1096604935</deployedseed>
+    <deployedseed>1677821395</deployedseed>
+    <deployedseed>971966706</deployedseed>
+    <deployedseed>1021888197</deployedseed>
+    <deployedseed>1096693769</deployedseed>
+    <deployedseed>1713066532</deployedseed>
+    <deployedseed>829638734</deployedseed>
+    <deployedseed>1137941211</deployedseed>
+    <deployedseed>698330423</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case for the correct displacement.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

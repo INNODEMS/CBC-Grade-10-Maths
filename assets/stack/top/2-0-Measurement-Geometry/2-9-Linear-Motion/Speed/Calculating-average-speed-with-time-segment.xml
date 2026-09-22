@@ -5,23 +5,39 @@
       <text>Calculating average speed with time segment</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>A cyclist travels at {@s1@} km/h for {@t1@} hours, then at {@s2@} km/h for {@t2@} hours.</p>
+      <text><![CDATA[<p>A cyclist travels at <b>{@s1@} km/h</b> for <b>{@t1@} hours</b>, and then at <b>{@s2@} km/h</b> for <b>{@t2@} hours</b>.</p>
 <p>Calculate the average speed for the entire journey.</p>
+<p><i>(Give your answer correct to 2 decimal places)</i></p>
 
-<p>Average speed = [[input:ans1]] km/h [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+<p>Average speed = [[input:ans1]] <b>km/h</b> [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked Solution</h3>
-<p><strong>Step 1: Calculate distance for each segment</strong><br>
-First segment: Distance = Speed × Time = \( {@s1@} \times {@t1@} = {@d1@} \) km<br>
-Second segment: Distance = Speed × Time = \( {@s2@} \times {@t2@} = {@d2@} \) km</p>
+<p><b>Step 1: Calculate the distance for each segment</b></p>
+<p>Use the formula \(\text{Distance} = \text{Speed} \times \text{Time}\).</p>
+<p>
+\[ \begin{aligned}
+\text{Distance 1} &= {@s1@} \times {@t1@} = {@d1@} \text{ km} \\
+\text{Distance 2} &= {@s2@} \times {@t2@} = {@d2@} \text{ km}
+\end{aligned} \]
+</p>
 
-<p><strong>Step 2: Calculate total distance and total time</strong><br>
-Total distance = {@d1@} + {@d2@} = {@d1+d2@} km<br>
-Total time = {@t1@} + {@t2@} = {@t1+t2@} hours</p>
+<p><b>Step 2: Calculate total distance and total time</b></p>
+<p>
+\[ \begin{aligned}
+\text{Total Distance} &= {@d1@} + {@d2@} = {@total_distance@} \text{ km} \\
+\text{Total Time} &= {@t1@} + {@t2@} = {@total_time@} \text{ hours}
+\end{aligned} \]
+</p>
 
-<p><strong>Step 3: Calculate average speed</strong><br>
-Therefore, average speed is given by:<br>  \( \begin{align} =& \frac{\text{Total distance}}{\text{Total time}}\\=& \frac{{@total_distance@}}{{@total_time@}}\\\ =& {@ta@}\,\, \text{km/h} \end{align} \) </p>]]></text>
+<p><b>Step 3: Calculate average speed</b></p>
+<p>
+\[ \begin{aligned}
+\text{Average Speed} &= \frac{\text{Total Distance}}{\text{Total Time}} \\
+&= \frac{{@total_distance@}}{{@total_time@}} \\
+&\approx {@disp_ta@} \text{ km/h}
+\end{aligned} \]
+</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -31,17 +47,15 @@ Therefore, average speed is given by:<br>  \( \begin{align} =& \frac{\text{Total
       <text>2025073100</text>
     </stackversion>
     <questionvariables>
-      <text>/* Randomly generate speeds and times */
+      <text>/* Randomly generate speeds (20, 25, 30, 35, 40, 45, 50 km/h) */
+s1: 5 * (rand(7) + 4);      
+s2: 5 * (rand(7) + 4);      
+while s1 = s2 do s2: 5 * (rand(7) + 4);
 
-s1: 5 * (rand(15) + 4);      /* 20, 25, 30, 35, 40, 45, 50 km/h */
-s2: 5 * (rand(30) + 4);      /* 20, 25, 30, 35, 40, 45, 50 km/h */
-
-/* Times: between 1 and 4 hours */
-t1: rand(6) + 1;            /* 1, 2, 3, 4 hours */
-t2: rand_with_prohib(2,10,[t1]);            /* 1, 2, 3, 4 hours */
-
-/* Ensure speeds are different */
-while s1 = s2 do s2: 5 * (rand(12) + 4);
+/* Times: strictly between 1 and 4 hours */
+t1: rand(4) + 1;            
+t2: rand(4) + 1;
+while t1 = t2 do t2: rand(4) + 1;
 
 /* Calculate distances */
 d1: s1 * t1;
@@ -50,20 +64,20 @@ d2: s2 * t2;
 /* Calculate correct answer */
 total_distance: d1 + d2;
 total_time: t1 + t2;
-ta: total_distance/total_time;
+ta_exact: total_distance / total_time;
+
+/* Float variables for grading and display */
+ta_float: float(ta_exact);
+disp_ta: dispdp(ta_float, 2);
 
 /* Common mistake: average of speeds */
-mistake_ta: (s1 + s2)/2;</text>
+mistake_ta: float((s1 + s2)/2);</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@ta@}</p>
-<p>{@s1@}</p>
-<p>{@t1@}</p>
-<p>{@s2@}</p>
-<p>{@t2@}</p>]]></text>
+      <text><![CDATA[<p>s1: {@s1@}, t1: {@t1@} | s2: {@s2@}, t2: {@t2@} | Avg Speed: {@disp_ta@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -93,15 +107,15 @@ mistake_ta: (s1 + s2)/2;</text>
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>ta</tans>
-      <boxsize>6</boxsize>
+      <tans>disp_ta</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -118,11 +132,11 @@ mistake_ta: (s1 + s2)/2;</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for the correct average speed</description>
-        <answertest>CasEqual</answertest>
+        <description>Checks for the correct average speed with float tolerance</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>ta</tans>
-        <testoptions/>
+        <tans>ta_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -143,11 +157,11 @@ mistake_ta: (s1 + s2)/2;</text>
       </node>
       <node>
         <name>1</name>
-        <description>Checks for incorrect average speed</description>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks for incorrect average speed calculation</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>mistake_ta</tans>
-        <testoptions/>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -155,7 +169,7 @@ mistake_ta: (s1 + s2)/2;</text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You calculated the average speed as \(\frac{{@s1@}+{@s2@}}{2}\) km/h. However, this method is not appropriate because the travel times are different. Please refer to the worked solution below.</p>]]></text>
+          <text><![CDATA[<p>You calculated the average speed as \(\frac{{@s1@}+{@s2@}}{2}\). However, you cannot simply average the speeds together when the travel times are different. You must divide the <b>total distance</b> by the <b>total time</b>.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -167,105 +181,59 @@ mistake_ta: (s1 + s2)/2;</text>
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>672429290</deployedseed>
-    <deployedseed>1224840790</deployedseed>
-    <deployedseed>425821667</deployedseed>
-    <deployedseed>2107519268</deployedseed>
-    <deployedseed>706502745</deployedseed>
-    <deployedseed>971820671</deployedseed>
-    <deployedseed>1169526153</deployedseed>
-    <deployedseed>1509759968</deployedseed>
-    <deployedseed>555695275</deployedseed>
-    <deployedseed>1977003710</deployedseed>
-    <deployedseed>1842861478</deployedseed>
-    <deployedseed>848785871</deployedseed>
-    <deployedseed>863990802</deployedseed>
-    <deployedseed>1686547626</deployedseed>
-    <deployedseed>391070501</deployedseed>
-    <deployedseed>1004421297</deployedseed>
-    <deployedseed>177673468</deployedseed>
-    <deployedseed>1210235052</deployedseed>
-    <deployedseed>697138764</deployedseed>
-    <deployedseed>651785165</deployedseed>
-    <deployedseed>710714799</deployedseed>
-    <deployedseed>1523088177</deployedseed>
-    <deployedseed>752915634</deployedseed>
-    <deployedseed>2064185214</deployedseed>
-    <deployedseed>1430241667</deployedseed>
-    <deployedseed>227845458</deployedseed>
-    <deployedseed>1929543532</deployedseed>
-    <deployedseed>1894086310</deployedseed>
-    <deployedseed>2062373603</deployedseed>
-    <deployedseed>382453028</deployedseed>
-    <deployedseed>423551253</deployedseed>
-    <deployedseed>202470554</deployedseed>
-    <deployedseed>374208511</deployedseed>
-    <deployedseed>1981130110</deployedseed>
-    <deployedseed>926711167</deployedseed>
-    <deployedseed>1499534599</deployedseed>
-    <deployedseed>2009485483</deployedseed>
-    <deployedseed>911516077</deployedseed>
-    <deployedseed>899075781</deployedseed>
-    <deployedseed>1373293142</deployedseed>
-    <deployedseed>1045765535</deployedseed>
-    <deployedseed>1883906103</deployedseed>
-    <deployedseed>2065125983</deployedseed>
-    <deployedseed>1544880838</deployedseed>
-    <deployedseed>807141686</deployedseed>
-    <deployedseed>1244988395</deployedseed>
-    <deployedseed>1264214606</deployedseed>
-    <deployedseed>220694018</deployedseed>
-    <deployedseed>717884390</deployedseed>
-    <deployedseed>571312063</deployedseed>
-    <deployedseed>2027293932</deployedseed>
-    <deployedseed>752041125</deployedseed>
-    <deployedseed>1140160834</deployedseed>
-    <deployedseed>137551125</deployedseed>
-    <deployedseed>135679110</deployedseed>
-    <deployedseed>1582011780</deployedseed>
-    <deployedseed>1678187052</deployedseed>
-    <deployedseed>1539096635</deployedseed>
-    <deployedseed>1753325130</deployedseed>
-    <deployedseed>1184774813</deployedseed>
-    <deployedseed>506200549</deployedseed>
-    <deployedseed>1594964762</deployedseed>
-    <deployedseed>46086855</deployedseed>
-    <deployedseed>1019251735</deployedseed>
-    <deployedseed>413733633</deployedseed>
-    <deployedseed>1995011034</deployedseed>
-    <deployedseed>1751702261</deployedseed>
-    <deployedseed>1423627450</deployedseed>
-    <deployedseed>273613355</deployedseed>
-    <deployedseed>2142822265</deployedseed>
-    <deployedseed>1404618963</deployedseed>
-    <deployedseed>1148831495</deployedseed>
-    <deployedseed>407923610</deployedseed>
-    <deployedseed>1562040157</deployedseed>
-    <deployedseed>31435763</deployedseed>
-    <deployedseed>94183472</deployedseed>
-    <deployedseed>1285397291</deployedseed>
-    <deployedseed>1177962574</deployedseed>
-    <deployedseed>1925402833</deployedseed>
-    <deployedseed>671891312</deployedseed>
-    <deployedseed>284686155</deployedseed>
-    <deployedseed>132446831</deployedseed>
-    <deployedseed>927009091</deployedseed>
-    <deployedseed>1276168858</deployedseed>
-    <deployedseed>2065736880</deployedseed>
-    <deployedseed>354937650</deployedseed>
-    <deployedseed>735155218</deployedseed>
-    <deployedseed>483429616</deployedseed>
-    <deployedseed>454583088</deployedseed>
-    <deployedseed>1306952655</deployedseed>
-    <deployedseed>1987876572</deployedseed>
-    <deployedseed>498884606</deployedseed>
-    <deployedseed>1481146026</deployedseed>
-    <deployedseed>401784519</deployedseed>
-    <deployedseed>83865246</deployedseed>
-    <deployedseed>219433260</deployedseed>
-    <deployedseed>231355282</deployedseed>
-    <deployedseed>1849727298</deployedseed>
-    <deployedseed>1563914790</deployedseed>
-    <deployedseed>59831872</deployedseed>
+    <deployedseed>850571382</deployedseed>
+    <deployedseed>501588024</deployedseed>
+    <deployedseed>130209956</deployedseed>
+    <deployedseed>1310765540</deployedseed>
+    <deployedseed>2032313198</deployedseed>
+    <deployedseed>1146982721</deployedseed>
+    <deployedseed>105088044</deployedseed>
+    <deployedseed>1340837638</deployedseed>
+    <deployedseed>1280150415</deployedseed>
+    <deployedseed>588101866</deployedseed>
+    <deployedseed>1662721182</deployedseed>
+    <deployedseed>267768996</deployedseed>
+    <deployedseed>1156009999</deployedseed>
+    <deployedseed>570258992</deployedseed>
+    <deployedseed>12196743</deployedseed>
+    <deployedseed>568079295</deployedseed>
+    <deployedseed>1243005602</deployedseed>
+    <deployedseed>740236175</deployedseed>
+    <deployedseed>88628110</deployedseed>
+    <deployedseed>1827835948</deployedseed>
+    <deployedseed>1299620857</deployedseed>
+    <deployedseed>1398631035</deployedseed>
+    <deployedseed>301335401</deployedseed>
+    <deployedseed>473117143</deployedseed>
+    <deployedseed>1633154984</deployedseed>
+    <deployedseed>2134402117</deployedseed>
+    <deployedseed>95562756</deployedseed>
+    <deployedseed>2056862647</deployedseed>
+    <deployedseed>1095518871</deployedseed>
+    <deployedseed>1796277137</deployedseed>
+    <deployedseed>799818272</deployedseed>
+    <deployedseed>1880984675</deployedseed>
+    <deployedseed>1803080900</deployedseed>
+    <deployedseed>1836933447</deployedseed>
+    <deployedseed>824772783</deployedseed>
+    <deployedseed>1001767589</deployedseed>
+    <deployedseed>1638717390</deployedseed>
+    <deployedseed>887470280</deployedseed>
+    <deployedseed>1521362715</deployedseed>
+    <deployedseed>724010937</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>disp_ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

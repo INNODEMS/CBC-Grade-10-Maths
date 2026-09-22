@@ -5,93 +5,85 @@
       <text>Using a given displacement time graph to answer the given questions</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>
-Use the displacement–time graph below to answer the questions.
-</p>
+      <text><![CDATA[<p>Use the displacement–time graph below to answer the questions.</p>
 
-[[jsxgraph width="700px" height="450px"]]
-var board = JXG.JSXGraph.initBoard(divid, {
-    boundingbox: [-1, {# d1*1.2 #}, {# t3+1 #}, -5],
-    axis: true,
-    grid: true,
-    showNavigation: false,
-    showCopyright: false,
-    defaultAxes: {
-        y: { name: 'Time (s)', withLabel: true },
-        x: { name: '', withLabel: false,  }
-    }
-});
-board.create('text', [-0.8, 0, 'Displacement (m)'], {
-    anchorX: 'left',
-    anchorY: 'middle',
-    rotate: 90
-});
+<div style="max-width: 700px; width: 100%;">
+[[jsxgraph width="100%" height="450px"]]
+    var t1 = {#t1#};
+    var t2 = {#t2#};
+    var t3 = {#t3#};
+    var d1 = {#d1#};
 
+    // Responsive scaling with zoom/pan disabled
+    var board = JXG.JSXGraph.initBoard(BOARDID, {
+        boundingbox: [-t3*0.1, d1*1.2, t3*1.1, -d1*0.2],
+        axis: true,
+        grid: true,
+        showNavigation: false,
+        showCopyright: false,
+        pan: {enabled: false},
+        zoom: {enabled: false},
+        defaultAxes: {
+            x: { name: 'Time (s)', withLabel: true, label: {position: 'rt', offset: [-25, 15]} },
+            y: { name: 'Displacement (m)', withLabel: true, label: {position: 'rt', offset: [-60, -10]} }
+        }
+    });
 
+    // Explicit origin zero
+    board.create('text', [-t3*0.015, -d1*0.03, '0'], {
+        anchorX: 'right', anchorY: 'top', fontSize: 14, fixed: true, highlight: false
+    });
 
-var A = board.create('point', [0, 0], {fixed:true, size:2, name:''});
-var B = board.create('point', [{# t1 #}, {# d1 #}], {fixed:true, size:2, name:''});
-var C = board.create('point', [{# t2 #}, {# d1 #}], {fixed:true, size:2, name:''});
-var D = board.create('point', [{# t3 #}, 0], {fixed:true, size:2, name:''});
+    // Vertices
+    var A = board.create('point', [0, 0], {fixed:true, size:0, name:'', highlight: false});
+    var B = board.create('point', [t1, d1], {fixed:true, size:0, name:'', highlight: false});
+    var C = board.create('point', [t2, d1], {fixed:true, size:0, name:'', highlight: false});
+    var D = board.create('point', [t3, 0], {fixed:true, size:0, name:'', highlight: false});
 
-board.create('segment', [A, B], {strokeWidth:3});
-board.create('segment', [B, C], {strokeWidth:3});
-board.create('segment', [C, D], {strokeWidth:3});
+    // Lines
+    board.create('segment', [A, B], {strokeWidth:3, strokeColor: 'blue', fixed: true, highlight: false});
+    board.create('segment', [B, C], {strokeWidth:3, strokeColor: 'blue', fixed: true, highlight: false});
+    board.create('segment', [C, D], {strokeWidth:3, strokeColor: 'blue', fixed: true, highlight: false});
+    
+    // Helpful dashed projection lines
+    board.create('segment', [[t1, 0], [t1, d1]], {strokeColor: 'gray', dash: 2, fixed: true, highlight: false});
+    board.create('segment', [[t2, 0], [t2, d1]], {strokeColor: 'gray', dash: 2, fixed: true, highlight: false});
+    board.create('segment', [[0, d1], [t2, d1]], {strokeColor: 'gray', dash: 2, fixed: true, highlight: false});
+
+    // Axis coordinate labels
+    board.create('text', [t1, -d1*0.04, t1], {anchorX:'middle', fixed: true, highlight: false});
+    board.create('text', [t2, -d1*0.04, t2], {anchorX:'middle', fixed: true, highlight: false});
+    board.create('text', [t3, -d1*0.04, t3], {anchorX:'middle', fixed: true, highlight: false});
+    board.create('text', [-t3*0.015, d1, d1], {anchorX:'right', fixed: true, highlight: false});
 [[/jsxgraph]]
-
-
+</div>
 <hr>
 
 <p><strong>(a)</strong> Describe the motion of the object during each segment.</p>
+<p>Segment A (0 to {@t1@} s):  [[input:ans1a]] [[validation:ans1a]][[feedback:prt1a]]</p>
+<p>Segment B ({@t1@} to {@t2@} s):  [[input:ans1b]] [[validation:ans1b]] [[feedback:prt1b]]</p>
+<p>Segment C ({@t2@} to {@t3@} s):  [[input:ans1c]] [[validation:ans1c]][[feedback:prt1c]]</p>
 
-<p>
-Segment A (0 to {@t1@} s):  
-[[input:ans1a]] [[validation:ans1a]][[feedback:prt1a]]
-</p>
-
-<p>
-Segment B ({@t1@} to {@t2@} s):  
-[[input:ans1b]] [[validation:ans1b]] [[feedback:prt1b]]
-</p>
-
-<p>
-Segment C ({@t2@} to {@t3@} s):  
-[[input:ans1c]] [[validation:ans1c]][[feedback:prt1c]]
-</p>
 <hr>
-
 <p><strong>(b)</strong> Calculate the velocity of the object during segment A.</p>
-<p>
-[[input:ans2]] m/s [[validation:ans2]] [[feedback:prt2]]
-</p>
+<p>[[input:ans2]] <b>m/s</b> [[validation:ans2]] [[feedback:prt2]]</p>
 
 <hr>
-
 <p><strong>(c)</strong> During which segment is the object stationary?</p>
-<p>
-[[input:ans3]] [[validation:ans3]] [[feedback:prt3]]
-</p>
+<p>[[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p>
 
 <hr>
-
 <p><strong>(d)</strong> Calculate the total distance travelled.</p>
-<p>
-[[input:ans4]] m [[validation:ans4]] [[feedback:prt4]]
-</p>
+<p>[[input:ans4]] <b>m</b> [[validation:ans4]] [[feedback:prt4]]</p>
 
 <hr>
-
 <p><strong>(e)</strong> Calculate the average velocity over the whole journey.</p>
-<p>
-[[input:ans5]] m/s [[validation:ans5]] [[feedback:prt5]]
-</p>]]></text>
+<p>[[input:ans5]] <b>m/s</b> [[validation:ans5]] [[feedback:prt5]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked Solution</h3>
 
-<p>
-This question is based on interpreting a <strong>displacement–time graph</strong>.
-</p>
+<p>This question is based on interpreting a <strong>displacement–time graph</strong>.</p>
 <ul>
 <li>The <strong>slope</strong> of a displacement–time graph tells you the velocity.</li>
 <li>A <strong>horizontal line</strong> means the object is at rest.</li>
@@ -101,90 +93,53 @@ This question is based on interpreting a <strong>displacement–time graph</stro
 <hr>
 
 <h4>Part (a): Description of motion</h4>
-
 <ul>
-<li>
-<strong>Segment A (0 to {@t1@} s):</strong><br>
-The graph is a straight line with a <strong>positive slope</strong>, so the object moves with
-<strong>constant positive velocity</strong>.
-</li>
-
-<li>
-<strong>Segment B ({@t1@} to {@t2@} s):</strong><br>
-The graph is <strong>horizontal</strong>, meaning the displacement does not change.
-Therefore, the object is <strong>at rest</strong>.
-</li>
-
-<li>
-<strong>Segment C ({@t2@} to {@t3@} s):</strong><br>
-The graph is a straight line with a <strong>negative slope</strong>, so the object moves with
-<strong>constant negative velocity</strong>, returning towards the starting point.
-</li>
+<li><strong>Segment A (0 to {@t1@} s):</strong> The graph is a straight line with a <strong>positive slope</strong>, so the object moves with <strong>constant positive velocity</strong>.</li>
+<li><strong>Segment B ({@t1@} to {@t2@} s):</strong> The graph is <strong>horizontal</strong>, meaning the displacement does not change. Therefore, the object is <strong>at rest</strong>.</li>
+<li><strong>Segment C ({@t2@} to {@t3@} s):</strong> The graph is a straight line with a <strong>negative slope</strong>, so the object moves with <strong>constant negative velocity</strong>, returning towards the starting point.</li>
 </ul>
 
 <hr>
 
 <h4>Part (b): Velocity during segment A</h4>
-
+<p>Velocity is given by the slope of the displacement–time graph:</p>
 <p>
-Velocity is given by the slope of the displacement–time graph:
+\[ \begin{aligned}
+v &= \frac{\text{Change in Displacement}}{\text{Change in Time}} \\
+&= \frac{{@d1@} - 0}{{@t1@} - 0} \\
+&\approx {@disp_ta2@} \text{ m/s}
+\end{aligned} \]
 </p>
-
-\[
-v = \frac{\text{change in displacement}}{\text{change in time}}
-= \frac{{@d1@}}{{@t1@}} = {@float(v_A)@}\ \text{m/s}.
-\]
 
 <hr>
 
 <h4>Part (c): Stationary segment</h4>
-
-<p>
-The object is stationary when the graph is horizontal (zero slope).
-This occurs during <strong>Segment B</strong>.
-</p>
+<p>The object is stationary when the graph is horizontal (zero slope). This occurs during <strong>Segment B</strong>.</p>
 
 <hr>
 
 <h4>Part (d): Total distance travelled</h4>
-
+<p>Total distance is the <strong>sum of all distances travelled</strong>, regardless of direction:</p>
 <p>
-Total distance is the <strong>sum of all distances travelled</strong>, regardless of direction:
-</p>
-
-<ul>
-<li>Distance travelled upward: {@d1@} m</li>
-<li>Distance travelled downward: {@d1@} m</li>
-</ul>
-
-<p>
-\[
-\text{Total distance} = {@d1@} + {@d1@} = {@total_distance@}\ \text{m}.
-\]
+\[ \begin{aligned}
+\text{Total distance} &= \text{Distance Up} + \text{Distance Down} \\
+&= {@d1@} + {@d1@} \\
+&= {@total_distance@} \text{ m}
+\end{aligned} \]
 </p>
 
 <hr>
 
 <h4>Part (e): Average velocity</h4>
-
+<p>Average velocity is defined as the total displacement divided by the total time.</p>
+<p>Since the object returns to its starting point (displacement at {@t3@} s is 0 m), the total displacement is zero. Therefore:</p>
 <p>
-Average velocity is defined as:
-</p>
-
-\[
-\text{Average velocity} = \frac{\text{total displacement}}{\text{total time}}.
-\]
-
-<p>
-Since the object returns to its starting point, the total displacement is zero.
-Therefore:
-</p>
-
-\[
-\text{Average velocity} = 0\ \text{m/s}.
-\]
-
-<hr>]]></text>
+\[ \begin{aligned}
+\text{Average velocity} &= \frac{\text{Total Displacement}}{\text{Total Time}} \\
+&= \frac{0}{{@t3@}} \\
+&= 0 \text{ m/s}
+\end{aligned} \]
+</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -202,14 +157,13 @@ t3 : t2 + rand([2,3]);
 /* Maximum displacement */
 d1 : rand([20,30,40]);
 
-/* Velocities */
-v_A : d1 / t1;
-ta2:float(v_A);
-v_C : -d1 / (t3 - t2);
+/* Velocities (Floats for safe grading) */
+ta2_float : float(d1 / t1);
+disp_ta2 : dispdp(ta2_float, 2);
 
 /* Distance and averages */
-total_distance : 2*d1;
-average_velocity : 0;
+total_distance : float(2*d1);
+average_velocity : 0.0;
 
 /* MCQ options for part (a) - Segment descriptions */
 mc_segA : [
@@ -239,18 +193,13 @@ mc_stationary : [
   [2,true, castext("Segment B ({@t1@} to {@t2@} s)")],
   [3,false, castext("Segment C ({@t2@} to {@t3@} s)")],
   [4,false, castext("Multiple segments")]
-];
-]]></text>
+];]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@d1@}</p>
-<p>{@total_distance@}</p>
-<p>{@average_velocity@}</p>
-<p>{@v_A@}</p>
-<p>{@mc_segA@}</p>]]></text>
+      <text><![CDATA[<p>d1: {@d1@}, t1: {@t1@}, t2: {@t2@}, t3: {@t3@} | V_A: {@disp_ta2@}, Total Dist: {@total_distance@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -288,7 +237,7 @@ mc_stationary : [
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>0</mustverify>
@@ -306,7 +255,7 @@ mc_stationary : [
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>0</mustverify>
@@ -324,7 +273,7 @@ mc_stationary : [
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>0</mustverify>
@@ -334,8 +283,8 @@ mc_stationary : [
     <input>
       <name>ans2</name>
       <type>algebraic</type>
-      <tans>ta2</tans>
-      <boxsize>6</boxsize>
+      <tans>ta2_float</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -360,7 +309,7 @@ mc_stationary : [
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>0</mustverify>
@@ -371,14 +320,14 @@ mc_stationary : [
       <name>ans4</name>
       <type>algebraic</type>
       <tans>total_distance</tans>
-      <boxsize>6</boxsize>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -389,14 +338,14 @@ mc_stationary : [
       <name>ans5</name>
       <type>algebraic</type>
       <tans>average_velocity</tans>
-      <boxsize>6</boxsize>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -518,8 +467,8 @@ mc_stationary : [
         <description/>
         <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>ta2</tans>
-        <testoptions>0.001</testoptions>
+        <tans>ta2_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -584,10 +533,10 @@ mc_stationary : [
       <node>
         <name>0</name>
         <description/>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans4</sans>
         <tans>total_distance</tans>
-        <testoptions/>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -618,10 +567,10 @@ mc_stationary : [
       <node>
         <name>0</name>
         <description/>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans5</sans>
         <tans>average_velocity</tans>
-        <testoptions/>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -641,33 +590,101 @@ mc_stationary : [
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>552123230</deployedseed>
-    <deployedseed>1167318146</deployedseed>
-    <deployedseed>983604435</deployedseed>
-    <deployedseed>293959916</deployedseed>
-    <deployedseed>1164225871</deployedseed>
-    <deployedseed>1760110314</deployedseed>
-    <deployedseed>1214649612</deployedseed>
-    <deployedseed>1454282565</deployedseed>
-    <deployedseed>138862595</deployedseed>
-    <deployedseed>1145202517</deployedseed>
-    <deployedseed>1300274915</deployedseed>
-    <deployedseed>1626948018</deployedseed>
-    <deployedseed>1769964322</deployedseed>
-    <deployedseed>1464468118</deployedseed>
-    <deployedseed>841291829</deployedseed>
-    <deployedseed>2048182181</deployedseed>
-    <deployedseed>1800324118</deployedseed>
-    <deployedseed>2102923575</deployedseed>
-    <deployedseed>1333162305</deployedseed>
-    <deployedseed>934156393</deployedseed>
-    <deployedseed>77977273</deployedseed>
-    <deployedseed>1972644697</deployedseed>
-    <deployedseed>1792763915</deployedseed>
-    <deployedseed>1818387746</deployedseed>
-    <deployedseed>836413070</deployedseed>
-    <deployedseed>1901374087</deployedseed>
-    <deployedseed>2057844558</deployedseed>
-    <deployedseed>840286082</deployedseed>
+    <deployedseed>30975019</deployedseed>
+    <deployedseed>1751725249</deployedseed>
+    <deployedseed>1032009587</deployedseed>
+    <deployedseed>197752336</deployedseed>
+    <deployedseed>89343337</deployedseed>
+    <deployedseed>1812901442</deployedseed>
+    <deployedseed>1437781530</deployedseed>
+    <deployedseed>2098891299</deployedseed>
+    <deployedseed>485066953</deployedseed>
+    <deployedseed>1226651501</deployedseed>
+    <deployedseed>561343884</deployedseed>
+    <deployedseed>1120110791</deployedseed>
+    <deployedseed>2097968472</deployedseed>
+    <deployedseed>1958857144</deployedseed>
+    <deployedseed>80981480</deployedseed>
+    <deployedseed>369044605</deployedseed>
+    <deployedseed>1336518868</deployedseed>
+    <deployedseed>1666884028</deployedseed>
+    <deployedseed>1473109741</deployedseed>
+    <deployedseed>1984686400</deployedseed>
+    <deployedseed>1229176558</deployedseed>
+    <deployedseed>1608202570</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Correct inputs for all parts.</description>
+      <testinput>
+        <name>ans1a</name>
+        <value>1</value>
+      </testinput>
+      <testinput>
+        <name>ans1b</name>
+        <value>3</value>
+      </testinput>
+      <testinput>
+        <name>ans1c</name>
+        <value>2</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2_float</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>2</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>total_distance</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>average_velocity</value>
+      </testinput>
+      <expected>
+        <name>prt1a</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1a-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt1b</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1b-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt1c</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1c-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

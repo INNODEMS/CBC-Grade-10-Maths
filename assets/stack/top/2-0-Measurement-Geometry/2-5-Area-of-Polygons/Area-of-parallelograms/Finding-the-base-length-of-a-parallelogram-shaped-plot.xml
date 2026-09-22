@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the base length of a parallelogram-shaped plot</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>An agricultural plot of land is shaped like a parallelogram. The total area of the plot is <b>{@ta@} \(\text{m}^2\)</b>, and the perpendicular height is <b>{@h@} m</b>.</p>
+
+[[jsxgraph width="500px" height="300px"]]
+    var b = {#b#};
+    var h = {#h#};
+    var offset = {#offset#};
+    var ta = {#ta#};
+    
+    var ratio = 500 / 300;
+    var spanX = (b + offset) * 1.2;
+    var spanY = spanX / ratio;
+    
+    if (spanY < h * 1.4) {
+        spanY = h * 1.4;
+        spanX = spanY * ratio;
+    }
+
+    var board = JXG.JSXGraph.initBoard(BOARDID, {
+        boundingbox: [-spanX*0.1, spanY*0.85, spanX*0.9, -spanY*0.15], 
+        axis: false, 
+        showCopyright: false,
+        keepAspectRatio: true,
+        showNavigation: false
+    });
+
+    var p0 = board.create('point', [0, 0], {visible: false});
+    var p1 = board.create('point', [b, 0], {visible: false});
+    var p2 = board.create('point', [b + offset, h], {visible: false});
+    var p3 = board.create('point', [offset, h], {visible: false});
+
+    board.create('polygon', [p0, p1, p2, p3], {
+        fillColor: '#fff3e0', 
+        strokeColor: '#e65100', 
+        strokeWidth: 2
+    });
+    
+    var h_bot = board.create('point', [offset, 0], {visible: false});
+    board.create('segment', [p3, h_bot], {dash: 2, strokeColor: '#c62828'});
+    
+    var rad = spanY * 0.04;
+    board.create('angle', [p1, h_bot, p3], {type: 'square', radius: rad, strokeColor: '#c62828', name: ''});
+    
+    var gapY = spanY * 0.04;
+    var gapX = spanX * 0.02;
+
+    board.create('text', [b/2 + offset/2, h/2, "Area = " + ta + " m²"], {anchorX: 'middle', anchorY: 'middle', fontSize: 16, strokeColor: '#e65100'});
+
+    board.create('text', [b/2, -gapY, "Base = ?"], {anchorX: 'middle', anchorY: 'top', fontSize: 16, strokeColor: '#d32f2f'});
+    board.create('text', [offset + gapX, h/2, h + " m"], {anchorX: 'left', anchorY: 'middle', fontSize: 14});
+[[/jsxgraph]]
+
+<p>Calculate the base length of the agricultural plot.</p>
+<p>\(\text{Base} =\) [[input:ans1]] <b>m</b> [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<p><b>Given:</b><br>
+• Area = {@ta@} \(\text{m}^2\) <br>
+• Perpendicular height = {@h@} m 
+</p>
+
+<p>The formula for the area of a parallelogram is:</p>
+<p>
+\[ \text{Area} = \text{base} \times \text{perpendicular height} \]
+</p>
+
+<p>To find the missing base, we rearrange the formula by dividing the total area by the perpendicular height:</p>
+
+<p>
+\[ \begin{aligned}
+\text{Base} &= \frac{\text{Area}}{\text{perpendicular height}} \\
+&= \frac{{@ta@}}{{@h@}} \\
+&= {@b@} \text{ m}
+\end{aligned} \]
+</p>
+
+<p>\(\text{Therefore, the base length of the plot is } {@b@} \text{ m}.\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.1</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026010500</text>
+    </stackversion>
+    <questionvariables>
+      <text>h : 10 + rand(15);
+b : 15 + rand(25);
+offset : 4 + rand(6);
+ta : b * h;
+
+/* Common Mistakes */
+m1 : ta * h;        /* Multiplied instead of divided */
+m2 : h / ta;        /* Divided height by area */</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text><![CDATA[<p>Area: {@ta@}, Height: {@h@}, Base: {@b@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text/>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>b</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Float safe check for correct base</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>b</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Caught multiply mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>m1</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You multiplied the area by the height. To find a missing side when you know the area, you must <b>divide</b> the area by the known height.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Caught inverse division mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>m2</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You divided the height by the area. Ensure you divide the total area by the height (\(\frac{\text{Area}}{\text{height}}\)).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>350464501</deployedseed>
+    <deployedseed>2102250081</deployedseed>
+    <deployedseed>1091760047</deployedseed>
+    <deployedseed>1880465188</deployedseed>
+    <deployedseed>1597368383</deployedseed>
+    <deployedseed>1541944944</deployedseed>
+    <deployedseed>646975914</deployedseed>
+    <deployedseed>123476102</deployedseed>
+    <deployedseed>2112193278</deployedseed>
+    <deployedseed>180269814</deployedseed>
+    <deployedseed>279749879</deployedseed>
+    <deployedseed>1742737540</deployedseed>
+    <deployedseed>1598321081</deployedseed>
+    <deployedseed>1538203222</deployedseed>
+    <deployedseed>1187088275</deployedseed>
+    <deployedseed>687026053</deployedseed>
+    <deployedseed>915354737</deployedseed>
+    <deployedseed>1199031385</deployedseed>
+    <deployedseed>173911024</deployedseed>
+    <deployedseed>244086783</deployedseed>
+    <deployedseed>461299331</deployedseed>
+    <deployedseed>1557033391</deployedseed>
+    <deployedseed>200170283</deployedseed>
+    <deployedseed>536621946</deployedseed>
+    <deployedseed>2011358328</deployedseed>
+    <deployedseed>76016013</deployedseed>
+    <deployedseed>117441806</deployedseed>
+    <deployedseed>340638363</deployedseed>
+    <deployedseed>800171559</deployedseed>
+    <deployedseed>437245108</deployedseed>
+    <deployedseed>1487815898</deployedseed>
+    <deployedseed>64992812</deployedseed>
+    <deployedseed>437626816</deployedseed>
+    <deployedseed>1083072970</deployedseed>
+    <deployedseed>1451458749</deployedseed>
+    <deployedseed>1293488030</deployedseed>
+    <deployedseed>603822185</deployedseed>
+    <deployedseed>1497248853</deployedseed>
+    <deployedseed>2061562867</deployedseed>
+    <deployedseed>193052129</deployedseed>
+    <deployedseed>393775251</deployedseed>
+    <deployedseed>1655566188</deployedseed>
+    <deployedseed>1250852984</deployedseed>
+    <deployedseed>419335000</deployedseed>
+    <deployedseed>1611759344</deployedseed>
+    <deployedseed>1067893303</deployedseed>
+    <deployedseed>1827891998</deployedseed>
+    <deployedseed>765441734</deployedseed>
+    <deployedseed>570177516</deployedseed>
+    <deployedseed>2146236728</deployedseed>
+    <deployedseed>589938723</deployedseed>
+    <deployedseed>1123972436</deployedseed>
+    <deployedseed>39981057</deployedseed>
+    <deployedseed>2070659500</deployedseed>
+    <deployedseed>940721724</deployedseed>
+    <deployedseed>377264397</deployedseed>
+    <deployedseed>849119950</deployedseed>
+    <deployedseed>1714711633</deployedseed>
+    <deployedseed>978937431</deployedseed>
+    <deployedseed>623942221</deployedseed>
+    <deployedseed>785185634</deployedseed>
+    <deployedseed>1904390801</deployedseed>
+    <deployedseed>418803039</deployedseed>
+    <deployedseed>1587599996</deployedseed>
+    <deployedseed>753914792</deployedseed>
+    <deployedseed>1945999835</deployedseed>
+    <deployedseed>1172106886</deployedseed>
+    <deployedseed>928591464</deployedseed>
+    <deployedseed>949576596</deployedseed>
+    <deployedseed>807204278</deployedseed>
+    <deployedseed>626805590</deployedseed>
+    <deployedseed>327051805</deployedseed>
+    <deployedseed>1214286528</deployedseed>
+    <deployedseed>547862470</deployedseed>
+    <deployedseed>1532837281</deployedseed>
+    <deployedseed>513272579</deployedseed>
+    <deployedseed>1861105337</deployedseed>
+    <deployedseed>1095057244</deployedseed>
+    <deployedseed>1571874437</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>b</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>
