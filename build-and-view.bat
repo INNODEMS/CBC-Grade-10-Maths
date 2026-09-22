@@ -1,6 +1,11 @@
 @echo off
 echo Building PreTeXt book...
-pretext build
+if not exist ".venv\Scripts\python.exe" (
+    echo Missing project environment. Run: py -3.14 -m venv .venv
+    exit /b 1
+)
+
+".venv\Scripts\python.exe" -m pretext build web
 
 if %errorlevel% neq 0 (
     echo Build failed!
@@ -20,4 +25,4 @@ echo Custom stackapicalls.js deployed successfully!
 echo.
 
 echo Launching browser...
-pretext view web
+".venv\Scripts\python.exe" -m pretext view web
