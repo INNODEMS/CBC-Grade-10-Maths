@@ -305,10 +305,10 @@ round(
       <node>
         <name>0</name>
         <description>Calculating of the correct surface area</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>Total_surface_area</tans>
-        <testoptions/>
+        <testoptions>1</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -330,10 +330,10 @@ round(
       <node>
         <name>1</name>
         <description>Forgetting to include the circular base of the storage box</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>No_base_mistake</tans>
-        <testoptions/>
+        <testoptions>1</testoptions>
         <quiet>0</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -417,5 +417,33 @@ round(
     <deployedseed>60</deployedseed>
     <deployedseed>61</deployedseed>
     <deployedseed>62</deployedseed>
+  <qtest>
+      <testcase>1</testcase>
+      <description>Correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>Total_surface_area</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      </qtest>
+  <qtest>
+      <testcase>2</testcase>
+      <description>Forgot base</description>
+      <testinput>
+        <name>ans1</name>
+        <value>No_base_mistake</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      </qtest>
   </question>
 </quiz>

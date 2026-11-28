@@ -8,8 +8,8 @@
       <text><![CDATA[<p>
 Two buses are traveling on the same road in the same direction. Bus A moves at {@vA@} km/h, and Bus B moves at {@vB@} km/h. At a certain moment, Bus A is {@d_val@} {@d_unit@} behind Bus B.
 </p>
-<p>How long will it take for Bus A to overtake Bus B?</p>
-<p>Time \(=\) [[input:ans1]] hours [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+<p>How many minutes will it take for Bus A to catch up with Bus B? Give your answer to 2 decimal places.</p>
+<p>Time \(=\) [[input:ans1]] minutes [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked solution</h3>
@@ -21,7 +21,7 @@ Two buses are traveling on the same road in the same direction. Bus A moves at {
 <p>The time needed to overtake is: <br>
 \(\begin{align} t =& \frac{\text{distance}}{\text{relative speed}}\\
 =& \frac{{@d_km@}}{{@v_rel@}}\\
-=& {@ta@} \text{ hours} \end{align}\)</p>]]></text>
+=& {@ta@} \text{ hours} \end{align}\)</p><p>In minutes: \({@ta@} \times 60 \approx {@decimalplaces(float(ta_min),2)@}\) minutes.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -31,7 +31,7 @@ Two buses are traveling on the same road in the same direction. Bus A moves at {
       <text>2025073100</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[/* Speeds in km/h */
+      <text>/* Speeds in km/h */
 vB : rand(21) + 30;        /* Bus B: 30–50 km/h */
 vA : vB + rand(11) + 5;   /* Bus A faster by 5–15 km/h */
 
@@ -54,12 +54,12 @@ v_rel : vA - vB;
 /* Exact time in hours */
 ta : d_km / v_rel;
 /*mistake*/
-wrong2 :
-  if d_unit = "m" then d_val / v_rel else false;
-wrong1 : d_km / (vA + vB);
+wrong2 : if d_unit = "m" then 60*d_val / v_rel else -1;
+wrong1 : 60*d_km / (vA + vB);
+ta_min : 60*ta;
 
 
-]]></text>
+</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
@@ -98,7 +98,7 @@ wrong1 : d_km / (vA + vB);
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>ta</tans>
+      <tans>ta_min</tans>
       <boxsize>6</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
@@ -106,7 +106,7 @@ wrong1 : d_km / (vA + vB);
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -124,10 +124,10 @@ wrong1 : d_km / (vA + vB);
       <node>
         <name>0</name>
         <description>Checks for the correct time</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>ta</tans>
-        <testoptions/>
+        <tans>ta_min</tans>
+        <testoptions>0.006</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -149,10 +149,10 @@ wrong1 : d_km / (vA + vB);
       <node>
         <name>1</name>
         <description>Checks for forgotten unit conversion</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>wrong2</tans>
-        <testoptions/>
+        <testoptions>0.006</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -174,10 +174,10 @@ wrong1 : d_km / (vA + vB);
       <node>
         <name>2</name>
         <description>Checks for use of wrong speed</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>wrong1</tans>
-        <testoptions/>
+        <testoptions>0.006</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -297,5 +297,33 @@ wrong1 : d_km / (vA + vB);
     <deployedseed>227334573</deployedseed>
     <deployedseed>1534614731</deployedseed>
     <deployedseed>285450010</deployedseed>
+  <qtest>
+      <testcase>1</testcase>
+      <description>Correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_min</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      </qtest>
+  <qtest>
+      <testcase>2</testcase>
+      <description>Added speeds</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
+        <expectedanswernote>prt1-3-T</expectedanswernote>
+      </expected>
+      </qtest>
   </question>
 </quiz>

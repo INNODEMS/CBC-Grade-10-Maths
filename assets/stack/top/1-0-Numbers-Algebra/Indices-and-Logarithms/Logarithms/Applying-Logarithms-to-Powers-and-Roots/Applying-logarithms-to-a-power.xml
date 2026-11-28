@@ -7,7 +7,7 @@
     <questiontext format="moodle_auto_format">
       <text><![CDATA[<p>During a Chemistry laboratory experiment at <strong>Kiharu Comprehensive School</strong>, a chemical sample contained \({@base@}^{@exp@}\) units of <strong>substance X</strong>.</p>
 
-<p>By applying logarithms, write \({@base@}^{@exp@}\) in terms of \(\log {@base@}\).</p>
+<p>Use the laws of logarithms to write \(\log\left({@base@}^{@exp@}\right)\) in terms of \(\log {@base@}\).</p>
 
 <p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
     </questiontext>
@@ -51,12 +51,12 @@ So the correct answer is:
       <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[/* Random base and exponent */
-/* base: rand([2,3,5,7,10]);*/
+      <text>/* Random base and exponent */
+/* base: rand([2,3,5,7]);*/
 
  /* Correct answer using power law of logarithms */
 
-/*base: rand([2,3,5,7,10])*/
+/*base: rand([2,3,5,7])*/
 /*exp: rand([2,3,4,5]);*/
 /*correct: exp * log(base);*/
 
@@ -69,7 +69,7 @@ So the correct answer is:
 
 
 /* Lists of possible values */
-base_list: [2,3,5,7,10];
+base_list: [2,3,5,7];
 expo_list: [2,3,4,5];
 
 /* Randomly pick one value from each list */
@@ -84,7 +84,7 @@ result: subst(x = base, expanded);
 
 /* Build answer as a string in the form "3log(2)" (no asterisk) */
 correct: subst(x = base, expanded);
-]]></text>
+</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>

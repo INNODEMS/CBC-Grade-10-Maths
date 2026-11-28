@@ -88,8 +88,8 @@ Therefore, the factorised form is:
     </stackversion>
     <questionvariables>
       <text>/* Random constants */
-a: rand(30) + 2;
-b: rand(30) + 2;
+a: rand_with_step(2, 12, 1);
+b: rand_with_prohib(1, 12, sublist(makelist(t, t, 1, 12), lambda([t], is(gcd(t, a) &gt; 1))));
 
 /* Square values */
 A: a^2;
@@ -173,10 +173,10 @@ The question requires the learner to recognise a quadratic expression of the for
       <node>
         <name>0</name>
         <description>checks for the correct answer</description>
-        <answertest>EqualComAss</answertest>
+        <answertest>FacForm</answertest>
         <sans>ans1</sans>
         <tans>correct</tans>
-        <testoptions/>
+        <testoptions>x</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -284,7 +284,7 @@ The question requires the learner to recognise a quadratic expression of the for
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-5-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You did not factorise the expression. Kindly look at the worked solution below to understand how perfect square identities are applied.</p>]]></text>
+          <text><![CDATA[<p>Your expression is equal to the original, but it is not factorised as a difference of two squares.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>

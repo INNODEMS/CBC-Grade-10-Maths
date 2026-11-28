@@ -2,7 +2,7 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>A bag has 6 red and 4 blue balls.</text>
+      <text>Two draws with replacement</text>
     </name>
     <questiontext format="moodle_auto_format">
       <text><![CDATA[<p>A bag has {@ball1@} {@ball1c@} and {@ball2@} {@ball2c@} balls. One ball is drawn, replaced, and then another is drawn. Find the probability that:</p>
@@ -277,5 +277,53 @@ ta1w: pball2*pball12 + pball1*pball21;</text>
     <deployedseed>1124684449</deployedseed>
     <deployedseed>1913818216</deployedseed>
     <deployedseed>817589328</deployedseed>
+  <qtest>
+      <testcase>1</testcase>
+      <description>Correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      </qtest>
+  <qtest>
+      <testcase>2</testcase>
+      <description>Without replacement</description>
+      <testinput>
+        <name>ans1</name>
+        <value>taw</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta1w</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
+        <expectedanswernote>prt3-2-T</expectedanswernote>
+      </expected>
+      </qtest>
   </question>
 </quiz>

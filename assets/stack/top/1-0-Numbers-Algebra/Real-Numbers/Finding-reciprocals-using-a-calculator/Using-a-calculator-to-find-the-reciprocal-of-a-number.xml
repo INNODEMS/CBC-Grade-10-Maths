@@ -44,13 +44,9 @@ a: rand(1000) + 1;
 ta: float(1/a);
 
 /* First choose integer part (0-9), then decimal part (0-999) */
-b_int: rand(5999)+2;  
-b_dec: rand(10000);  
-b1: float(b_int / b_dec);
-b:decimalplaces(b1,4);
-b_ta: 1.0/b;
-
-if b = 0 then b: 0.00001;  /* Ensure not zero */
+/* a decimal from 1.001 to 99.999 (never zero) */
+b: rand_with_step(1001, 99999, 1)/1000;
+b_ta: float(1/b);
 
 /* Calculate reciprocals */
 ta1: decimalplaces(ta,4);
@@ -141,10 +137,10 @@ ta2: decimalplaces(b_ta,4);
       <node>
         <name>0</name>
         <description>Checks for the correct reciprocal</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
-        <testoptions>4</testoptions>
+        <testoptions>0.00011</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -200,10 +196,10 @@ ta2: decimalplaces(b_ta,4);
       <node>
         <name>0</name>
         <description>Checks for the correct reciprocal</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
         <tans>ta2</tans>
-        <testoptions>4</testoptions>
+        <testoptions>0.00011</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>

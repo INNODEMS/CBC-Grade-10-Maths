@@ -8,7 +8,7 @@
       <text><![CDATA[<p>Two cyclists start {@D@} km apart and ride towards each other.
 Cyclist A rides at {@vA1@} km/h for the first {@tA_min@} minutes, then continues at {@vA2@} km/h.
 Cyclist B rides at {@vB1@} km/h for the first {@tB_min@} minutes, then continues at {@vB2@} km/h.</p>
-<p>When do they meet?</p>
+<p>How many hours after starting do they meet? Give your answer to 2 decimal places.</p>
 <p>[[input:ans1]] hours [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
@@ -189,7 +189,7 @@ wrong_minutes :
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -207,10 +207,10 @@ wrong_minutes :
       <node>
         <name>0</name>
         <description>Checks for the correct time</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
-        <testoptions/>
+        <testoptions>0.006</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -232,10 +232,10 @@ wrong_minutes :
       <node>
         <name>1</name>
         <description>Checks for incorrect time</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>wrong1</tans>
-        <testoptions/>
+        <testoptions>0.006</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -257,10 +257,10 @@ wrong_minutes :
       <node>
         <name>2</name>
         <description>Checks for incorrect time</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>wrong_minutes</tans>
-        <testoptions/>
+        <testoptions>0.006</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -380,5 +380,19 @@ wrong_minutes :
     <deployedseed>754872456</deployedseed>
     <deployedseed>2059291963</deployedseed>
     <deployedseed>1024841015</deployedseed>
+  <qtest>
+      <testcase>1</testcase>
+      <description>Correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      </qtest>
   </question>
 </quiz>

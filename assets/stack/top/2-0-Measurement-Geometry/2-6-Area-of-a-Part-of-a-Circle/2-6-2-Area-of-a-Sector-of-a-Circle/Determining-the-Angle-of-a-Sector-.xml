@@ -89,7 +89,7 @@
     </stackversion>
     <questionvariables>
       <text>/* Randomize radius r in the range [1.0, 2.0) */
-r : rand(100) + 1;
+r : rand_with_step(7, 70, 7);   /* multiples of 7 suit pi = 22/7 */
 
 /* Randomize angle θ in degrees in the range [20°, 90°) */
  theta_deg: rand(60) + 25;
@@ -168,7 +168,7 @@ The formula for the area of a sector is:  \(\text{Area}=\frac{\theta}{360} \time
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>0</mustverify>
@@ -186,10 +186,10 @@ The formula for the area of a sector is:  \(\text{Area}=\frac{\theta}{360} \time
       <node>
         <name>0</name>
         <description>Checks for the correct angle subtended at the center.</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>theta_deg</tans>
-        <testoptions>0.05</testoptions>
+        <testoptions>0.5</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -211,18 +211,18 @@ The formula for the area of a sector is:  \(\text{Area}=\frac{\theta}{360} \time
       <node>
         <name>1</name>
         <description>Checks for Forgetting to Square the Radius:</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>solved_angle</tans>
-        <testoptions/>
+        <testoptions>0.5</testoptions>
         <quiet>0</quiet>
         <truescoremode>+</truescoremode>
-        <truescore>0.5</truescore>
+        <truescore>0</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>Good job! Just a quick note remember to square the radius \(\text{ r}={@r@}\text{cm}\) before using it in the formula. You missed this step, which is crucial for getting the correct answer. Double-check your calculations and keep going!"</p>]]></text>
+          <text><![CDATA[<p>It looks as if you used \(r\) instead of \(r^2\). Square the radius first: \({@r@}^2 = {@r_square@}\).</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -251,31 +251,31 @@ The formula for the area of a sector is:  \(\text{Area}=\frac{\theta}{360} \time
     <deployedseed>670513795</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description>Test case assuming the teacher's input gets full marks.</description>
+      <description>Correct</description>
       <testinput>
         <name>ans1</name>
         <value>theta_deg</value>
       </testinput>
       <expected>
         <name>prt1</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
         <expectedanswernote>prt1-1-T</expectedanswernote>
       </expected>
-    </qtest>
-    <qtest>
+      </qtest>
+  <qtest>
       <testcase>2</testcase>
-      <description>Checks for Forgetting to Square the Radius:</description>
+      <description>Forgot to square r</description>
       <testinput>
         <name>ans1</name>
         <value>solved_angle</value>
       </testinput>
       <expected>
         <name>prt1</name>
-        <expectedscore>0.5000000</expectedscore>
-        <expectedpenalty/>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
         <expectedanswernote>prt1-2-T</expectedanswernote>
       </expected>
-    </qtest>
+      </qtest>
   </question>
 </quiz>

@@ -24,18 +24,18 @@
       <text>2025073100</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[/* Random probability value (including edge cases) */
-p_val: rand_with_step(0,1,0.1);
+      <text>/* Random probability value (including edge cases) */
+p_val: rand([-0.3, -0.05, 1.2, 1.5, 0, 0.25, 0.6, 0.95, 1, 1.05]);   /* valid and invalid values */
 
 /* Correct classification */
-correct_ans: if p_val >= 0 and p_val <= 1 then "Yes" else "No";
+correct_ans: if p_val &gt;= 0 and p_val &lt;= 1 then "Yes" else "No";
 
 /* Dropdown matrix (STACK-approved pattern) */
 m_ans: [
   ["Yes", is(correct_ans = "Yes")],
   ["No",  is(correct_ans = "No")]
 ];
-]]></text>
+</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>

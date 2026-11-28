@@ -19,7 +19,7 @@ var board = JXG.JSXGraph.initBoard(divid, {
 
     });
     var r = 4; // radius in cm
-    var angle = 108; // degrees
+    var angle = {#theta_deg#}; // degrees
     var theta = angle * Math.PI / 180; // radians
 
     // Center at (2,2)
@@ -82,7 +82,7 @@ var board = JXG.JSXGraph.initBoard(divid, {
 [[/jsxgraph]]
 </p>
 <p>
-Calculate the area of the circular segment formed by the walking path \(\text{Correct to 4 s.f}\).
+Calculate the area of the circular segment formed by the walking path correct to 4 significant figures. (Use \(\pi=\dfrac{22}{7}\).)
 </p>
 
 <p>\(\text{Area of the Circular segment}=\)[[input:ans1]]\(\,\text{cm}^2\)[[validation:ans1]][[feedback:prt1]]</p>]]></text>
@@ -139,7 +139,7 @@ A&=\frac{1}{2} \times {@radius@} \times {@radius@} \times \sin\,{@theta_deg@}^\c
     <questionvariables>
       <text>/* Step 1: Randomize radius and angle */
 radius : rand_with_step(7,140,7);        /* radius between 10 and 20 */
-theta_deg : rand_with_step(10,180,10);   /* angle between 60° and 135° */
+theta_deg : rand_with_step(40,160,10);   /* angle between 60° and 135° */
 R:radius^2;
 
 /* Step 2: Area of sector */
@@ -218,10 +218,10 @@ Area_segment:decimalplaces(area_segment,4);</text>
       <node>
         <name>0</name>
         <description>Checks for the correct area of the segment.</description>
-        <answertest>NumAbsolute</answertest>
+        <answertest>NumRelative</answertest>
         <sans>ans1</sans>
         <tans>Area_segment</tans>
-        <testoptions>4</testoptions>
+        <testoptions>0.0006</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>

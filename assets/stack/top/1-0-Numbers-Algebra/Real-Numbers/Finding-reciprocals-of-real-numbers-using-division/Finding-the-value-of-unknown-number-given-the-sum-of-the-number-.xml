@@ -5,17 +5,15 @@
       <text>Finding the value of unknown number given the sum of the number and its reciprocal</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p> The sum of a number and its reciprocal is \( {@sum@} \). Find the number.</p>
+      <text><![CDATA[<p> The sum of a number and its reciprocal is \( {@sum@} \). There are two possible numbers. Find both.</p>
 <p>Number = [[input:ans1]] or  [[input:ans2]] [[validation:ans1]] [[feedback:prt1]] [[validation:ans2]] [[feedback:prt2]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked Solution</h3>
-<p> Let the number be \( x \) such that<br>
-\( x + \frac{1}{x} = {@sum@} \)<br>
-Next multiply both sides by \( x \): \( x^2 + 1 = {@sum@}x \)<br>
-\( x^2 - {@sum@}x + 1 = 0 \)<br>
-Solving the quadratic: \( x = {@ta1@} \) or \( x = {@ta1_alt@} \)<br>
-</p>]]></text>
+<p>Write the sum as a whole number plus a fraction: \( {@sum@} = {@n@} + \frac{1}{@n@} \).</p>
+<p>This has the form <em>number + its reciprocal</em>, so the number is \( {@n@} \) (its reciprocal is \( \frac{1}{@n@} \)).</p>
+<p>The number could also be \( \frac{1}{@n@} \): its reciprocal is \( {@n@} \), and the sum is the same.</p>
+<p>So the two possible numbers are \( {@n@} \) and \( \frac{1}{@n@} \), in either order.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -27,12 +25,15 @@ Solving the quadratic: \( x = {@ta1@} \) or \( x = {@ta1_alt@} \)<br>
     <questionvariables>
       <text>/* Problem 1: x + 1/x = sum */
 /* Choose sum so solutions are nice: sum = n + 1/n for some integer n */
-n: rand(84) + 2;
+n: rand(8) + 2;
 sum: n + 1/n;
 ta1: n;
 ta1_alt: 1/n;
 /*mistake-student used the sum as the reciprocal of the number*/
-mistake_ta1:denom(sum)/num(sum);</text>
+mistake_ta1:denom(sum)/num(sum);
+/* either order is accepted */
+sols: [ta1, ta1_alt];
+</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
@@ -109,14 +110,16 @@ mistake_ta1:denom(sum)/num(sum);</text>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text/>
+        <text>ok: is(member(ratsimp(ans1), sols));
+dup: false;
+</text>
       </feedbackvariables>
       <node>
         <name>0</name>
         <description>Checks for the correct number</description>
         <answertest>AlgEquiv</answertest>
-        <sans>ans1</sans>
-        <tans>ta1</tans>
+        <sans>ok and not dup</sans>
+        <tans>true</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
@@ -168,14 +171,16 @@ mistake_ta1:denom(sum)/num(sum);</text>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text/>
+        <text>ok: is(member(ratsimp(ans2), sols));
+dup: is(ratsimp(ans2) = ratsimp(ans1));
+</text>
       </feedbackvariables>
       <node>
         <name>0</name>
         <description>Checks for the correct value of the unknown</description>
         <answertest>AlgEquiv</answertest>
-        <sans>ans2</sans>
-        <tans>ta1_alt</tans>
+        <sans>ok and not dup</sans>
+        <tans>true</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
@@ -200,7 +205,7 @@ mistake_ta1:denom(sum)/num(sum);</text>
         <description>Checks for incorrect value of the number</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans2</sans>
-        <tans>0</tans>
+        <tans>ans1</tans>
         <testoptions/>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
@@ -209,7 +214,7 @@ mistake_ta1:denom(sum)/num(sum);</text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You have incorrectly calculated the value of the unknown number</p>]]></text>
+          <text><![CDATA[<p>You gave the same number twice. The other number is its reciprocal.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -299,5 +304,53 @@ mistake_ta1:denom(sum)/num(sum);</text>
         <expectedanswernote>prt2-1-T</expectedanswernote>
       </expected>
     </qtest>
+  <qtest>
+      <testcase>2</testcase>
+      <description>Either order is correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1_alt</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      </qtest>
+  <qtest>
+      <testcase>3</testcase>
+      <description>Same number twice</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
+      </expected>
+      </qtest>
   </question>
 </quiz>

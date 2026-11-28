@@ -11,7 +11,7 @@ A motorist left <strong>Nakuru</strong> for <strong>Nairobi</strong>, a distance
 <p>Another motorist left <strong>Nairobi</strong> for <strong>Nakuru</strong> at {@t2_time_str@} am and travelled at {@v2@} km/h.
 </p>
 <ol type="a">
-<li>Find the time they met:<br><br>\({@t2_time_str@}\,\, \text{am} + \)[[input:ans1]] hours [[validation:ans1]] [[feedback:prt1]]</li>
+<li>Give answers to 2 decimal places where necessary. Find the time they met:<br><br>\({@t2_time_str@}\,\, \text{am} + \)[[input:ans1]] hours [[validation:ans1]] [[feedback:prt1]]</li>
 <br>
 <li>How far from Nairobi did they meet?:<br><br> [[input:ans2]] km [[validation:ans2]] [[feedback:prt2]]</li>
 </ol>]]></text>
@@ -42,12 +42,12 @@ A motorist left <strong>Nakuru</strong> for <strong>Nairobi</strong>, a distance
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[/* Total distance between towns (km) */
+      <text>/* Total distance between towns (km) */
 D : rand(7)*20 + 200;
 
 /* Speeds (km/h) */
 v1 : rand(5)*10 + 70;
-v2 : rand(5)*10 + 90;
+v2 : v1 + 10*(rand(4) + 1);   /* always faster, so v2 - v1 is never 0 */
 
 /* Start time of first motorist (hours, 24h clock) */
 h_start : rand(3) + 7;
@@ -79,7 +79,7 @@ ta1 : t_after_2;
 ta2 : d_from_nairobi;
 
 /* Helper to format minutes as two digits */
-twodig(n) := if n < 10 then sconcat("0", string(n)) else string(n);
+twodig(n) := if n &lt; 10 then sconcat("0", string(n)) else string(n);
 
 /* Convert times to hh:mm strings */
 t1_h : floor(t1_start);
@@ -91,7 +91,7 @@ t2_m : 60*(t2_start - t2_h);
 t2_time_str : sconcat(string(t2_h), ":", twodig(t2_m));
 
 /*mistake*/
-v_rel_wrong : v1 - v2;  /* Should be v1 + v2 */
+v_rel_wrong : v2 - v1;  /* Should be v1 + v2 */
 mistake_ta1 : d_remaining / v_rel_wrong;
 /* WRONG CODE - Using full distance D */
 t_after_2_wrong2 : D / (v1 + v2);  /* Should be d_remaining */
@@ -100,7 +100,7 @@ d_from_nairobi_wrong : v1 * t_after_2;  /* Should be v2 */
 /* WRONG CODE - Using delay time instead of travel time */
 d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
 
-]]></text>
+</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
@@ -166,7 +166,7 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -184,10 +184,10 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       <node>
         <name>0</name>
         <description>Checks for the correct time </description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
-        <testoptions/>
+        <testoptions>0.006</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -209,10 +209,10 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       <node>
         <name>1</name>
         <description>Checks for incorrect time</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>mistake_ta1</tans>
-        <testoptions/>
+        <testoptions>0.006</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -234,10 +234,10 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       <node>
         <name>2</name>
         <description>Checks for incorrect time</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>t_after_2_wrong2</tans>
-        <testoptions/>
+        <testoptions>0.006</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -268,10 +268,10 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       <node>
         <name>0</name>
         <description>Checks for correct distance</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
         <tans>ta2</tans>
-        <testoptions/>
+        <testoptions>0.006</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -293,10 +293,10 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       <node>
         <name>1</name>
         <description>Checks for incorrect distance</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
         <tans>d_from_nairobi_wrong</tans>
-        <testoptions/>
+        <testoptions>0.006</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -318,10 +318,10 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       <node>
         <name>2</name>
         <description>Checks for incorrect distance</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
         <tans>d_from_nairobi_wrong2</tans>
-        <testoptions/>
+        <testoptions>0.006</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -431,5 +431,29 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
     <deployedseed>1044550400</deployedseed>
     <deployedseed>579122883</deployedseed>
     <deployedseed>1599259407</deployedseed>
+  <qtest>
+      <testcase>1</testcase>
+      <description>Correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      </qtest>
   </question>
 </quiz>

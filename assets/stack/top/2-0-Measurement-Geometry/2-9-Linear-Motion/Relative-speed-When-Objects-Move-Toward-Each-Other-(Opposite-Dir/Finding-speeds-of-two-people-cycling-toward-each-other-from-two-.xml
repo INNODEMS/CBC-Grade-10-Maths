@@ -164,7 +164,7 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -182,7 +182,7 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -200,10 +200,10 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       <node>
         <name>0</name>
         <description>Checks for the correct speed</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
-        <testoptions/>
+        <testoptions>0.01</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -225,10 +225,10 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       <node>
         <name>1</name>
         <description>Checks for incorrect speed</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>distractor1_a</tans>
-        <testoptions/>
+        <testoptions>0.01</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -251,10 +251,10 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       <node>
         <name>2</name>
         <description>Checks for incorrect speed</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>distractor3_faster</tans>
-        <testoptions/>
+        <testoptions>0.01</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -286,10 +286,10 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       <node>
         <name>0</name>
         <description>Checks for correct speed</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
         <tans>ta2</tans>
-        <testoptions/>
+        <testoptions>0.01</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -311,10 +311,10 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       <node>
         <name>1</name>
         <description>Checks for incorrect speed</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
         <tans>distractor1_b</tans>
-        <testoptions/>
+        <testoptions>0.01</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -337,10 +337,10 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       <node>
         <name>2</name>
         <description>Checks for incorrect speed</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
         <tans>distractor3_slower </tans>
-        <testoptions/>
+        <testoptions>0.01</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -461,5 +461,29 @@ slower_name : if shila_faster then name2 else name1;]]></text>
     <deployedseed>215909567</deployedseed>
     <deployedseed>583511141</deployedseed>
     <deployedseed>891834829</deployedseed>
+  <qtest>
+      <testcase>1</testcase>
+      <description>Correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      </qtest>
   </question>
 </quiz>

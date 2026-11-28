@@ -131,7 +131,13 @@ ta_largest: length(ta);
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text/>
+        <text>/* indices the student ticked that are right / wrong */
+picked: setify(ans1);
+good: intersect(picked, setify(mcq_correct(ta)));
+bad: setdifference(picked, setify(mcq_correct(ta)));
+badshow: map(lambda([o], o[3]), sublist(ta, lambda([o], elementp(o[1], bad))));
+onlygood: is(cardinality(bad) = 0);
+</text>
       </feedbackvariables>
       <node>
         <name>0</name>
@@ -161,26 +167,26 @@ ta_largest: length(ta);
       <node>
         <name>1</name>
         <description/>
-        <answertest>SubstEquiv</answertest>
-        <sans>ans1</sans>
-        <tans>mcq_correct(ta)</tans>
+        <answertest>AlgEquiv</answertest>
+        <sans>onlygood</sans>
+        <tans>true</tans>
         <testoptions/>
         <quiet>0</quiet>
-        <truescoremode>+</truescoremode>
-        <truescore>0</truescore>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>Every number you ticked is rational, but you missed at least one. There are exactly three.</p>]]></text>
         </truefeedback>
-        <falsescoremode>-</falsescoremode>
+        <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-2-F</falseanswernote>
         <falsefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>These numbers you ticked are <strong>not</strong> rational: \({@badshow@}\). Check each one: a square root of a perfect square, a fraction, or a decimal that ends or repeats is rational.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -199,5 +205,33 @@ ta_largest: length(ta);
         <expectedanswernote>prt1-1-T</expectedanswernote>
       </expected>
     </qtest>
+  <qtest>
+      <testcase>2</testcase>
+      <description>Only correct choices, but not all of them</description>
+      <testinput>
+        <name>ans1</name>
+        <value>[mcq_correct(ta)[1]]</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.5</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      </qtest>
+  <qtest>
+      <testcase>3</testcase>
+      <description>A wrong choice ticked</description>
+      <testinput>
+        <name>ans1</name>
+        <value>append(mcq_correct(ta), [first(sublist(ta, lambda([o], not o[2])))[1]])</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
+        <expectedanswernote>prt1-2-F</expectedanswernote>
+      </expected>
+      </qtest>
   </question>
 </quiz>
