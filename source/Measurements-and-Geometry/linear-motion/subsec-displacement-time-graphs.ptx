@@ -1583,13 +1583,13 @@
                 <ol xml:id="auto_eczv9026">
                     <li xml:id="auto_n08w6lor">
                         <p xml:id="auto_3gs7o6ve">
-                          The car accelerates from rest to a displacement of <m>20</m> m in the first <m>8</m> seconds.
+                          The car moves away from the starting point, reaching a displacement of <m>20</m> m after <m>8</m> seconds (its velocity varies slightly, since the graph is not one straight line).
                        </p>
                        <p xml:id="auto_vk36ama3">
                          The car remains at rest from <m>8</m> to <m>10</m> seconds.
                        </p>
                        <p xml:id="auto_xzieh39p">
-                         The car then decelerates back to the starting point over the next <m>6</m> seconds.
+                         The car then moves back towards the starting point (negative velocity) and reaches it at <m>16</m> seconds.
                        </p>
                     </li>
                     <li xml:id="auto_mi5cigan">
@@ -1602,10 +1602,10 @@
                                 <p xml:id="auto_38qe1aoz">From 0 to 6 seconds: Velocity = <m>\frac{16 \, \text{m}}{6 \, \text{s}} = 2.67 \, \text{m/s}</m></p>
                             </li>
                             <li xml:id="auto_hfj8e9zg">
-                                <p xml:id="auto_heuyo9de">From 6 to 10 seconds: Velocity = <m>0 \, \text{m/s}</m> (car is at rest)</p>
+                                <p xml:id="auto_heuyo9de">From 6 to 10 seconds: average velocity <m>= \frac{20 - 16}{4} = 1 \, \text{m/s}</m> (the car moves at <m>2</m> m/s from 6 to 8 s, then rests from 8 to 10 s)</p>
                             </li>
                             <li xml:id="auto_szi9284k">
-                                <p xml:id="auto_kzx15edf">From 10 to 16 seconds: Velocity = <m>\frac{-15 \, \text{m}}{6 \, \text{s}} = -2.5 \, \text{m/s}</m></p>
+                                <p xml:id="auto_kzx15edf">From 10 to 16 seconds: average velocity <m>= \frac{0 - 20}{6} \approx -3.33 \, \text{m/s}</m> (moving back towards the start)</p>
                             </li>
                         </ul>
                     </li>
@@ -1622,7 +1622,7 @@
                     <ul xml:id="auto_shheysbh">
                         <li xml:id="auto_86mp4ede">
                             <p xml:id="auto_qv5c69gk">
-                                The runner starts from rest and accelerates uniformly for <m>\text{ 5 seconds}</m>, covering a displacement of <m>\text{25 meters}</m>.
+                                The runner starts from rest and accelerates uniformly for <m>\text{ 10 seconds}</m>, covering a displacement of <m>\text{25 meters}</m>.
                             </p>
                         </li>
                         <li xml:id="auto_5iu6ajyc">
@@ -1632,7 +1632,7 @@
                         </li>
                         <li xml:id="auto_yhbpr0oo">
                             <p xml:id="auto_8gh6knhu">
-                                The runner then decelerates uniformly for <m>\text{ 5 seconds}</m> until stopping at <m>\text{ 100 meteres}</m>.
+                                The runner then decelerates uniformly for <m>\text{ 10 seconds}</m> until stopping at <m>\text{ 100 metres}</m>.
                             </p>
                         </li>
                     </ul>
@@ -1652,7 +1652,7 @@
                         </li>
                         <li xml:id="auto_bo6nzb68">
                             <p xml:id="auto_rt2wt6m8">
-                                Calculate the acceleration during the first <m>\text{ 5 seconds}</m>.
+                                Calculate the acceleration during the first <m>\text{ 10 seconds}</m>.
                             </p>
                         </li>
                         <li xml:id="auto_1658r7my">
@@ -1681,7 +1681,7 @@
                                 
                                 % Axis labels
                                 % Time axis: 0,5,15,20
-                                \foreach \x/\t in {0/0, 2.5/5, 7.5/15, 10/20}
+                                \foreach \x/\t in {0/0, 3.333/10, 6.667/20, 10/30}
                                     \draw (\x, -0.1) -- (\x, 0.1) node[below] {\t};
                                 
                                 % Displacement axis: 0,25,75,100
@@ -1690,10 +1690,10 @@
                                 
                                 % Phase 1: Uniform acceleration (0-5s, 0-25m) - PARABOLA
                                 % s = (1/2)*a*t², with s=25 at t=5 → a=2 m/s²
-                                \draw[thick, blue] (0,0) parabola (2.5,1.25);
+                                \draw[thick, blue] (0,0) parabola (3.333,1.25);
                                 
                                 % Phase 2: Constant velocity (5-15s, 25-75m) - STRAIGHT LINE
-                                \draw[thick, blue] (2.5,1.25) -- (7.5,3.75);
+                                \draw[thick, blue] (3.333,1.25) -- (6.667,3.75);
                                 
                                 % Grid
                                 \draw[gray, very thin, step=0.5] (0,0) grid (10,5);
@@ -1702,12 +1702,12 @@
                                 % To get a parabola ending with zero slope at (10,5):
                                 % Equation: s = 100 - 0.5*a*(20-t)², with a=2 m/s²
                                 % But easier: draw parabola from (7.5,3.75) to (10,5) with bend
-                                \draw[thick, blue] (7.5,3.75) parabola[bend at end] (10,5);
+                                \draw[thick, blue] (6.667,3.75) parabola[bend at end] (10,5);
                                 
                                 % Mark points
-                                \fill (2.5,1.25) circle (3pt) node[below right] {(5,25)};
-                                \fill (7.5,3.75) circle (3pt) node[above left] {(15,75)};
-                                \fill (10,5) circle (3pt) node[above right] {(20,100)};
+                                \fill (3.333,1.25) circle (3pt) node[below right] {(10,25)};
+                                \fill (6.667,3.75) circle (3pt) node[above left] {(20,75)};
+                                \fill (10,5) circle (3pt) node[above right] {(30,100)};
                                 
                                 % Title
                                 \node[above] at (5,5.5) {Displacement-Time Graph for Runner's Motion};
@@ -1723,17 +1723,17 @@
                         </li>
                         <li xml:id="auto_js2etzli">
                             <p xml:id="auto_491jtm51">
-                                The acceleration during the first <m>5</m> seconds is <m>\frac{25 \, \text{m}}{(5 \, \text{s})^2} = 2 \, \text{m/s}^2</m>.
+                                In the first <m>10</m> seconds the runner speeds up from <m>0</m> to <m>5</m> m/s (the constant speed), so <m>a = \frac{5 - 0}{10} = 0.5 \, \text{m/s}^2</m>. (Check: <m>s = \frac{1}{2} \times 0.5 \times 10^2 = 25</m> m.)
                             </p>
                         </li>
                         <li xml:id="auto_j20d75n4">
                             <p xml:id="auto_mvsciol3">
-                                The total time taken to complete the journey is <m>5 + 10 + 5 = 20 \, \text{seconds}</m>.
+                                The total time taken to complete the journey is <m>10 + 10 + 10 = 30 \, \text{seconds}</m>.
                             </p>
                         </li>
                         <li xml:id="auto_kvb7p2u0">
                             <p xml:id="auto_n7ctevrj">
-                                The average velocity for the entire motion is <m>\frac{100 \, \text{m}}{20 \, \text{s}} = 5 \, \text{m/s}</m>.
+                                The average velocity for the entire motion is <m>\frac{100 \, \text{m}}{30 \, \text{s}} \approx 3.33 \, \text{m/s}</m>.
                             </p>
                         </li>
                     </ol>
