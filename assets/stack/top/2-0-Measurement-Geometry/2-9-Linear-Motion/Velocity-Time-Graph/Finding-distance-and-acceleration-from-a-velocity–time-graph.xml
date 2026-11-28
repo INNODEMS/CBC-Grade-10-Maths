@@ -23,7 +23,7 @@ var vmax = {#vmax#};
 var T = {#T#};
 
 var board = JXG.JSXGraph.initBoard(BOARDID, {
-  boundingbox: [-T*0.05, vmax*1.2, T*1.05, -vmax*0.15],
+  boundingbox: [-T*0.15, vmax*1.25, T*1.15, -vmax*0.25],
   axis: true,
   grid: true,
   showCopyright: false,
@@ -31,13 +31,13 @@ var board = JXG.JSXGraph.initBoard(BOARDID, {
   pan: {enabled: false},
   zoom: {enabled: false},
   defaultAxes: {
-    x: { name: 'Time (s)', withLabel: true, label: {position: 'rt', offset: [-25, 15]} },
-    y: { name: 'Velocity (m/s)', withLabel: true, label: {position: 'rt', offset: [-80, -10]} }
+    x: { name: 'Time (s)', withLabel: true, label: {position: 'rt', offset: [-30, -25]} },
+    y: { name: 'Velocity (m/s)', withLabel: true, label: {position: 'rt', offset: [-35, 15]} }
   }
 });
 
 // Explicit origin zero
-board.create('text', [-T*0.015, -vmax*0.02, '0'], {
+board.create('text', [-T*0.02, -vmax*0.03, '0'], {
     anchorX: 'right', anchorY: 'top', fontSize: 14, fixed: true, highlight: false
 });
 
@@ -59,7 +59,8 @@ var B = board.create('point', {#B_init#}, {
   snapToGrid: true,
   label: { visible: false }
 });
-board.create('text', [() => B.X() + 0.5, () => B.Y() + 1.5, () => `B (${Math.round(B.X())}, ${Math.round(B.Y())})`], {fixed: true, highlight: false});
+// Proportional label positioning so text never overlaps lines
+board.create('text', [() => B.X(), () => B.Y() + vmax*0.06, () => `B (${Math.round(B.X())}, ${Math.round(B.Y())})`], {anchorX: 'middle', fixed: true, highlight: false});
 
 var C = board.create('point', {#C_init#}, {
   name: '',
@@ -68,7 +69,7 @@ var C = board.create('point', {#C_init#}, {
   snapToGrid: true,
   label: { visible: false }
 });
-board.create('text', [() => C.X() + 0.5, () => C.Y() + 1.5, () => `C (${Math.round(C.X())}, ${Math.round(C.Y())})`], {fixed: true, highlight: false});
+board.create('text', [() => C.X(), () => C.Y() + vmax*0.06, () => `C (${Math.round(C.X())}, ${Math.round(C.Y())})`], {anchorX: 'middle', fixed: true, highlight: false});
 
 var D = board.create('point', {#D_init#}, {
   name: '',
@@ -77,7 +78,7 @@ var D = board.create('point', {#D_init#}, {
   snapToGrid: true,
   label: { visible: false }
 });
-board.create('text', [() => D.X() + 0.5, () => D.Y() + 1.5, () => `D (${Math.round(D.X())}, ${Math.round(D.Y())})`], {fixed: true, highlight: false});
+board.create('text', [() => D.X(), () => D.Y() + vmax*0.06, () => `D (${Math.round(D.X())}, ${Math.round(D.Y())})`], {anchorX: 'middle', fixed: true, highlight: false});
 
 // Connect segments
 board.create('segment', [A, B], { strokeWidth: 2, fixed: true, highlight: false });

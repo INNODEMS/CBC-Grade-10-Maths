@@ -5,91 +5,96 @@
       <text>Finding the time taken and the total displacement of the elevator</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>An elevator in a tall office building starts from rest on the ground floor. It accelerates uniformly at \({@a_up@}\) m/s² until it reaches a cruising speed of \({@v_max@}\) m/s.</p>
+      <text><![CDATA[<p>An elevator in a tall office building starts from rest on the ground floor. It accelerates uniformly at <b>\({@a_up@}\) m/s²</b> until it reaches a cruising speed of <b>\({@v_max@}\) m/s</b>.</p>
 
-<p>The elevator maintains this constant speed for \({@t_const@}\) seconds before decelerating uniformly at the same rate to stop at the top floor.</p>
+<p>The elevator maintains this constant speed for <b>\({@t_const@}\) seconds</b> before decelerating uniformly at the same rate to stop at the top floor.</p>
 
-[[jsxgraph width="500px" height="350px"]]
-var board = JXG.JSXGraph.initBoard(divid, {
-    boundingbox: [-1, 8, 15, -2], 
-    axis: true,
-    showCopyright: false,
-   defaultAxes: {
-    x: {
-        name: 'Time (s)',
-        withLabel: true,
-        label: {
-            position: 'rt',
-            offset: [-60, -30]
+<div style="max-width: 600px; width: 100%;">
+[[jsxgraph width="100%" height="350px"]]
+    var v0 = {#v_max#};
+    var t1 = {#t_accel#};
+    var t2 = {#t_accel + t_const#};
+    var t3 = {#t_total#};
+
+    // Expanded top margin (v0*1.5) to ensure the axis arrowhead has room
+    var board = JXG.JSXGraph.initBoard(BOARDID, {
+        boundingbox: [-t3*0.15, v0*1.5, t3*1.15, -v0*0.25], 
+        axis: true,
+        showCopyright: false,
+        pan: {enabled: false},
+        zoom: {enabled: false},
+        defaultAxes: {
+            x: { name: 'Time (s)', withLabel: true, label: {position: 'rt', offset: [-40, -25]} },
+            // Negative y-offset forces the label DOWN, safe inside the box
+            y: { name: 'Velocity (m/s)', withLabel: true, label: {position: 'rt', offset: [15, -20]} }
         }
-    },
-    y: {
-        name: 'Velocity (m/s)',
-        withLabel: true,
-        label: {
-            position: 'rt',
-            offset: [-20, -60],
-            anchorX: 'middle',
-            anchorY: 'middle',
-            rotate: 90
-        }
-    }
-}
-});
+    });
 
-var v0 = {#v_max#};
-var t1 = {#t_accel#};
-var t2 = {#t_accel + t_const#};
-var t3 = {#t_total#};
+    // Explicit origin zero placed cleanly in the bottom-left quadrant
+    board.create('text', [-t3*0.03, -v0*0.05, '0'], {
+        fixed: true, highlight: false
+    });
 
-// Draw the V-T Graph
-board.create('segment', [[0, 0], [t1, v0]], {strokeColor: 'green', strokeWidth: 3, name: 'Accel'});
-board.create('segment', [[t1, v0], [t2, v0]], {strokeColor: 'blue', strokeWidth: 3, name: 'Constant'});
-board.create('segment', [[t2, v0], [t3, 0]], {strokeColor: 'red', strokeWidth: 3, name: 'Decel'});
-
-// Labels
-// board.create('text', [-0.8, v0, v0 + " m/s"], {color: 'blue'});
+    // Draw the V-T Graph
+    board.create('segment', [[0, 0], [t1, v0]], {strokeColor: 'green', strokeWidth: 3, name: 'Accel', fixed: true, highlight: false});
+    board.create('segment', [[t1, v0], [t2, v0]], {strokeColor: 'blue', strokeWidth: 3, name: 'Constant', fixed: true, highlight: false});
+    board.create('segment', [[t2, v0], [t3, 0]], {strokeColor: 'red', strokeWidth: 3, name: 'Decel', fixed: true, highlight: false});
 [[/jsxgraph]]
+</div>
+<br>
+<p><i>(For the calculations below, give your answers correct to <b>2 decimal places</b>.)</i></p>
 
 <ol>
-    <li>Calculate the time taken for the elevator to reach its cruising speed. [[input:ans1]] s [[validation:ans1]] [[feedback:prt1]]</li>
-    <li>Calculate the total height (vertical displacement) of the building from the ground floor to the top floor. [[input:ans2]] m [[validation:ans2]] [[feedback:prt2]]</li>
+    <li>Calculate the time taken for the elevator to reach its cruising speed.<br>
+    [[input:ans1]] <b>s</b> [[validation:ans1]] [[feedback:prt1]]</li>
+    <br>
+    <li>Calculate the total height (vertical displacement) of the building from the ground floor to the top floor.<br>
+    [[input:ans2]] <b>m</b> [[validation:ans2]] [[feedback:prt2]]</li>
 </ol>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked Solution</h3>
-<p>The elevator starts from rest \(u = 0\) and accelerates uniformly. We use the acceleration formula:</p>
-\(\begin{align}
+<p>The elevator starts from rest (\(u = 0\)) and accelerates uniformly. We use the acceleration formula:</p>
+<p>
+\[ \begin{aligned}
 v &= u + at \\
 {@v_max@} &= 0 + ({@a_up@} \times t_1) \\
 t_1 &= \frac{{@v_max@}}{{@a_up@}} \\
-t_1 &= {@ta1@} \text{ s}
-\end{align}\)
+t_1 &\approx {@disp_ta1@} \text{ s}
+\end{aligned} \]
+</p>
+
 <p>To find the total displacement (height) of the elevator, we calculate the area under each section of the Velocity-Time graph:</p>
 
-<b>Step 1: Distance during Acceleration</b>
+<h4>Step 1: Distance during Acceleration</h4>
 <p>The elevator accelerates from 0 to {@v_max@} m/s:</p>
-\(\begin{align}
+<p>
+\[ \begin{aligned}
 s_1 &= \frac{1}{2} \times \text{base} \times \text{height} \\
-s_1 &= 0.5 \times {@ta1@} \times {@v_max@} \\
-s_1 &= {@dist_accel@} \text{ m}
-\end{align}\)
+s_1 &= 0.5 \times {@disp_ta1@} \times {@v_max@} \\
+s_1 &\approx {@disp_dist_accel@} \text{ m}
+\end{aligned} \]
+</p>
 
-<p>Step 2: Distance at Constant Velocity</p>
+<h4>Step 2: Distance at Constant Velocity</h4>
 <p>The elevator travels at a steady speed for {@t_const@} seconds:</p>
-\(\begin{align}
+<p>
+\[ \begin{aligned}
 s_2 &= \text{velocity} \times \text{time} \\
 s_2 &= {@v_max@} \times {@t_const@} \\
-s_2 &= {@dist_const@} \text{ m}
-\end{align}\)
+s_2 &= {@disp_dist_const@} \text{ m}
+\end{aligned} \]
+</p>
 
-<p>Step 3: Total Displacement</p>
-<p>Assuming symmetrical deceleration, the total height is the sum of all phases:</p>
-\(\begin{align}
-s_{total} &= s_{accel} + s_{const} + s_{decel} \\
-s_{total} &= {@dist_accel@} + {@dist_const@} + {@dist_accel@} \\
-s_{total} &= {@ta2@} \text{ m}
-\end{align}\)]]></text>
+<h4>Step 3: Total Displacement</h4>
+<p>Assuming symmetrical deceleration, the final section has the same area as the first. The total height is the sum of all phases:</p>
+<p>
+\[ \begin{aligned}
+s_{\text{total}} &= s_{\text{accel}} + s_{\text{const}} + s_{\text{decel}} \\
+s_{\text{total}} &= {@disp_dist_accel@} + {@disp_dist_const@} + {@disp_dist_accel@} \\
+s_{\text{total}} &\approx {@disp_ta2@} \text{ m}
+\end{aligned} \]
+</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -100,7 +105,7 @@ s_{total} &= {@ta2@} \text{ m}
     </stackversion>
     <questionvariables>
       <text>/* 1. Motion Parameters */
-a_up: 1 + rand(3);     /* Acceleration: 1 to 2 m/s^2 */
+a_up: 1 + rand(3);      /* Acceleration: 1 to 2 m/s^2 */
 v_max: 3 + rand(3);          /* Constant velocity: 3 to 5 m/s */
 t_const: 4 + rand(5);        /* Time at constant velocity: 4 to 8 s */
 
@@ -114,19 +119,28 @@ dist_accel: 1/2 * v_max * t_accel;
 dist_const: v_max * t_const;
 total_disp: (2 * dist_accel) + dist_const;
 
-/* 4. Teacher Answers */
+/* 4. Teacher Answers (Exact) */
 ta1: t_accel;
-ta2: total_disp;</text>
+ta2: total_disp;
+
+/* 5. Floats for display and grading */
+ta1_float: float(t_accel);
+disp_ta1: dispdp(ta1_float, 2);
+
+dist_accel_float: float(dist_accel);
+disp_dist_accel: dispdp(dist_accel_float, 2);
+
+dist_const_float: float(dist_const);
+disp_dist_const: dispdp(dist_const_float, 2);
+
+ta2_float: float(total_disp);
+disp_ta2: dispdp(ta2_float, 2);</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@a_up@}</p>
-<p>{@v_max@}</p>
-<p>{@t_const@}</p>
-<p>{@ta1@}</p>
-<p>{@ta2@}</p>]]></text>
+      <text><![CDATA[<p>a: {@a_up@}, vmax: {@v_max@}, t_const: {@t_const@} | t1: {@disp_ta1@}, s_total: {@disp_ta2@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -156,8 +170,8 @@ ta2: total_disp;</text>
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>ta1</tans>
-      <boxsize>10</boxsize>
+      <tans>disp_ta1</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -174,8 +188,8 @@ ta2: total_disp;</text>
     <input>
       <name>ans2</name>
       <type>algebraic</type>
-      <tans>ta2</tans>
-      <boxsize>10</boxsize>
+      <tans>disp_ta2</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -199,16 +213,16 @@ ta2: total_disp;</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Checks time mathematically</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>ta1</tans>
-        <testoptions>0.001</testoptions>
+        <tans>ta1_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
-        <truenextnode>-1</truenextnode>
+        <truenextnode>1</truenextnode>
         <trueanswernote>prt1-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
@@ -222,6 +236,31 @@ ta2: total_disp;</text>
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description>Checks 2 dec place formatting</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans1</sans>
+        <tans>ta1_float</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your mathematical value is correct, but you must format it strictly to <b>2 decimal places</b>. (e.g., add .00 if it is a whole number).</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
     <prt>
       <name>prt2</name>
@@ -233,16 +272,16 @@ ta2: total_disp;</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Checks displacement mathematically</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>ta2</tans>
-        <testoptions>0.001</testoptions>
+        <tans>ta2_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
-        <truenextnode>-1</truenextnode>
+        <truenextnode>1</truenextnode>
         <trueanswernote>prt2-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
@@ -256,26 +295,79 @@ ta2: total_disp;</text>
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description>Checks 2 dec place formatting</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans2</sans>
+        <tans>ta2_float</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your mathematical value is correct, but you must format it strictly to <b>2 decimal places</b>. (e.g., add .00 if it is a whole number).</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>1611644716</deployedseed>
-    <deployedseed>234660620</deployedseed>
-    <deployedseed>2139789246</deployedseed>
-    <deployedseed>1455094838</deployedseed>
-    <deployedseed>2077728117</deployedseed>
-    <deployedseed>854383022</deployedseed>
-    <deployedseed>946821935</deployedseed>
-    <deployedseed>1774835337</deployedseed>
-    <deployedseed>877281599</deployedseed>
-    <deployedseed>785265598</deployedseed>
-    <deployedseed>831958555</deployedseed>
-    <deployedseed>441936922</deployedseed>
-    <deployedseed>546846154</deployedseed>
-    <deployedseed>203533700</deployedseed>
-    <deployedseed>1010751959</deployedseed>
-    <deployedseed>323400082</deployedseed>
-    <deployedseed>2022846663</deployedseed>
-    <deployedseed>155282634</deployedseed>
-    <deployedseed>664992258</deployedseed>
-    <deployedseed>2105317926</deployedseed>
+    <deployedseed>1326415893</deployedseed>
+    <deployedseed>1764196594</deployedseed>
+    <deployedseed>842912475</deployedseed>
+    <deployedseed>1356594361</deployedseed>
+    <deployedseed>1724350604</deployedseed>
+    <deployedseed>2030887029</deployedseed>
+    <deployedseed>152363110</deployedseed>
+    <deployedseed>1228766972</deployedseed>
+    <deployedseed>1509541804</deployedseed>
+    <deployedseed>917455845</deployedseed>
+    <deployedseed>755841771</deployedseed>
+    <deployedseed>741602889</deployedseed>
+    <deployedseed>1323669013</deployedseed>
+    <deployedseed>589141476</deployedseed>
+    <deployedseed>1166048192</deployedseed>
+    <deployedseed>1042542273</deployedseed>
+    <deployedseed>60125294</deployedseed>
+    <deployedseed>1175906247</deployedseed>
+    <deployedseed>1625574307</deployedseed>
+    <deployedseed>1134142375</deployedseed>
+    <deployedseed>737019089</deployedseed>
+    <deployedseed>1849895784</deployedseed>
+    <deployedseed>2074000241</deployedseed>
+    <deployedseed>735955423</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Correct answers strictly formatted to 2 decimals</description>
+      <testinput>
+        <name>ans1</name>
+        <value>disp_ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>disp_ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

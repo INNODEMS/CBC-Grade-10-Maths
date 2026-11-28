@@ -7,38 +7,39 @@
     <questiontext format="moodle_auto_format">
       <text><![CDATA[<p>A delivery drone is programmed to deliver two packages along a straight East-West flight path. The drone's motion is recorded as follows:</p>
 <ul>
-    <li>It flies \({@d1@}\) meters East to deliver the first package.</li>
-    <li>It then turns around and flies \({@d2@}\) meters West to deliver the second package.</li>
+  <li>It flies <b>\({@d1@}\) meters</b> East to deliver the first package.</li>
+  <li>It then turns around and flies <b>\({@d2@}\) meters</b> West to deliver the second package.</li>
 </ul>
 
-<p>
 <ol>
-    <li>What is the total distance travelled by the drone? [[input:ans1]] m [[validation:ans1]][[feedback:prt1]]</li>
-    <li>What is the drone's displacement from its starting point? [[input:ans2]] m [[validation:ans2]][[feedback:prt2]]</li>
-</ol>
-</p>]]></text>
+  <li>What is the total distance travelled by the drone?<br>
+  [[input:ans1]] <b>m</b> [[validation:ans1]][[feedback:prt1]]</li>
+  <br>
+  <li>What is the drone's displacement from its starting point?<br>
+  [[input:ans2]] <b>m</b> [[validation:ans2]][[feedback:prt2]]</li>
+</ol>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked Solution</h3>
 
-<b>1. Total Distance</b>
+<h4>1. Total Distance</h4>
 <p>Distance is the total length of the path travelled, regardless of direction:</p>
 <p>
-\(\begin{align}
+\[ \begin{aligned}
 \text{Distance} &= \text{Leg 1} + \text{Leg 2} \\
-&= {@d1@} \text{ m} + {@d2@} \text{ m} \\
+&= {@d1@} + {@d2@} \\
 &= {@ta1@} \text{ m}
-\end{align}\)
+\end{aligned} \]
 </p>
 
-<b>2. Displacement</b>
-<p>Displacement is the change in position (Final Position - Initial Position). Since the drone moved in opposite directions, we treat East as positive and West as negative:</p>
+<h4>2. Displacement</h4>
+<p>Displacement is the change in position (\(\text{Final Position} - \text{Initial Position}\)). Since the drone moved in opposite directions, we treat East as positive and West as negative:</p>
 <p>
-\(\begin{align}
-\text{Displacement} &= \text{Final Position} - \text{Initial Position} \\
-&= {@d1@} \text{ m} - {@d2@} \text{ m} \\
+\[ \begin{aligned}
+\text{Displacement} &= \text{Leg 1 (East)} - \text{Leg 2 (West)} \\
+&= {@d1@} - {@d2@} \\
 &= {@ta2@} \text{ m East}
-\end{align}\)
+\end{aligned} \]
 </p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
@@ -70,8 +71,7 @@ ta2: displacement;</text>
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@ta1@}</p>
-<p>{@ta2@}</p>]]></text>
+      <text><![CDATA[<p>d1: {@d1@}, d2: {@d2@} | Dist: {@ta1@}, Disp: {@ta2@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -102,14 +102,14 @@ ta2: displacement;</text>
       <name>ans1</name>
       <type>algebraic</type>
       <tans>ta1</tans>
-      <boxsize>10</boxsize>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -120,14 +120,14 @@ ta2: displacement;</text>
       <name>ans2</name>
       <type>algebraic</type>
       <tans>ta2</tans>
-      <boxsize>10</boxsize>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -144,11 +144,11 @@ ta2: displacement;</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>AlgEquiv</answertest>
+        <description>Check distance</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
-        <testoptions/>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -161,8 +161,33 @@ ta2: displacement;</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Caught displacement mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta2</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You calculated the <b>displacement</b> instead of the total distance. Distance is the total path travelled (\(d_1 + d_2\)), regardless of direction.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
@@ -178,11 +203,11 @@ ta2: displacement;</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>AlgEquiv</answertest>
+        <description>Check displacement</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
         <tans>ta2</tans>
-        <testoptions/>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -195,32 +220,121 @@ ta2: displacement;</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt2-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description>Caught distance mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>ta1</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You calculated the <b>total distance</b>. Displacement is the straight-line distance from the start to the finish point (\(d_1 - d_2\)).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>449005281</deployedseed>
-    <deployedseed>809821926</deployedseed>
-    <deployedseed>2009376217</deployedseed>
-    <deployedseed>431917911</deployedseed>
-    <deployedseed>827062701</deployedseed>
-    <deployedseed>516417536</deployedseed>
-    <deployedseed>1345760999</deployedseed>
-    <deployedseed>1268376684</deployedseed>
-    <deployedseed>928602837</deployedseed>
-    <deployedseed>1416205389</deployedseed>
-    <deployedseed>2027328549</deployedseed>
-    <deployedseed>1621113939</deployedseed>
-    <deployedseed>354883830</deployedseed>
-    <deployedseed>502686951</deployedseed>
-    <deployedseed>1631810802</deployedseed>
-    <deployedseed>875636354</deployedseed>
-    <deployedseed>1061391715</deployedseed>
-    <deployedseed>994966224</deployedseed>
-    <deployedseed>1061018256</deployedseed>
-    <deployedseed>676088274</deployedseed>
+    <deployedseed>140785055</deployedseed>
+    <deployedseed>842169241</deployedseed>
+    <deployedseed>2014187054</deployedseed>
+    <deployedseed>334998812</deployedseed>
+    <deployedseed>497754184</deployedseed>
+    <deployedseed>1245954486</deployedseed>
+    <deployedseed>1540859677</deployedseed>
+    <deployedseed>575915092</deployedseed>
+    <deployedseed>479720341</deployedseed>
+    <deployedseed>1742911460</deployedseed>
+    <deployedseed>671228778</deployedseed>
+    <deployedseed>1785922587</deployedseed>
+    <deployedseed>229231190</deployedseed>
+    <deployedseed>2054094936</deployedseed>
+    <deployedseed>506218794</deployedseed>
+    <deployedseed>222544975</deployedseed>
+    <deployedseed>1774143062</deployedseed>
+    <deployedseed>573659945</deployedseed>
+    <deployedseed>1301473667</deployedseed>
+    <deployedseed>631179308</deployedseed>
+    <deployedseed>1676571387</deployedseed>
+    <deployedseed>2071957943</deployedseed>
+    <deployedseed>1777335423</deployedseed>
+    <deployedseed>256560516</deployedseed>
+    <deployedseed>1292030240</deployedseed>
+    <deployedseed>1245249719</deployedseed>
+    <deployedseed>1744238842</deployedseed>
+    <deployedseed>2046992170</deployedseed>
+    <deployedseed>366038442</deployedseed>
+    <deployedseed>945391317</deployedseed>
+    <deployedseed>609319696</deployedseed>
+    <deployedseed>1469310035</deployedseed>
+    <deployedseed>1337748765</deployedseed>
+    <deployedseed>1788511383</deployedseed>
+    <deployedseed>323201077</deployedseed>
+    <deployedseed>1479696846</deployedseed>
+    <deployedseed>1371369800</deployedseed>
+    <deployedseed>708636920</deployedseed>
+    <deployedseed>681347153</deployedseed>
+    <deployedseed>1338124103</deployedseed>
+    <deployedseed>748963913</deployedseed>
+    <deployedseed>680610334</deployedseed>
+    <deployedseed>400058398</deployedseed>
+    <deployedseed>1043968909</deployedseed>
+    <deployedseed>731023149</deployedseed>
+    <deployedseed>863272618</deployedseed>
+    <deployedseed>442521407</deployedseed>
+    <deployedseed>718401808</deployedseed>
+    <deployedseed>1261664340</deployedseed>
+    <deployedseed>169864154</deployedseed>
+    <deployedseed>103564849</deployedseed>
+    <deployedseed>357838537</deployedseed>
+    <deployedseed>1554218699</deployedseed>
+    <deployedseed>2143393601</deployedseed>
+    <deployedseed>1909272735</deployedseed>
+    <deployedseed>1179474003</deployedseed>
+    <deployedseed>1214796165</deployedseed>
+    <deployedseed>529910507</deployedseed>
+    <deployedseed>1917918634</deployedseed>
+    <deployedseed>976006731</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Correct answers for both inputs</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

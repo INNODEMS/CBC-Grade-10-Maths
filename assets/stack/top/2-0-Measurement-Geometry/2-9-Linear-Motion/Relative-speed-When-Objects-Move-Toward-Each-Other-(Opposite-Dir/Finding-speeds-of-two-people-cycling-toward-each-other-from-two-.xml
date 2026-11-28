@@ -5,32 +5,45 @@
       <text>Finding speeds of two people cycling toward each other from two towns</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>{@name1@} and {@name2@} start cycling toward each other from two towns {@distance_disp@} km apart. {@faster_name@} cycles {@speed_diff_disp@} km/h faster than {@slower_name@}. If they meet after {@time_disp@} hours:</p>
+      <text><![CDATA[<p>{@name1@} and {@name2@} start cycling toward each other from two towns <b>{@distance_disp@} km</b> apart. {@faster_name@} cycles <b>{@speed_diff_disp@} km/h</b> faster than {@slower_name@}. If they meet after <b>{@time_disp@} hours</b>:</p>
+
 <p>Find their speeds.</p>
-<p>{@faster_name@}'s speed: [[input:ans1]]  km/h [[validation:ans1]] [[feedback:prt1]]</p>
-<p>{@slower_name@}'s speed: [[input:ans2]] km/h [[validation:ans2]] [[feedback:prt2]]</p>]]></text>
+<p><i>(For the calculations below, give your answers correct to <b>2 decimal places</b>.)</i></p>
+
+<p>{@faster_name@}'s speed: [[input:ans1]]  <b>km/h</b> [[validation:ans1]] [[feedback:prt1]]</p>
+<p>{@slower_name@}'s speed: [[input:ans2]] <b>km/h</b> [[validation:ans2]] [[feedback:prt2]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked Solution</h3>
 
-<p>Let {@slower_name@}'s speed = \(v\) km/h.</p>
-<p>Then {@faster_name@}'s speed = \(v + {@speed_diff_disp@}\) km/h.</p>
+<p>Let {@slower_name@}'s speed = \(v \text{ km/h}\).</p>
+<p>Then {@faster_name@}'s speed = \(v + {@speed_diff_disp@} \text{ km/h}\).</p>
 
-<p>When cycling toward each other, their relative speed is the sum:</p>
-<p>\(v + (v + {@speed_diff_disp@}) = 2v + {@speed_diff_disp@}\) km/h</p>
+<p>When cycling toward each other, their relative speed is the sum of their individual speeds:</p>
+<p>
+\[ \begin{aligned}
+\text{Relative Speed} &= v + (v + {@speed_diff_disp@}) \\
+&= 2v + {@speed_diff_disp@} \text{ km/h}
+\end{aligned} \]
+</p>
 
-<p>They cover {@distance_disp@} km in {@time_disp@} hour, so:</p>
-<p>\((2v + {@speed_diff_disp@}) \times {@time_disp@} = {@distance_disp@}\)</p>
-<p>\(2v + {@speed_diff_disp@} = \frac{ {@distance_disp@} }{ {@time_disp@} }\)</p>
-<p>\(2v = {@distance_disp/time_disp@} - {@speed_diff_disp@}\)</p>
-<p>\(v = \frac{ {@distance_disp/time_disp@} - {@speed_diff_disp@} }{2} = {@answer2@} \text{ km/h}\)</p>
+<p>We know they cover {@distance_disp@} km in {@time_disp@} hours. Using the formula \(\text{Speed} = \frac{\text{Distance}}{\text{Time}}\):</p>
+<p>
+\[ \begin{aligned}
+2v + {@speed_diff_disp@} &= \frac{ {@distance_disp@} }{ {@time_disp@} } \\
+2v + {@speed_diff_disp@} &= {@total_speed_actual@} \\
+2v &= {@total_speed_actual@} - {@speed_diff_disp@} \\
+v &= \frac{ {@total_speed_actual - speed_diff_disp@} }{2} \\
+v &= {@ta2_float@} \text{ km/h}
+\end{aligned} \]
+</p>
 
-<p>{@faster_name@}'s speed = \(v + {@speed_diff_disp@} = {@answer2@} + {@speed_diff_disp@} = {@answer1@} \text{ km/h}\)</p>
+<p>{@faster_name@}'s speed is \(v + {@speed_diff_disp@} = {@ta2_float@} + {@speed_diff_disp@} = {@ta1_float@} \text{ km/h}\).</p>
 
-<p>Therefore, their speeds are:</p>
+<p>Therefore, writing to two decimal places, their speeds are:</p>
 <ul>
-  <li>{@faster_name@}: {@ta1@} km/h</li>
-  <li>{@slower_name@}: {@ta2@} km/h</li>
+  <li>{@faster_name@}: <b>{@disp_ta1@} km/h</b></li>
+  <li>{@slower_name@}: <b>{@disp_ta2@} km/h</b></li>
 </ul>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
@@ -43,8 +56,8 @@
     <questionvariables>
       <text><![CDATA[/* Randomize parameters */
 distance : rand(6)*10 + 30;        
-time : rand(3) + 2;               
-speed_diff : rand(5)*2 + 2;       
+time : rand(3) + 2;                
+speed_diff : rand(5)*2 + 2;        
 
 /* Determine who is faster randomly */
 if rand(2) = 0 then (
@@ -64,10 +77,8 @@ name1 : name_pair[1];
 name2 : name_pair[2];
 
 /* Calculate speeds - system of equations */
-/* d = (v_a + v_b) * t  and  v_a - v_b = diff */
-/* v_a = (d/t + diff)/2, v_b = (d/t - diff)/2 */
-
-total_speed : distance / time;                /* v_a + v_b */
+total_speed : distance / time;
+                
 if shila_faster then (
     v_shila : (total_speed + speed_diff)/2,
     v_bobby : (total_speed - speed_diff)/2
@@ -84,33 +95,33 @@ if v_bobby < 5 then v_bobby : 5;
 v_shila : round(v_shila*2)/2;  /* Round to nearest 0.5 */
 v_bobby : round(v_bobby*2)/2;
 
-/* Recalculate to ensure consistency */
+/* Recalculate to ensure consistency (BUG FIX APPLIED HERE) */
 speed_diff_actual : abs(v_shila - v_bobby);
 distance_actual : (v_shila + v_bobby) * time;
+total_speed_actual : distance_actual / time;
 
 /* Answer variables */
 answer1 : if shila_faster then v_shila else v_bobby;  /* Faster cyclist */
 answer2 : if shila_faster then v_bobby else v_shila;  /* Slower cyclist */
 
-/* Alternative forms */
-ta1 : ratsimp(answer1);
-ta2 : ratsimp(answer2);
+/* Float variables for math grading */
+ta1_float : float(answer1);
+ta2_float : float(answer2);
 
-/* Distractor variables (common mistakes) */
+/* Display variables formatted to 2dp */
+disp_ta1 : dispdp(ta1_float, 2);
+disp_ta2 : dispdp(ta2_float, 2);
+
+/* Distractor variables (common mistakes) as floats */
 /* Mistake 1: Using d/t for each */
-distractor1_a : distance / time;
-distractor1_b : distractor1_a;
+dist1_float : float(distance_actual / time);
 
-/* Mistake 2: Dividing difference equally */
-distractor2_faster : (distance/time + speed_diff/2);
-distractor2_slower : (distance/time - speed_diff/2);
-
-/* Mistake 3: Reversing who's faster */
-distractor3_faster : if shila_faster then v_bobby else v_shila;
-distractor3_slower : if shila_faster then v_bobby else v_bobby;
+/* Mistake 2: Reversing who's faster */
+dist3_faster_float : float(if shila_faster then v_bobby else v_shila);
+dist3_slower_float : float(if shila_faster then v_bobby else v_bobby);
 
 /* Display variables */
-distance_disp : distance;
+distance_disp : distance_actual; /* FIXED: Now uses the recalculated distance so the math adds up */
 time_disp : time;
 speed_diff_disp : speed_diff_actual;
 faster_name : if shila_faster then name1 else name2;
@@ -120,13 +131,7 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@faster_name@}</p>
-<p>{@slower_name@}</p>
-<p>{@distance_disp@}</p>
-<p> {@speed_diff_disp@} </p>
-<p> {@time_disp@}</p>
-<p>{@ta1@}</p>
-<p>{@ta2@}</p>]]></text>
+      <text><![CDATA[<p>{@faster_name@}: {@disp_ta1@}, {@slower_name@}: {@disp_ta2@} | dist: {@distance_disp@}, diff: {@speed_diff_disp@}, t: {@time_disp@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -156,15 +161,15 @@ slower_name : if shila_faster then name2 else name1;]]></text>
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>ta1</tans>
-      <boxsize>6</boxsize>
+      <tans>disp_ta1</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -174,15 +179,15 @@ slower_name : if shila_faster then name2 else name1;]]></text>
     <input>
       <name>ans2</name>
       <type>algebraic</type>
-      <tans>ta2</tans>
-      <boxsize>6</boxsize>
+      <tans>disp_ta2</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -199,16 +204,16 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for the correct speed</description>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks for the correct speed mathematically</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>ta1</tans>
-        <testoptions/>
+        <tans>ta1_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
-        <truenextnode>-1</truenextnode>
+        <truenextnode>3</truenextnode>
         <trueanswernote>prt1-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
@@ -224,11 +229,11 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       </node>
       <node>
         <name>1</name>
-        <description>Checks for incorrect speed</description>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks for incorrect speed (just d/t)</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>distractor1_a</tans>
-        <testoptions/>
+        <tans>dist1_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -236,8 +241,8 @@ slower_name : if shila_faster then name2 else name1;]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You have used \(\frac{\text{distance}}{\text{time}} = {@distance_disp@}/{@time_disp@}\) km/h for both cyclists.</p>
-  <p>Remember this is only applicable if they had the same speed, but one is {@speed_diff_disp@} km/h faster.</p>]]></text>
+          <text><![CDATA[<p>You have used \(\frac{\text{Distance}}{\text{Time}} = {@total_speed_actual@}\) km/h for both cyclists.</p>
+  <p>Remember this is only applicable if they had the exact same speed, but {@faster_name@} is {@speed_diff_disp@} km/h faster.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -250,11 +255,11 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       </node>
       <node>
         <name>2</name>
-        <description>Checks for incorrect speed</description>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks for reversed speed</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>distractor3_faster</tans>
-        <testoptions/>
+        <tans>dist3_faster_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -262,8 +267,8 @@ slower_name : if shila_faster then name2 else name1;]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-3-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You have correctly identified the speed but you reversed which cyclist is faster.</p>
-  <p>Remember: {{@faster_name@}} is faster than {{@slower_name@}} by {@speed_diff_disp@} km/h.</p>]]></text>
+          <text><![CDATA[<p>You have correctly calculated a speed but you reversed which cyclist is faster.</p>
+  <p>Remember: {@faster_name@} is faster than {@slower_name@} by {@speed_diff_disp@} km/h.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -272,6 +277,31 @@ slower_name : if shila_faster then name2 else name1;]]></text>
         <falseanswernote>prt1-3-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Check 2 decimal place formatting</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans1</sans>
+        <tans>ta1_float</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your mathematical value is correct, but you must write your answer correct to <b>2 decimal places</b>. (e.g., add .00 if it is a whole number).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -285,16 +315,16 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for correct speed</description>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks for correct speed mathematically</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>ta2</tans>
-        <testoptions/>
+        <tans>ta2_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
-        <truenextnode>-1</truenextnode>
+        <truenextnode>3</truenextnode>
         <trueanswernote>prt2-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
@@ -310,11 +340,11 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       </node>
       <node>
         <name>1</name>
-        <description>Checks for incorrect speed</description>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks for incorrect speed (just d/t)</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>distractor1_b</tans>
-        <testoptions/>
+        <tans>dist1_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -322,8 +352,8 @@ slower_name : if shila_faster then name2 else name1;]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You have used \(\frac{\text{distance}}{\text{time}} = {@distance_disp@}/{@time_disp@}\) km/h for both cyclists.</p>
-  <p>Remember this is only applicable if they had the same speed, but one is {@speed_diff_disp@} km/h faster.</p>]]></text>
+          <text><![CDATA[<p>You have used \(\frac{\text{Distance}}{\text{Time}} = {@total_speed_actual@}\) km/h for both cyclists.</p>
+  <p>Remember this is only applicable if they had the exact same speed, but {@faster_name@} is {@speed_diff_disp@} km/h faster.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -336,11 +366,11 @@ slower_name : if shila_faster then name2 else name1;]]></text>
       </node>
       <node>
         <name>2</name>
-        <description>Checks for incorrect speed</description>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks for reversed speed</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>distractor3_slower </tans>
-        <testoptions/>
+        <tans>dist3_slower_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -348,8 +378,8 @@ slower_name : if shila_faster then name2 else name1;]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-3-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You have correctly identified the speed but you reversed which cyclist is faster.</p>
-  <p>Remember: {{@faster_name@}} is faster than {{@slower_name@}} by {@speed_diff_disp@} km/h.</p>]]></text>
+          <text><![CDATA[<p>You have correctly calculated a speed but you reversed which cyclist is faster.</p>
+  <p>Remember: {@faster_name@} is faster than {@slower_name@} by {@speed_diff_disp@} km/h.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -360,106 +390,115 @@ slower_name : if shila_faster then name2 else name1;]]></text>
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>3</name>
+        <description>Check 2 decimal place formatting</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans2</sans>
+        <tans>ta2_float</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your mathematical value is correct, but you must write your answer correct to <b>2 decimal places</b>.</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>2137390938</deployedseed>
-    <deployedseed>1140170803</deployedseed>
-    <deployedseed>429363518</deployedseed>
-    <deployedseed>1675535193</deployedseed>
-    <deployedseed>692870726</deployedseed>
-    <deployedseed>526811702</deployedseed>
-    <deployedseed>419369282</deployedseed>
-    <deployedseed>1981059400</deployedseed>
-    <deployedseed>1855637074</deployedseed>
-    <deployedseed>1146551888</deployedseed>
-    <deployedseed>278805263</deployedseed>
-    <deployedseed>1026867987</deployedseed>
-    <deployedseed>1430376554</deployedseed>
-    <deployedseed>687570127</deployedseed>
-    <deployedseed>394419193</deployedseed>
-    <deployedseed>581931571</deployedseed>
-    <deployedseed>36558850</deployedseed>
-    <deployedseed>1117179205</deployedseed>
-    <deployedseed>405476463</deployedseed>
-    <deployedseed>1770199060</deployedseed>
-    <deployedseed>1254563990</deployedseed>
-    <deployedseed>1861838929</deployedseed>
-    <deployedseed>1869503957</deployedseed>
-    <deployedseed>409909736</deployedseed>
-    <deployedseed>1147371598</deployedseed>
-    <deployedseed>189541289</deployedseed>
-    <deployedseed>1783005934</deployedseed>
-    <deployedseed>147660164</deployedseed>
-    <deployedseed>1585407958</deployedseed>
-    <deployedseed>1530686463</deployedseed>
-    <deployedseed>1827725282</deployedseed>
-    <deployedseed>1285917300</deployedseed>
-    <deployedseed>1281216947</deployedseed>
-    <deployedseed>1888208116</deployedseed>
-    <deployedseed>1132663208</deployedseed>
-    <deployedseed>573474888</deployedseed>
-    <deployedseed>816867108</deployedseed>
-    <deployedseed>72151759</deployedseed>
-    <deployedseed>2128487251</deployedseed>
-    <deployedseed>623363646</deployedseed>
-    <deployedseed>1873372387</deployedseed>
-    <deployedseed>839249930</deployedseed>
-    <deployedseed>207395999</deployedseed>
-    <deployedseed>402288079</deployedseed>
-    <deployedseed>62463598</deployedseed>
-    <deployedseed>63227792</deployedseed>
-    <deployedseed>575064218</deployedseed>
-    <deployedseed>534727040</deployedseed>
-    <deployedseed>1181090975</deployedseed>
-    <deployedseed>2083889290</deployedseed>
-    <deployedseed>384240161</deployedseed>
-    <deployedseed>1942783974</deployedseed>
-    <deployedseed>298507491</deployedseed>
-    <deployedseed>546477230</deployedseed>
-    <deployedseed>201796975</deployedseed>
-    <deployedseed>1295129273</deployedseed>
-    <deployedseed>614829917</deployedseed>
-    <deployedseed>1318679032</deployedseed>
-    <deployedseed>1491932897</deployedseed>
-    <deployedseed>627193667</deployedseed>
-    <deployedseed>1296843281</deployedseed>
-    <deployedseed>510769732</deployedseed>
-    <deployedseed>1809056077</deployedseed>
-    <deployedseed>2127026980</deployedseed>
-    <deployedseed>649432126</deployedseed>
-    <deployedseed>173371950</deployedseed>
-    <deployedseed>966273606</deployedseed>
-    <deployedseed>1750786181</deployedseed>
-    <deployedseed>1694971253</deployedseed>
-    <deployedseed>1573574241</deployedseed>
-    <deployedseed>1680953302</deployedseed>
-    <deployedseed>1653628943</deployedseed>
-    <deployedseed>1364882337</deployedseed>
-    <deployedseed>914527061</deployedseed>
-    <deployedseed>312505846</deployedseed>
-    <deployedseed>1130099740</deployedseed>
-    <deployedseed>251142589</deployedseed>
-    <deployedseed>459950605</deployedseed>
-    <deployedseed>733829506</deployedseed>
-    <deployedseed>1448948054</deployedseed>
-    <deployedseed>530113046</deployedseed>
-    <deployedseed>589012911</deployedseed>
-    <deployedseed>16941288</deployedseed>
-    <deployedseed>1176327238</deployedseed>
-    <deployedseed>2061591078</deployedseed>
-    <deployedseed>666496079</deployedseed>
-    <deployedseed>1290044994</deployedseed>
-    <deployedseed>1524089413</deployedseed>
-    <deployedseed>490567448</deployedseed>
-    <deployedseed>1141595632</deployedseed>
-    <deployedseed>1178476670</deployedseed>
-    <deployedseed>1744894080</deployedseed>
-    <deployedseed>1789564307</deployedseed>
-    <deployedseed>1614781179</deployedseed>
-    <deployedseed>87013040</deployedseed>
-    <deployedseed>30561827</deployedseed>
-    <deployedseed>534867292</deployedseed>
-    <deployedseed>215909567</deployedseed>
-    <deployedseed>583511141</deployedseed>
-    <deployedseed>891834829</deployedseed>
+    <deployedseed>1417410867</deployedseed>
+    <deployedseed>617906101</deployedseed>
+    <deployedseed>52936541</deployedseed>
+    <deployedseed>2090783818</deployedseed>
+    <deployedseed>1430742770</deployedseed>
+    <deployedseed>195427561</deployedseed>
+    <deployedseed>575677428</deployedseed>
+    <deployedseed>1256103270</deployedseed>
+    <deployedseed>1194755568</deployedseed>
+    <deployedseed>1311577049</deployedseed>
+    <deployedseed>1584518835</deployedseed>
+    <deployedseed>1643676031</deployedseed>
+    <deployedseed>220742826</deployedseed>
+    <deployedseed>938680300</deployedseed>
+    <deployedseed>970556802</deployedseed>
+    <deployedseed>648871140</deployedseed>
+    <deployedseed>1961590302</deployedseed>
+    <deployedseed>2110593749</deployedseed>
+    <deployedseed>810896598</deployedseed>
+    <deployedseed>793424697</deployedseed>
+    <deployedseed>557379051</deployedseed>
+    <deployedseed>743847667</deployedseed>
+    <deployedseed>824798403</deployedseed>
+    <deployedseed>1587176525</deployedseed>
+    <deployedseed>1274685843</deployedseed>
+    <deployedseed>1299140638</deployedseed>
+    <deployedseed>1862507353</deployedseed>
+    <deployedseed>401372095</deployedseed>
+    <deployedseed>97556837</deployedseed>
+    <deployedseed>624004427</deployedseed>
+    <deployedseed>429965973</deployedseed>
+    <deployedseed>1911653791</deployedseed>
+    <deployedseed>445378620</deployedseed>
+    <deployedseed>1022279687</deployedseed>
+    <deployedseed>838650778</deployedseed>
+    <deployedseed>105427084</deployedseed>
+    <deployedseed>1203354268</deployedseed>
+    <deployedseed>972744581</deployedseed>
+    <deployedseed>899138053</deployedseed>
+    <deployedseed>211377634</deployedseed>
+    <deployedseed>2052975236</deployedseed>
+    <deployedseed>2116719897</deployedseed>
+    <deployedseed>1167074150</deployedseed>
+    <deployedseed>1221798636</deployedseed>
+    <deployedseed>1186503666</deployedseed>
+    <deployedseed>1687360117</deployedseed>
+    <deployedseed>1283797819</deployedseed>
+    <deployedseed>1622269605</deployedseed>
+    <deployedseed>1972245773</deployedseed>
+    <deployedseed>1424625701</deployedseed>
+    <deployedseed>1559763141</deployedseed>
+    <deployedseed>967589670</deployedseed>
+    <deployedseed>667729568</deployedseed>
+    <deployedseed>666049651</deployedseed>
+    <deployedseed>1863920881</deployedseed>
+    <deployedseed>229043112</deployedseed>
+    <deployedseed>198006367</deployedseed>
+    <deployedseed>70296643</deployedseed>
+    <deployedseed>2049065479</deployedseed>
+    <deployedseed>918019820</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Correct answers strictly formatted to 2 decimals</description>
+      <testinput>
+        <name>ans1</name>
+        <value>disp_ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>disp_ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-4-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>
