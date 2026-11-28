@@ -5,68 +5,73 @@
       <text>Finding the time two cyclist travelling towards each other met</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>Two cyclists start {@D@} km apart and ride towards each other.
-Cyclist A rides at {@vA1@} km/h for the first {@tA_min@} minutes, then continues at {@vA2@} km/h.
-Cyclist B rides at {@vB1@} km/h for the first {@tB_min@} minutes, then continues at {@vB2@} km/h.</p>
+      <text><![CDATA[<p>Two cyclists start <b>{@D@} km</b> apart and ride towards each other.</p>
+<ul>
+    <li>Cyclist A rides at <b>{@vA1@} km/h</b> for the first <b>{@tA_min@} minutes</b>, then continues at <b>{@vA2@} km/h</b>.</li>
+    <li>Cyclist B rides at <b>{@vB1@} km/h</b> for the first <b>{@tB_min@} minutes</b>, then continues at <b>{@vB2@} km/h</b>.</li>
+</ul>
 <p>When do they meet?</p>
-<p>[[input:ans1]] hours [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+<p><i>(Give your answer in hours and minutes. Round the minutes to the nearest whole number if necessary.)</i></p>
+
+<p>[[input:ans1]] <b>hours</b> [[validation:ans1]] [[feedback:prt1]]</p>
+<p>[[input:ans2]] <b>minutes</b> [[validation:ans2]] [[feedback:prt2]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
-      <text><![CDATA[<h3>Worked solution</h3>
+      <text><![CDATA[<h3>Worked Solution</h3>
 
-<p>Cyclist A travels in the first {@tA_min@} minutes:
-\[ {@vA1@} \times \frac{{@tA_min@}}{60} = {@dA1@} \text{ km}.\]
-</p>
+<p>To solve this accurately, we must track the distance covered during each phase of the journey. Cyclist A changes speed first at {@tA_min@} minutes (\({@tA_h@}\) hours), and Cyclist B changes speed later at {@tB_min@} minutes (\({@tB_h@}\) hours).</p>
 
+<h4>Phase 1: Both at initial speeds (0 to {@tA_h@} hours)</h4>
+<p>During the first {@tA_min@} minutes, both cyclists travel at their starting speeds:</p>
 <p>
-Cyclist B travels in the first {@tB_min@} minutes:
-\[
-{@vB1@} \times \frac{{@tB_min@}}{60} = {@dB1@} \text{ km}.
-\]
-</p>
-
-<p>
-The remaining distance between them is:
-\[
-{@D@} - ({@dA1@} + {@dB1@}) = {@d_remaining@} \text{ km}.
-\]
+\[ \begin{aligned}
+\text{Distance A}_1 &= {@vA1@} \times {@tA_h@} &= {@d1_A@} \text{ km} \\
+\text{Distance B}_1 &= {@vB1@} \times {@tA_h@} &= {@d1_B@} \text{ km} \\
+\text{Total closed} &= {@d1_A@} + {@d1_B@} &= {@disp_d1_total@} \text{ km}
+\end{aligned} \]
 </p>
 
+<h4>Phase 2: Cyclist A slows down ({@tA_h@} to {@tB_h@} hours)</h4>
+<p>For the next {@delta_t2@} hours, Cyclist A travels at their new speed ({@vA2@} km/h), while Cyclist B continues at their initial speed ({@vB1@} km/h):</p>
 <p>
-After both cyclists change speed, they approach each other at:
-\[
-{@vA2@} + {@vB2@} = {@v_rel2@} \text{ km/h}.
-\]
-</p>
-<p>
-{@t_change_expl@}
-</p>
-
-<p>
-Therefore, the time until both cyclists have changed speed is:
-</p>
-<p>
-\[
-{@t_change_max@} \text{ hours}.
-\]
-</p>
-<p>
-After that moment, the cyclists meet after an additional:
-</p>
-<p>
-\( \text{T=D/S}={@t_after_changes@} \text{ hours}.\)
-</p>
-<p>
-Hence, the total time until they meet is:
-</p>
-<p>
-\[
-{@t_change_max@} + {@t_after_changes@} = {@t_meet@} \text{ hours}.
-\]
+\[ \begin{aligned}
+\text{Distance A}_2 &= {@vA2@} \times {@delta_t2@} &= {@d2_A@} \text{ km} \\
+\text{Distance B}_2 &= {@vB1@} \times {@delta_t2@} &= {@d2_B@} \text{ km} \\
+\text{Total closed} &= {@d2_A@} + {@d2_B@} &= {@disp_d2_total@} \text{ km}
+\end{aligned} \]
 </p>
 
+<h4>Phase 3: Both at final speeds (After {@tB_h@} hours)</h4>
+<p>By the time Cyclist B changes speed at {@tB_h@} hours, the remaining distance between them is:</p>
+<p>
+\[ \begin{aligned}
+\text{Remaining Distance} &= {@D@} - ({@disp_d1_total@} + {@disp_d2_total@}) \\
+&= {@disp_d_remaining@} \text{ km}
+\end{aligned} \]
+</p>
 
-<p>Therefore, they meet at: \({@ta1@}\) hours</p>]]></text>
+<p>Now, both cyclists are at their final speeds. Their new relative speed is \({@vA2@} + {@vB2@} = {@v_rel3@} \text{ km/h}\). The time to cover the remaining distance is:</p>
+<p>
+\[ \begin{aligned}
+t_3 &= \frac{{@disp_d_remaining@}}{{@v_rel3@}} \\
+&\approx {@disp_t3@} \text{ hours}
+\end{aligned} \]
+</p>
+
+<h4>Total Time & Conversion</h4>
+<p>The total time from the start until they meet is the time up to Phase 3 plus the time spent in Phase 3:</p>
+<p>
+\[ \begin{aligned}
+\text{Total Time} &= {@tB_h@} + {@disp_t3@} \\
+&= {@disp_ta_total@} \text{ hours}
+\end{aligned} \]
+</p>
+
+<p>To convert this to hours and minutes:</p>
+<ul>
+    <li>The whole number represents the hours: <b>{@ta1@} hours</b>.</li>
+    <li>Multiply the decimal remainder by 60 to find the minutes: \({@disp_decimal_part@} \times 60 \approx\) <b>{@ta2@} minutes</b>.</li>
+</ul>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -76,82 +81,71 @@ Hence, the total time until they meet is:
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[/* Initial distance */
-D : rand(5)*10 + 40;      /* 40–80 km */
-/* Speeds (km/h)*/
+      <text>/* 1. Initial Parameters */
+D : rand(5)*10 + 60;      /* 60-100 km (Guarantees meeting in the final phase) */
 
-/* Cyclist A */
-vA1 : rand(5) + 16;       
-vA2 : vA1 - (rand(3) + 2);
+vA1 : rand(5) + 16;       /* 16-20 km/h */
+vA2 : vA1 - (rand(3) + 2);/* 12-18 km/h */
 
-/* Cyclist B */
-vB1 : rand(5) + 11;       /* 11–15 */
-vB2 : vB1 - (rand(3) + 2);
+vB1 : rand(5) + 11;       /* 11-15 km/h */
+vB2 : vB1 - (rand(3) + 2);/* 7-13 km/h */
 
-/*  Time intervals (minutes) */
+/* Times in minutes. Force Cyclist A to change first for a clean, deterministic explanation. */
+tA_min : 15 + rand(3)*15; /* 15, 30, or 45 mins */
+tB_min : tA_min + 15 + rand(2)*15; /* Guaranteed to be later than A */
 
-tA_min : (rand(3) + 1) * 15;   /* 15, 30, 45 minutes */
-tB_min : rand_with_prohib(30,60,[tA_min]);   /* 30, 45, 60 minutes */
+tA_h : float(tA_min / 60);
+tB_h : float(tB_min / 60);
 
-/* Convert to hours for calculation */
-tA_h : tA_min / 60;
-tB_h : tB_min / 60;
+/* Phase 1: 0 to tA_h (Both at initial speeds) */
+d1_A : float(vA1 * tA_h);
+d1_B : float(vB1 * tA_h);
+d1_total : float(d1_A + d1_B);
 
-/* Distances before speed change */
+/* Phase 2: tA_h to tB_h (A at vA2, B still at vB1) */
+delta_t2 : float(tB_h - tA_h);
+d2_A : float(vA2 * delta_t2);
+d2_B : float(vB1 * delta_t2);
+d2_total : float(d2_A + d2_B);
 
-dA1 : vA1 * tA_h;
-dB1 : vB1 * tB_h;
+/* Phase 3: After tB_h (Both at final speeds) */
+d_remaining : float(D - (d1_total + d2_total));
+v_rel3 : vA2 + vB2;
+t3 : float(d_remaining / v_rel3);
 
-/* Distance closed before both changes */
-d_closed_initial : dA1 + dB1;
+/* Total Time in Hours (Decimal) */
+t_meet : float(tB_h + t3);
 
-/* Remaining distance */
-d_remaining : D - d_closed_initial;
+/* Hours and Minutes Extraction */
+t_meet_h : floor(t_meet);
+t_meet_decimal : t_meet - t_meet_h;
+t_meet_m : round(t_meet_decimal * 60);
 
-/* Relative speed after both changes*/
+/* Adjust if rounding pushes minutes to 60 */
+t_meet_h : if t_meet_m = 60 then t_meet_h + 1 else t_meet_h;
+t_meet_m : if t_meet_m = 60 then 0 else t_meet_m;
 
-v_rel2 : vA2 + vB2;
+/* Final Teacher Answers */
+ta1 : t_meet_h;
+ta2 : t_meet_m;
 
-/* Time after both have changed */
-t_after_changes : d_remaining / v_rel2;
+/* Display Formats */
+disp_ta_total : dispdp(t_meet, 3);
+disp_decimal_part : dispdp(t_meet_decimal, 3);
+disp_d1_total : dispdp(d1_total, 2);
+disp_d2_total : dispdp(d2_total, 2);
+disp_d_remaining : dispdp(d_remaining, 2);
+disp_t3 : dispdp(t3, 2);
 
-/* Meeting time (hours from start) */
-t_meet : max(tA_h, tB_h) + t_after_changes;
-
-/* Teacher answer */
-ta1 : t_meet;
-
-/* Explanation helpers for GF */
-
-/* Which cyclist changes speed later */
-t_change_max : max(tA_h, tB_h);
-
-/* Symbolic explanation strings */
-t_change_expl :
-  if tA_h >= tB_h
-  then sconcat("Cyclist A finishes the first stage after ", string(tA_min), " minutes.")
-  else sconcat("Cyclist B finishes the first stage after ", string(tB_min), " minutes.");
-/*mistake - uses total distance to calculate time*/
-wrong1 : D / (vA1 + vB1);
-/* Mistake: minutes treated as hours */
-wrong_minutes :
-  max(tA_min, tB_min) + t_after_changes;
-
-
-]]></text>
+/* Mistake Catchers */
+mistake_full_decimal : float(t_meet);
+mistake_decimal_only : float(t_meet_decimal);</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@D@}</p>
-<p> {@vA1@}</p>
-<p>{@tA_min@}</p>
-<p>{@vA2@}</p>
-<p>{@vA1@}</p> 
-<p> {@tA_min@}</p> 
-<p>{@vA2@}</p>.
-<p>{@ta1@}</p>]]></text>
+      <text><![CDATA[<p>D: {@D@} | Ans: {@ta1@} h {@ta2@} m (Total: {@disp_ta_total@})</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -182,14 +176,32 @@ wrong_minutes :
       <name>ans1</name>
       <type>algebraic</type>
       <tans>ta1</tans>
-      <boxsize>6</boxsize>
+      <boxsize>5</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -206,11 +218,11 @@ wrong_minutes :
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for the correct time</description>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks for the correct hours</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
-        <testoptions/>
+        <testoptions>0.01</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -231,11 +243,11 @@ wrong_minutes :
       </node>
       <node>
         <name>1</name>
-        <description>Checks for incorrect time</description>
-        <answertest>AlgEquiv</answertest>
+        <description>Catch full decimal mistake in hours box</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>wrong1</tans>
-        <testoptions/>
+        <tans>mistake_full_decimal</tans>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -243,142 +255,180 @@ wrong_minutes :
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You have treated the speeds as constant yet each cyclist changes speed partway through the journey. Remember to account for both speed changes, calculate the remaining distance and use the combined speed after the changes</p>]]></text>
-        </truefeedback>
-        <falsescoremode>-</falsescoremode>
-        <falsescore>0</falsescore>
-        <falsepenalty/>
-        <falsenextnode>2</falsenextnode>
-        <falseanswernote>prt1-2-F</falseanswernote>
-        <falsefeedback format="html">
-          <text/>
-        </falsefeedback>
-      </node>
-      <node>
-        <name>2</name>
-        <description>Checks for incorrect time</description>
-        <answertest>AlgEquiv</answertest>
-        <sans>ans1</sans>
-        <tans>wrong_minutes</tans>
-        <testoptions/>
-        <quiet>1</quiet>
-        <truescoremode>+</truescoremode>
-        <truescore>0</truescore>
-        <truepenalty/>
-        <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-3-T</trueanswernote>
-        <truefeedback format="html">
-          <text><![CDATA[<p>You did not convert minutes into hours. Since speeds are given in km/h, so time must be expressed in hours.</p>]]></text>
+          <text><![CDATA[<p>You entered the total time as a decimal in the hours box. Please extract the whole hours and convert the decimal remainder into minutes by multiplying it by 60.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt1-3-F</falseanswernote>
+        <falseanswernote>prt1-2-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>164510306</deployedseed>
-    <deployedseed>1519418911</deployedseed>
-    <deployedseed>1069242108</deployedseed>
-    <deployedseed>883960108</deployedseed>
-    <deployedseed>252613919</deployedseed>
-    <deployedseed>1559680283</deployedseed>
-    <deployedseed>1739443048</deployedseed>
-    <deployedseed>1910604773</deployedseed>
-    <deployedseed>1829048618</deployedseed>
-    <deployedseed>1771956371</deployedseed>
-    <deployedseed>616479742</deployedseed>
-    <deployedseed>1446466300</deployedseed>
-    <deployedseed>1854806646</deployedseed>
-    <deployedseed>1038334342</deployedseed>
-    <deployedseed>1221316300</deployedseed>
-    <deployedseed>990090888</deployedseed>
-    <deployedseed>205387590</deployedseed>
-    <deployedseed>737327811</deployedseed>
-    <deployedseed>737890642</deployedseed>
-    <deployedseed>1174566239</deployedseed>
-    <deployedseed>1268259577</deployedseed>
-    <deployedseed>1956412906</deployedseed>
-    <deployedseed>1749711747</deployedseed>
-    <deployedseed>19639124</deployedseed>
-    <deployedseed>623129663</deployedseed>
-    <deployedseed>1288313560</deployedseed>
-    <deployedseed>1621074965</deployedseed>
-    <deployedseed>1588501413</deployedseed>
-    <deployedseed>343282363</deployedseed>
-    <deployedseed>1826892912</deployedseed>
-    <deployedseed>234485213</deployedseed>
-    <deployedseed>1275101740</deployedseed>
-    <deployedseed>63434948</deployedseed>
-    <deployedseed>2036761310</deployedseed>
-    <deployedseed>1335041206</deployedseed>
-    <deployedseed>1588866189</deployedseed>
-    <deployedseed>1202499070</deployedseed>
-    <deployedseed>171887380</deployedseed>
-    <deployedseed>322499176</deployedseed>
-    <deployedseed>194133776</deployedseed>
-    <deployedseed>722840080</deployedseed>
-    <deployedseed>1672421655</deployedseed>
-    <deployedseed>574834578</deployedseed>
-    <deployedseed>156915289</deployedseed>
-    <deployedseed>1425815044</deployedseed>
-    <deployedseed>448788875</deployedseed>
-    <deployedseed>12106116</deployedseed>
-    <deployedseed>1722149282</deployedseed>
-    <deployedseed>678903075</deployedseed>
-    <deployedseed>132803584</deployedseed>
-    <deployedseed>639465913</deployedseed>
-    <deployedseed>1906062898</deployedseed>
-    <deployedseed>1989670080</deployedseed>
-    <deployedseed>1605267220</deployedseed>
-    <deployedseed>2008611956</deployedseed>
-    <deployedseed>1965078865</deployedseed>
-    <deployedseed>1652593281</deployedseed>
-    <deployedseed>1614090651</deployedseed>
-    <deployedseed>1381177186</deployedseed>
-    <deployedseed>104764558</deployedseed>
-    <deployedseed>959660988</deployedseed>
-    <deployedseed>186138744</deployedseed>
-    <deployedseed>919735922</deployedseed>
-    <deployedseed>46198268</deployedseed>
-    <deployedseed>1231430760</deployedseed>
-    <deployedseed>2030378927</deployedseed>
-    <deployedseed>362397287</deployedseed>
-    <deployedseed>514705118</deployedseed>
-    <deployedseed>446664401</deployedseed>
-    <deployedseed>523959387</deployedseed>
-    <deployedseed>1888612490</deployedseed>
-    <deployedseed>159978648</deployedseed>
-    <deployedseed>541111793</deployedseed>
-    <deployedseed>567434912</deployedseed>
-    <deployedseed>1127177423</deployedseed>
-    <deployedseed>861466154</deployedseed>
-    <deployedseed>1961186177</deployedseed>
-    <deployedseed>1130832066</deployedseed>
-    <deployedseed>463385943</deployedseed>
-    <deployedseed>874150012</deployedseed>
-    <deployedseed>605952017</deployedseed>
-    <deployedseed>1148652018</deployedseed>
-    <deployedseed>1653179475</deployedseed>
-    <deployedseed>682330833</deployedseed>
-    <deployedseed>1800768680</deployedseed>
-    <deployedseed>1288487290</deployedseed>
-    <deployedseed>414966207</deployedseed>
-    <deployedseed>1417231093</deployedseed>
-    <deployedseed>1707808916</deployedseed>
-    <deployedseed>1870227048</deployedseed>
-    <deployedseed>1255504983</deployedseed>
-    <deployedseed>1162850053</deployedseed>
-    <deployedseed>642943859</deployedseed>
-    <deployedseed>1305365825</deployedseed>
-    <deployedseed>1690016744</deployedseed>
-    <deployedseed>1091261384</deployedseed>
-    <deployedseed>971645406</deployedseed>
-    <deployedseed>754872456</deployedseed>
-    <deployedseed>2059291963</deployedseed>
-    <deployedseed>1024841015</deployedseed>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct minutes (allowing 0.5 rounding tol)</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions>0.5</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Catch decimal remainder mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_decimal_only</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You entered the decimal part of the hour into the minutes box. To convert it properly, you must multiply the decimal remainder by 60.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>447516967</deployedseed>
+    <deployedseed>1086478762</deployedseed>
+    <deployedseed>277283648</deployedseed>
+    <deployedseed>279627863</deployedseed>
+    <deployedseed>2111553601</deployedseed>
+    <deployedseed>1135996810</deployedseed>
+    <deployedseed>681980066</deployedseed>
+    <deployedseed>956531090</deployedseed>
+    <deployedseed>956006040</deployedseed>
+    <deployedseed>2110691026</deployedseed>
+    <deployedseed>547573374</deployedseed>
+    <deployedseed>170692127</deployedseed>
+    <deployedseed>1114151043</deployedseed>
+    <deployedseed>1409452548</deployedseed>
+    <deployedseed>187113132</deployedseed>
+    <deployedseed>2022822285</deployedseed>
+    <deployedseed>893768020</deployedseed>
+    <deployedseed>1071161547</deployedseed>
+    <deployedseed>2103261408</deployedseed>
+    <deployedseed>1649928704</deployedseed>
+    <deployedseed>1537179907</deployedseed>
+    <deployedseed>1534006257</deployedseed>
+    <deployedseed>482511719</deployedseed>
+    <deployedseed>1542844802</deployedseed>
+    <deployedseed>1478872945</deployedseed>
+    <deployedseed>1577065335</deployedseed>
+    <deployedseed>2000038725</deployedseed>
+    <deployedseed>705753017</deployedseed>
+    <deployedseed>201734695</deployedseed>
+    <deployedseed>1142341293</deployedseed>
+    <deployedseed>1076842996</deployedseed>
+    <deployedseed>1637220032</deployedseed>
+    <deployedseed>1760990246</deployedseed>
+    <deployedseed>103487462</deployedseed>
+    <deployedseed>1137723897</deployedseed>
+    <deployedseed>911852350</deployedseed>
+    <deployedseed>590363008</deployedseed>
+    <deployedseed>292614125</deployedseed>
+    <deployedseed>1212684310</deployedseed>
+    <deployedseed>2068679249</deployedseed>
+    <deployedseed>471480996</deployedseed>
+    <deployedseed>1343934334</deployedseed>
+    <deployedseed>1083103272</deployedseed>
+    <deployedseed>718749980</deployedseed>
+    <deployedseed>297670389</deployedseed>
+    <deployedseed>403148968</deployedseed>
+    <deployedseed>717436384</deployedseed>
+    <deployedseed>1686995021</deployedseed>
+    <deployedseed>1124108934</deployedseed>
+    <deployedseed>567362955</deployedseed>
+    <deployedseed>1076397653</deployedseed>
+    <deployedseed>435658981</deployedseed>
+    <deployedseed>918068677</deployedseed>
+    <deployedseed>835256964</deployedseed>
+    <deployedseed>97488043</deployedseed>
+    <deployedseed>2083862270</deployedseed>
+    <deployedseed>795063059</deployedseed>
+    <deployedseed>1511117351</deployedseed>
+    <deployedseed>806982890</deployedseed>
+    <deployedseed>413702528</deployedseed>
+    <deployedseed>890532189</deployedseed>
+    <deployedseed>1799533009</deployedseed>
+    <deployedseed>1539692136</deployedseed>
+    <deployedseed>1117947367</deployedseed>
+    <deployedseed>644946108</deployedseed>
+    <deployedseed>911592853</deployedseed>
+    <deployedseed>1488257755</deployedseed>
+    <deployedseed>761907528</deployedseed>
+    <deployedseed>630882317</deployedseed>
+    <deployedseed>1072910086</deployedseed>
+    <deployedseed>1478025754</deployedseed>
+    <deployedseed>2078826357</deployedseed>
+    <deployedseed>718090231</deployedseed>
+    <deployedseed>842274112</deployedseed>
+    <deployedseed>173228265</deployedseed>
+    <deployedseed>640375403</deployedseed>
+    <deployedseed>528428947</deployedseed>
+    <deployedseed>1328844599</deployedseed>
+    <deployedseed>647212187</deployedseed>
+    <deployedseed>1932320719</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Correct answers for hours and minutes</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

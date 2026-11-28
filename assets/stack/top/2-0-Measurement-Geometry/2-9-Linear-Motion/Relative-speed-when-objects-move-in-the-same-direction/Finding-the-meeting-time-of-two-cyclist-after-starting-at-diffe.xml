@@ -2,28 +2,56 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Finding the meeting time of two cyclist  after starting at different times and going in the same direction</text>
+      <text>Finding the meeting time of two cyclist after starting at different times and going in the same direction</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>A cyclist starts from a point travelling at a constant speed of {@v1@} km/h.
-Another cyclist starts from the same point, {@delay_h@} hours later, travelling in the same direction at a constant speed of {@v2@} km/h.</p>
-<p>How long after the second cyclist starts will the second cyclist catch up with the first?</p>
-<p> Time \(=\) [[input:ans1]] hours  [[validation:ans1]]  [[feedback:prt1]]</p>]]></text>
+      <text><![CDATA[<p>A cyclist starts from a point travelling at a constant speed of <b>{@v1@} km/h</b>.</p>
+<p>Another cyclist starts from the same point, <b>\({@delay_h@}\) hours</b> later, travelling in the same direction at a constant speed of <b>{@v2@} km/h</b>.</p>
+
+<p>How long after the second cyclist starts will they catch up with the first?</p>
+<p><i>(Give your answer corect to <b>2 decimal places</b>)</i></p>
+
+<p>Time = [[input:ans1]] <b>hours</b> [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked Solution</h3>
-<p>The first cyclist starts earlier, so the distance they cover before the second cyclist starts is given by its velocity multiplied by the time difference:<br>
- \({@v1@} \times {@delay_h@} = {@head_start@} \text{ km}.\)</p>
 
-<p>Since both cyclists travel in the same direction, the relative speed is:<br> \({@v2@} - {@v1@} = {@rel_speed@} \text{ km/h}.\)</p>
-<p>Therefore, time taken to catch up is:<br> \(\frac{{@head_start@}}{{@rel_speed@}} = {@ta@} \text{ hours}.\)</p>]]></text>
+<p><b>Step 1: Head Start Distance</b></p>
+<p>The first cyclist travels for \({@delay_h@}\) hours before the second cyclist starts. The distance they cover is:</p>
+<p>
+\[ \begin{aligned} 
+\text{Distance} &= \text{Speed}_1 \times \text{Time} \\ 
+&= {@v1@} \times {@delay_h@} \\ 
+&= {@head_start@} \text{ km} 
+\end{aligned} \]
+</p>
+
+<p><b>Step 2: Relative Speed</b></p>
+<p>Since both cyclists are travelling in the same direction, their relative speed (how fast the second cyclist is closing the gap) is the difference between their speeds:</p>
+<p>
+\[ \begin{aligned} 
+\text{Relative Speed} &= \text{Speed}_2 - \text{Speed}_1 \\ 
+&= {@v2@} - {@v1@} \\ 
+&= {@rel_speed@} \text{ km/h} 
+\end{aligned} \]
+</p>
+
+<p><b>Step 3: Time to Catch Up</b></p>
+<p>The time taken to close the head start distance is the distance divided by the relative speed:</p>
+<p>
+\[ \begin{aligned} 
+\text{Time} &= \frac{\text{Head Start}}{\text{Relative Speed}} \\ 
+&= \frac{{@head_start@}}{{@rel_speed@}} \\ 
+&\approx {@disp_ta@} \text{ hours} 
+\end{aligned} \]
+</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025073100</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
       <text>/* Speeds (km/h) */
@@ -39,20 +67,22 @@ head_start : v1 * delay_h;
 /* Relative speed */
 rel_speed : v2 - v1;
 
-/* Time to catch up (hours after second starts) */
+/* Time to catch up (exact fraction) */
 ta : head_start / rel_speed;
-mistake_rel_speed:v2 + v1;
-mistake_ta:head_start / mistake_rel_speed;
-</text>
+
+/* Float versions for display and grading */
+ta_float : float(ta);
+disp_ta : dispdp(ta_float, 2);
+
+/* Mistakes */
+mistake_rel_speed : v2 + v1;
+mistake_ta : float(head_start / mistake_rel_speed);</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@ta@}</p>
-<p>{@v1@}</p>
-<p>{@v2@}</p>
-<p>{@delay_h@}</p>]]></text>
+      <text><![CDATA[<p>v1: {@v1@}, v2: {@v2@} | Delay: {@delay_h@} | Time: {@ta@} (~{@disp_ta@})</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -82,8 +112,8 @@ mistake_ta:head_start / mistake_rel_speed;
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>ta</tans>
-      <boxsize>6</boxsize>
+      <tans>disp_ta</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -110,13 +140,13 @@ mistake_ta:head_start / mistake_rel_speed;
         <description>Checks for the correct time the cyclist met</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>ta</tans>
-        <testoptions>0.001</testoptions>
+        <tans>ta_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
-        <truenextnode>-1</truenextnode>
+        <truenextnode>2</truenextnode>
         <trueanswernote>prt1-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
@@ -133,10 +163,10 @@ mistake_ta:head_start / mistake_rel_speed;
       <node>
         <name>1</name>
         <description>Checks for incorrect time</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>mistake_ta</tans>
-        <testoptions/>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -144,7 +174,7 @@ mistake_ta:head_start / mistake_rel_speed;
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You have added the speeds instead of subtracting them since the cyclists were going in same direction.Kindly look at the work solution below</p>]]></text>
+          <text><![CDATA[<p>You added the speeds instead of subtracting them. Since the cyclists are travelling in the <b>same direction</b>, their relative speed is the difference between their individual speeds. Please check the worked solution below.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -155,80 +185,105 @@ mistake_ta:head_start / mistake_rel_speed;
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>2</name>
+        <description>Checks strict 2 decimal place formatting</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans1</sans>
+        <tans>ta_float</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your mathematical value is correct, but you must format it strictly to <b>2 decimal places</b>. No fractions or extra trailing zeros.</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>1708789421</deployedseed>
-    <deployedseed>1879997403</deployedseed>
-    <deployedseed>980185991</deployedseed>
-    <deployedseed>432378565</deployedseed>
-    <deployedseed>1080140392</deployedseed>
-    <deployedseed>593720707</deployedseed>
-    <deployedseed>30026993</deployedseed>
-    <deployedseed>749443755</deployedseed>
-    <deployedseed>329900353</deployedseed>
-    <deployedseed>856320925</deployedseed>
-    <deployedseed>1098243143</deployedseed>
-    <deployedseed>443684035</deployedseed>
-    <deployedseed>33852191</deployedseed>
-    <deployedseed>863801514</deployedseed>
-    <deployedseed>2084481896</deployedseed>
-    <deployedseed>1821879403</deployedseed>
-    <deployedseed>265288101</deployedseed>
-    <deployedseed>1911484884</deployedseed>
-    <deployedseed>425160068</deployedseed>
-    <deployedseed>890863339</deployedseed>
-    <deployedseed>302253370</deployedseed>
-    <deployedseed>1780811389</deployedseed>
-    <deployedseed>1685690484</deployedseed>
-    <deployedseed>1444738098</deployedseed>
-    <deployedseed>1449838150</deployedseed>
-    <deployedseed>1256137633</deployedseed>
-    <deployedseed>1867811816</deployedseed>
-    <deployedseed>325862944</deployedseed>
-    <deployedseed>1205379576</deployedseed>
-    <deployedseed>1439016144</deployedseed>
-    <deployedseed>1983983138</deployedseed>
-    <deployedseed>1143473836</deployedseed>
-    <deployedseed>874795181</deployedseed>
-    <deployedseed>2057371566</deployedseed>
-    <deployedseed>681240473</deployedseed>
-    <deployedseed>2004322796</deployedseed>
-    <deployedseed>661131198</deployedseed>
-    <deployedseed>710047632</deployedseed>
-    <deployedseed>1651219673</deployedseed>
-    <deployedseed>1588802082</deployedseed>
-    <deployedseed>1125491277</deployedseed>
-    <deployedseed>119645785</deployedseed>
-    <deployedseed>809722214</deployedseed>
-    <deployedseed>204890587</deployedseed>
-    <deployedseed>633972534</deployedseed>
-    <deployedseed>821072868</deployedseed>
-    <deployedseed>762349606</deployedseed>
-    <deployedseed>464554748</deployedseed>
-    <deployedseed>819590429</deployedseed>
-    <deployedseed>1919928200</deployedseed>
-    <deployedseed>439192743</deployedseed>
-    <deployedseed>690127933</deployedseed>
-    <deployedseed>115920314</deployedseed>
-    <deployedseed>1929210859</deployedseed>
-    <deployedseed>2057055543</deployedseed>
-    <deployedseed>494232899</deployedseed>
-    <deployedseed>24003788</deployedseed>
-    <deployedseed>1082649798</deployedseed>
-    <deployedseed>1307961032</deployedseed>
-    <deployedseed>1661786085</deployedseed>
-    <deployedseed>1711503920</deployedseed>
-    <deployedseed>229786340</deployedseed>
-    <deployedseed>1785170639</deployedseed>
-    <deployedseed>1657748137</deployedseed>
-    <deployedseed>638818333</deployedseed>
-    <deployedseed>202701902</deployedseed>
-    <deployedseed>475751118</deployedseed>
-    <deployedseed>1004558140</deployedseed>
-    <deployedseed>772581705</deployedseed>
-    <deployedseed>2015708842</deployedseed>
-    <deployedseed>1482599411</deployedseed>
-    <deployedseed>1745168491</deployedseed>
-    <deployedseed>1603081343</deployedseed>
-    <deployedseed>1616383423</deployedseed>
+    <deployedseed>53827875</deployedseed>
+    <deployedseed>860525809</deployedseed>
+    <deployedseed>1295352434</deployedseed>
+    <deployedseed>2087278005</deployedseed>
+    <deployedseed>271612607</deployedseed>
+    <deployedseed>357844006</deployedseed>
+    <deployedseed>1945993835</deployedseed>
+    <deployedseed>15281865</deployedseed>
+    <deployedseed>1126201436</deployedseed>
+    <deployedseed>1564889226</deployedseed>
+    <deployedseed>811127799</deployedseed>
+    <deployedseed>1952395431</deployedseed>
+    <deployedseed>2115808496</deployedseed>
+    <deployedseed>1570971622</deployedseed>
+    <deployedseed>963137844</deployedseed>
+    <deployedseed>1022476608</deployedseed>
+    <deployedseed>1128410523</deployedseed>
+    <deployedseed>1980922349</deployedseed>
+    <deployedseed>592197235</deployedseed>
+    <deployedseed>1849629867</deployedseed>
+    <deployedseed>1985541734</deployedseed>
+    <deployedseed>888618566</deployedseed>
+    <deployedseed>1438716073</deployedseed>
+    <deployedseed>517957279</deployedseed>
+    <deployedseed>1412831604</deployedseed>
+    <deployedseed>737275309</deployedseed>
+    <deployedseed>2053448347</deployedseed>
+    <deployedseed>448341657</deployedseed>
+    <deployedseed>2013325781</deployedseed>
+    <deployedseed>427811783</deployedseed>
+    <deployedseed>624151992</deployedseed>
+    <deployedseed>1168066791</deployedseed>
+    <deployedseed>826349607</deployedseed>
+    <deployedseed>1028043897</deployedseed>
+    <deployedseed>61130316</deployedseed>
+    <deployedseed>65171327</deployedseed>
+    <deployedseed>1137591785</deployedseed>
+    <deployedseed>586300704</deployedseed>
+    <deployedseed>1280590750</deployedseed>
+    <deployedseed>271878382</deployedseed>
+    <deployedseed>640070808</deployedseed>
+    <deployedseed>1925737651</deployedseed>
+    <deployedseed>983135765</deployedseed>
+    <deployedseed>1519837534</deployedseed>
+    <deployedseed>1366035134</deployedseed>
+    <deployedseed>294297099</deployedseed>
+    <deployedseed>727727381</deployedseed>
+    <deployedseed>1112061132</deployedseed>
+    <deployedseed>1553860423</deployedseed>
+    <deployedseed>681417590</deployedseed>
+    <deployedseed>1970863020</deployedseed>
+    <deployedseed>519993459</deployedseed>
+    <deployedseed>811634682</deployedseed>
+    <deployedseed>679187907</deployedseed>
+    <deployedseed>383964212</deployedseed>
+    <deployedseed>672297842</deployedseed>
+    <deployedseed>834527041</deployedseed>
+    <deployedseed>1229217028</deployedseed>
+    <deployedseed>710879996</deployedseed>
+    <deployedseed>1006509654</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case for the correctly formatted time.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>disp_ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-3-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

@@ -5,15 +5,24 @@
       <text>Calculating the speed of a bus given distance and time</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>A bus travels {@distance@} km in {@time@} hours. Calculate its speed.</p>
+      <text><![CDATA[<p>A bus travels <b>{@distance@} km</b> in <b>{@time@} hours</b>. Calculate its speed.</p>
 
-<p>Speed = [[input:ans1]] km/h [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+<p>Speed = [[input:ans1]] <b>km/h</b> [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked Solution</h3>
-<p>By definition speed = Distance ÷ Time</p>
-<p>Speed = \( \frac{{@distance@} \text{ km}}{{@time@} \text{ hours}} = {@ta@} \) km/h</p>
-<p>Therefore, the bus travels at a speed of \({@ta@} \) km/h</p>]]></text>
+<p>By definition, the formula for speed is:</p>
+<p>
+\[ \text{Speed} = \frac{\text{Distance}}{\text{Time}} \]
+</p>
+<p>Substitute the given values into the formula:</p>
+<p>
+\[ \begin{aligned}
+\text{Speed} &= \frac{{@distance@}}{{@time@}} \\
+&= {@ta@} \text{ km/h}
+\end{aligned} \]
+</p>
+<p>Therefore, the bus travels at a speed of <b>{@ta@} km/h</b>.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -23,21 +32,23 @@
       <text>2025073100</text>
     </stackversion>
     <questionvariables>
-      <text>/* Randomize distance and time */
-distance: 60 * (rand(6) + 3);  /* 180, 240, 300, 360, 420, 480 km */
-time: rand([2, 3, 4, 5, 6,10]);   /* 2-6 hours */
+      <text>/* Randomize distance (multiples of 60: 180, 240, 300, 360, 420, 480 km) */
+distance: 60 * (rand(6) + 3);  
 
-/* Calculate speed */
-ta: distance/time;
-mistake_ta:distance*time;</text>
+/* Randomize time (factors of 60 to ensure integer speed) */
+time: rand([2, 3, 4, 5, 6, 10]);   
+
+/* Calculate correct speed */
+ta: distance / time;
+
+/* Common mistake: multiplying instead of dividing */
+mistake_ta: distance * time;</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@ta@}</p>
-<p> {@distance@} </p>
-<p>{@time@} </p>]]></text>
+      <text><![CDATA[<p>Distance: {@distance@}, Time: {@time@}, Speed: {@ta@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -75,7 +86,7 @@ mistake_ta:distance*time;</text>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -93,10 +104,10 @@ mistake_ta:distance*time;</text>
       <node>
         <name>0</name>
         <description>Checks for the correct speed</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>ta</tans>
-        <testoptions/>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -117,11 +128,11 @@ mistake_ta:distance*time;</text>
       </node>
       <node>
         <name>1</name>
-        <description>Checks for incorrect speed</description>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks for incorrect speed (multiplication mistake)</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>mistake_ta</tans>
-        <testoptions/>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -129,7 +140,7 @@ mistake_ta:distance*time;</text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You have calculated speed as distance x time. Kindly check on the step by step worked solution.</p>]]></text>
+          <text><![CDATA[<p>You calculated the speed by multiplying distance and time (\({@distance@} \times {@time@}\)). To find speed, you must <b>divide</b> the distance by the time.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -141,23 +152,44 @@ mistake_ta:distance*time;</text>
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>891569791</deployedseed>
-    <deployedseed>22909266</deployedseed>
-    <deployedseed>1510722116</deployedseed>
-    <deployedseed>2098313974</deployedseed>
-    <deployedseed>255295924</deployedseed>
-    <deployedseed>1816691018</deployedseed>
-    <deployedseed>1148714435</deployedseed>
-    <deployedseed>874057502</deployedseed>
-    <deployedseed>1387911290</deployedseed>
-    <deployedseed>1167073003</deployedseed>
-    <deployedseed>1523940357</deployedseed>
-    <deployedseed>1885073324</deployedseed>
-    <deployedseed>45290856</deployedseed>
-    <deployedseed>265314085</deployedseed>
-    <deployedseed>664254792</deployedseed>
-    <deployedseed>2129287654</deployedseed>
-    <deployedseed>687260153</deployedseed>
-    <deployedseed>1788996569</deployedseed>
+    <deployedseed>643692649</deployedseed>
+    <deployedseed>891888352</deployedseed>
+    <deployedseed>1575920670</deployedseed>
+    <deployedseed>2041230060</deployedseed>
+    <deployedseed>1536616575</deployedseed>
+    <deployedseed>236381238</deployedseed>
+    <deployedseed>2123080509</deployedseed>
+    <deployedseed>743737736</deployedseed>
+    <deployedseed>1190348696</deployedseed>
+    <deployedseed>767449346</deployedseed>
+    <deployedseed>1229953373</deployedseed>
+    <deployedseed>1225528187</deployedseed>
+    <deployedseed>854552059</deployedseed>
+    <deployedseed>2041650261</deployedseed>
+    <deployedseed>1940160352</deployedseed>
+    <deployedseed>1576760959</deployedseed>
+    <deployedseed>687990274</deployedseed>
+    <deployedseed>1809494651</deployedseed>
+    <deployedseed>1753557190</deployedseed>
+    <deployedseed>1366643886</deployedseed>
+    <deployedseed>187373894</deployedseed>
+    <deployedseed>1273809673</deployedseed>
+    <deployedseed>840901554</deployedseed>
+    <deployedseed>143944829</deployedseed>
+    <deployedseed>955575875</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the student inputs the correct answer.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

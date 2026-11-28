@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Calculating the area of a solar panel shaped as a parallelogram</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>A solar panel is designed in the shape of a parallelogram. The base length of the panel is <b>{@b@} m</b>. The perpendicular height is <b>{@h@} m</b>, and the slanted side measures <b>{@s@} m</b>.</p>
+
+[[jsxgraph width="500px" height="300px"]]
+    var b = {#b#};
+    var h = {#h#};
+    var offset = {#offset#};
+    var s = {#s#};
+    
+    // Dynamic Proportional Scaling
+    var ratio = 500 / 300;
+    var spanX = (b + offset) * 1.2;
+    var spanY = spanX / ratio;
+    
+    if (spanY < h * 1.4) {
+        spanY = h * 1.4;
+        spanX = spanY * ratio;
+    }
+
+    var board = JXG.JSXGraph.initBoard(BOARDID, {
+        boundingbox: [-spanX*0.1, spanY*0.85, spanX*0.9, -spanY*0.15], 
+        axis: false, 
+        showCopyright: false,
+        keepAspectRatio: true,
+        showNavigation: false
+    });
+
+    var p0 = board.create('point', [0, 0], {visible: false});
+    var p1 = board.create('point', [b, 0], {visible: false});
+    var p2 = board.create('point', [b + offset, h], {visible: false});
+    var p3 = board.create('point', [offset, h], {visible: false});
+
+    board.create('polygon', [p0, p1, p2, p3], {
+        fillColor: '#e3f2fd', 
+        strokeColor: '#1565c0', 
+        strokeWidth: 2
+    });
+    
+    var h_bot = board.create('point', [offset, 0], {visible: false});
+    board.create('segment', [p3, h_bot], {dash: 2, strokeColor: '#c62828'});
+    
+    var rad = spanY * 0.04;
+    board.create('angle', [p1, h_bot, p3], {type: 'square', radius: rad, strokeColor: '#c62828', name: ''});
+    
+    var gapY = spanY * 0.04;
+    var gapX = spanX * 0.02;
+
+    board.create('text', [b/2, -gapY, b + " m"], {anchorX: 'middle', anchorY: 'top', fontSize: 14});
+    board.create('text', [offset + gapX, h/2, h + " m"], {anchorX: 'left', anchorY: 'middle', fontSize: 14, strokeColor: '#c62828'});
+    board.create('text', [offset/2 - gapX, h/2, s + " m"], {anchorX: 'right', anchorY: 'middle', fontSize: 14, strokeColor: '#1565c0'});
+[[/jsxgraph]]
+
+<p>Calculate the total area of the solar panel.</p>
+<p>\(\text{Area} =\) [[input:ans1]] <b>\(\text{m}^2\)</b> [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<p><b>Given:</b><br>
+• Base length = {@b@} m <br>
+• Perpendicular height = {@h@} m <br>
+• Slanted side = {@s@} m
+</p>
+
+<p>To find the area of a parallelogram, we only multiply the base by the <b>perpendicular height</b>. The length of the slanted side is not used to calculate the area.</p>
+
+<p>
+\[ \begin{aligned}
+\text{Area} &= \text{base} \times \text{perpendicular height} \\
+&= {@b@} \times {@h@} \\
+&= {@ta@} \text{ m}^2
+\end{aligned} \]
+</p>
+
+<p>\(\text{Therefore, the total area of the solar panel is } {@ta@} \text{ m}^2.\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.1</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026010500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Generate Pythagorean triple to ensure clean integer dimensions */
+m : rand(3) + 2;
+n : rand(m-1) + 1;
+k : rand(2) + 2;
+
+offset : k * (m^2 - n^2);
+h : k * (2*m*n);
+s : k * (m^2 + n^2);
+
+/* Base must be comfortably larger than the offset */
+b : offset + rand(10) + 5;
+
+ta : b * h;
+
+/* Common Mistakes */
+m1 : b * s;         /* Used slant instead of perpendicular height */
+m2 : (1/2) * b * h; /* Used triangle formula */</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text><![CDATA[<p>Base: {@b@}, Height: {@h@}, Area: {@ta@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text/>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Float safe check for correct area</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Caught slant distractor mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>m1</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You multiplied the base by the slanted edge. To find the area of a parallelogram, you must multiply the base by the <b>perpendicular height</b>.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Caught triangle formula mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>m2</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You used the formula for the area of a triangle (\(\frac{1}{2} \times \text{base} \times \text{height}\)). For a parallelogram, you do not multiply by \(\frac{1}{2}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>215729789</deployedseed>
+    <deployedseed>685526559</deployedseed>
+    <deployedseed>1608299855</deployedseed>
+    <deployedseed>1996734102</deployedseed>
+    <deployedseed>1975150630</deployedseed>
+    <deployedseed>1110372835</deployedseed>
+    <deployedseed>790555488</deployedseed>
+    <deployedseed>1423852497</deployedseed>
+    <deployedseed>1133704377</deployedseed>
+    <deployedseed>2141109982</deployedseed>
+    <deployedseed>710101381</deployedseed>
+    <deployedseed>1212395361</deployedseed>
+    <deployedseed>624666951</deployedseed>
+    <deployedseed>63828257</deployedseed>
+    <deployedseed>1907695098</deployedseed>
+    <deployedseed>691982107</deployedseed>
+    <deployedseed>708867519</deployedseed>
+    <deployedseed>1325933011</deployedseed>
+    <deployedseed>540898008</deployedseed>
+    <deployedseed>2102335696</deployedseed>
+    <deployedseed>992690068</deployedseed>
+    <deployedseed>603559037</deployedseed>
+    <deployedseed>165475495</deployedseed>
+    <deployedseed>1791352648</deployedseed>
+    <deployedseed>606080329</deployedseed>
+    <deployedseed>495878420</deployedseed>
+    <deployedseed>1151960761</deployedseed>
+    <deployedseed>1697454999</deployedseed>
+    <deployedseed>671332942</deployedseed>
+    <deployedseed>1852545788</deployedseed>
+    <deployedseed>1144457347</deployedseed>
+    <deployedseed>558406531</deployedseed>
+    <deployedseed>2106937276</deployedseed>
+    <deployedseed>439307115</deployedseed>
+    <deployedseed>149679679</deployedseed>
+    <deployedseed>647229263</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

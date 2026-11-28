@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Calculating the area of a barn wall (composite polygon)</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>The side wall of an agricultural storage barn is shaped like a composite polygon (a rectangle with a triangular roof). The width of the barn is <b>{@w@} m</b>. The rectangular section has a height of <b>{@h1@} m</b>, and the triangular roof section has a height of <b>{@ht@} m</b>.</p>
+
+[[jsxgraph width="400px" height="400px"]]
+    var w = {#w#};
+    var h1 = {#h1#};
+    var ht = {#ht#};
+    var h2 = h1 + ht;
+    
+    // Calculate exact center and a uniform span for perfect 1:1 centering
+    var maxSpan = Math.max(w, h2) * 1.4;
+    var midX = w / 2;
+    var midY = h2 / 2;
+
+    var board = JXG.JSXGraph.initBoard(BOARDID, {
+        boundingbox: [midX - maxSpan/2, midY + maxSpan/2, midX + maxSpan/2, midY - maxSpan/2], 
+        axis: false, 
+        showCopyright: false,
+        keepAspectRatio: true,
+        showNavigation: false
+    });
+
+    // Vertices
+    var A = board.create('point', [0, 0], {visible: false});
+    var B = board.create('point', [w, 0], {visible: false});
+    var C = board.create('point', [w, h1], {visible: false});
+    var D = board.create('point', [w/2, h2], {visible: false});
+    var E = board.create('point', [0, h1], {visible: false});
+
+    board.create('polygon', [A, B, C, D, E], {
+        fillColor: '#fff3e0', 
+        strokeColor: '#e65100', 
+        strokeWidth: 2
+    });
+
+    // Separation line
+    board.create('segment', [E, C], {dash: 2, strokeColor: '#757575'});
+    
+    // Triangle height
+    var mid = board.create('point', [w/2, h1], {visible: false});
+    board.create('segment', [mid, D], {dash: 2, strokeColor: '#d32f2f'});
+
+    // Right angle markers
+    var rad = maxSpan * 0.04;
+    board.create('angle', [C, mid, D], {type: 'square', radius: rad, strokeColor: '#d32f2f', name: ''});
+    board.create('angle', [B, C, E], {type: 'square', radius: rad, strokeColor: '#757575', name: ''});
+
+    // Dynamic Labels
+    var gap = maxSpan * 0.04;
+
+    board.create('text', [w/2, -gap*0.8, w + " m"], {anchorX: 'middle', anchorY: 'top', fontSize: 14});
+    board.create('text', [-gap*0.5, h1/2, h1 + " m"], {anchorX: 'right', anchorY: 'middle', fontSize: 14});
+    board.create('text', [w/2 + gap*0.5, h1 + ht/2, ht + " m"], {anchorX: 'left', anchorY: 'middle', fontSize: 14, strokeColor: '#d32f2f'});
+[[/jsxgraph]]
+
+<p>Calculate the total area of the barn wall to determine how much paint is needed.</p>
+<p>\(\text{Total Area} =\) [[input:ans1]] <b>\(\text{m}^2\)</b> [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<p>To find the total area, we divide the composite polygon into a rectangle and a triangle.</p>
+
+<p><b>1. Area of the Rectangle</b></p>
+<p>
+\[ \begin{aligned} 
+\text{Area} &= \text{width} \times \text{height} \\
+&= {@w@} \times {@h1@} \\
+&= {@a_rect@} \text{ m}^2 
+\end{aligned} \]
+</p>
+
+<p><b>2. Area of the Triangle (Roof)</b></p>
+<p>
+\[ \begin{aligned} 
+\text{Area} &= \frac{1}{2} \times \text{base} \times \text{height} \\
+&= \frac{1}{2} \times {@w@} \times {@ht@} \\
+&= {@a_tri@} \text{ m}^2 
+\end{aligned} \]
+</p>
+
+<p><b>3. Total Area</b></p>
+<p>
+\[ \begin{aligned} 
+\text{Total Area} &= \text{Area of Rectangle} + \text{Area of Triangle} \\
+&= {@a_rect@} + {@a_tri@} \\
+&= {@ta@} \text{ m}^2 
+\end{aligned} \]
+</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.1</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026010500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Width is even to ensure a clean integer triangle area */
+w : 2 * rand(5) + 10; 
+h1 : rand(4) + 4;     
+ht : 2 * rand(3) + 2; 
+
+a_rect : w * h1;
+a_tri : float((1/2) * w * ht);
+ta : float(a_rect + a_tri);
+
+/* Mistakes for PRT */
+m1 : float(w * (h1 + ht));         /* Bounding box (used total height for rectangle) */
+m2 : float(a_rect + (w * ht));     /* Forgot 1/2 on triangle */</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text><![CDATA[<p>Width: {@w@}, Wall: {@h1@}, Roof: {@ht@}, Area: {@ta@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text/>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Float safe grading</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Caught missing 1/2 factor on triangle</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>m2</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You calculated the rectangle correctly, but you forgot the \(\frac{1}{2}\) factor for the area of the triangular roof.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Caught bounding box mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>m1</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You multiplied the width by the total combined height. This gives the area of a large rectangle, not the barn shape. You must calculate the rectangle and the triangle separately.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1777410733</deployedseed>
+    <deployedseed>1492549362</deployedseed>
+    <deployedseed>803923771</deployedseed>
+    <deployedseed>1107704282</deployedseed>
+    <deployedseed>1066985407</deployedseed>
+    <deployedseed>1469650746</deployedseed>
+    <deployedseed>1568366448</deployedseed>
+    <deployedseed>187727923</deployedseed>
+    <deployedseed>1295264335</deployedseed>
+    <deployedseed>1807886366</deployedseed>
+    <deployedseed>1914862930</deployedseed>
+    <deployedseed>1905532923</deployedseed>
+    <deployedseed>463423723</deployedseed>
+    <deployedseed>1001494017</deployedseed>
+    <deployedseed>462135874</deployedseed>
+    <deployedseed>923322115</deployedseed>
+    <deployedseed>24514854</deployedseed>
+    <deployedseed>1435737858</deployedseed>
+    <deployedseed>622682550</deployedseed>
+    <deployedseed>411375885</deployedseed>
+    <deployedseed>1313661055</deployedseed>
+    <deployedseed>1320600244</deployedseed>
+    <deployedseed>1021805587</deployedseed>
+    <deployedseed>854479095</deployedseed>
+    <deployedseed>1929319906</deployedseed>
+    <deployedseed>182943364</deployedseed>
+    <deployedseed>1312718870</deployedseed>
+    <deployedseed>2070346986</deployedseed>
+    <deployedseed>2074163695</deployedseed>
+    <deployedseed>602233733</deployedseed>
+    <deployedseed>982687534</deployedseed>
+    <deployedseed>1184396553</deployedseed>
+    <deployedseed>977235671</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>[ prt1-1-T ]</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

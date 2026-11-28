@@ -5,24 +5,37 @@
       <text>Finding deceleration and distance travelled given speed and time</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>A car traveling at {@u@} m/s brakes uniformly and comes to rest in {@t@} seconds.</p>
+      <text><![CDATA[<p>A car traveling at <b>{@u@} m/s</b> brakes uniformly and comes to rest in <b>{@t@} seconds</b>.</p>
 
-<p>a) What is its deceleration?<br>
-Acceleration = [[input:ans1]] m/s² [[validation:ans1]] [[feedback:prt1]]</p>
+<p><b>a)</b> What is its acceleration during this braking period? <br>
+<i>(Note: Since it is slowing down, acceleration will be negative)</i><br>
+Acceleration = [[input:ans1]] <b>m/s²</b> [[validation:ans1]] [[feedback:prt1]]</p>
 
-<p>b) How far does it travel before stopping?<br>
-Stopping distance = [[input:ans2]] m [[validation:ans2]] [[feedback:prt2]]</p>]]></text>
+<p><b>b)</b> How far does it travel before stopping?<br>
+Stopping distance = [[input:ans2]] <b>m</b> [[validation:ans2]] [[feedback:prt2]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked Solution</h3>
-<p>Given: \( u = {@u@} \) m/s, \( v = 0 \) m/s, \( t = {@t@} \) s</p>
+<p>Given: Initial velocity \( u = {@u@} \) m/s, Final velocity \( v = 0 \) m/s, Time \( t = {@t@} \) s</p>
 
-<p><strong>Part (a): Deceleration </strong><br><p></p>
-\(\begin{align} a =& \frac{v - u}{t}\\\ =& \frac{0 - {@u@}}{@t@} \\=& {@ta1@}\,\, \text{m/s²} \end{align}\) <br>
-(negative indicates deceleration)</p>
+<p><b>Part (a): Acceleration</b></p>
+<p>
+\[ \begin{aligned} 
+a &= \frac{v - u}{t} \\
+&= \frac{0 - {@u@}}{{@t@}} \\
+&= {@disp_ta1@} \text{ m/s}^2 
+\end{aligned} \] 
+</p>
+<p><i>(The negative sign indicates deceleration or slowing down.)</i></p>
 
-<p><strong>Part (b): Distance travelled before stopping</strong><br>
-\(\begin{align} s &= \frac{u + v}{2} \times t \\ &= \frac{{@u@} + 0}{2} \times {@t@}\\ &={@ta2@}\,\, \text{m} \end{align} \) </p>]]></text>
+<p><b>Part (b): Distance travelled before stopping</b></p>
+<p>
+\[ \begin{aligned} 
+s &= \left(\frac{u + v}{2}\right) \times t \\ 
+&= \left(\frac{{@u@} + 0}{2}\right) \times {@t@} \\ 
+&= {@disp_ta2@} \text{ m} 
+\end{aligned} \] 
+</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -36,23 +49,25 @@ Stopping distance = [[input:ans2]] m [[validation:ans2]] [[feedback:prt2]]</p>]]
 u: 5 * (rand(24) + 4);      
 t: rand_with_step(4,10,2);     
 
-/* Calculate answers */
-ta1: -u/t;                 
-ta2: u * t / 2;            
-/*mistake*/
-mistake_ta1:(u/t);
-mistake_ta2:u*t;
+/* Calculate exact answers */
+ta1_exact: -u/t;                 
+ta2_exact: u * t / 2;          
 
-</text>
+/* Float versions for grading and display */
+ta1_float: float(ta1_exact);
+ta2_float: float(ta2_exact);
+disp_ta1: dispdp(ta1_float, 2);
+disp_ta2: dispdp(ta2_float, 2);
+
+/* Common Mistakes */
+mistake_ta1: float(u/t); /* Forgot negative sign */
+mistake_ta2: float(u*t); /* Used constant speed formula instead of accelerating formula */</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@ta1@}</p>
-<p>{@ta2@}</p>
-<p>{@u@}</p>
-<p>{@t@} </p>]]></text>
+      <text><![CDATA[<p>u: {@u@}, t: {@t@} | Accel: {@disp_ta1@}, Dist: {@disp_ta2@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -82,15 +97,15 @@ mistake_ta2:u*t;
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>ta1</tans>
-      <boxsize>6</boxsize>
+      <tans>disp_ta1</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -100,15 +115,15 @@ mistake_ta2:u*t;
     <input>
       <name>ans2</name>
       <type>algebraic</type>
-      <tans>ta2</tans>
-      <boxsize>6</boxsize>
+      <tans>disp_ta2</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -128,8 +143,8 @@ mistake_ta2:u*t;
         <description>Checks for the correct deceleration</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>ta1</tans>
-        <testoptions>0.001</testoptions>
+        <tans>ta1_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -150,11 +165,11 @@ mistake_ta2:u*t;
       </node>
       <node>
         <name>1</name>
-        <description>Checks for incorrect deceleration</description>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks for missing negative sign</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>mistake_ta1</tans>
-        <testoptions/>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -162,7 +177,7 @@ mistake_ta2:u*t;
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You ignored the direction of acceleration. Since the car is slowing down and comes to rest, the acceleration is negative. Deceleration should be based on a decrease in velocity. Please check the worked solution.</p>]]></text>
+          <text><![CDATA[<p>You calculated the magnitude correctly, but ignored the direction. Since the car is slowing down and comes to rest, the final velocity is \(0\), making the acceleration negative (\( \frac{0 - u}{t} \)).</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -184,11 +199,11 @@ mistake_ta2:u*t;
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for the correct distance travelled before stopping</description>
+        <description>Checks for the correct distance travelled</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>ta2</tans>
-        <testoptions>0.001</testoptions>
+        <tans>ta2_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -209,11 +224,11 @@ mistake_ta2:u*t;
       </node>
       <node>
         <name>1</name>
-        <description>Checks for incorrect distance</description>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks for constant speed mistake</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
         <tans>mistake_ta2</tans>
-        <testoptions/>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -221,7 +236,7 @@ mistake_ta2:u*t;
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You calculated the distance using \(s = ut\), which assumes the car is moving at a constant speed. In this question, the car is braking uniformly, so its speed is changing. Please use a formula for uniformly accelerated motion and check the worked solution.</p>]]></text>
+          <text><![CDATA[<p>You calculated the distance using \(s = ut\), which assumes the car is moving at a constant speed. In this question, the car is braking uniformly, so its speed is changing. You must use a kinematic equation like \(s = \left(\frac{u+v}{2}\right)t\).</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -233,67 +248,82 @@ mistake_ta2:u*t;
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>1253187148</deployedseed>
-    <deployedseed>1887660823</deployedseed>
-    <deployedseed>29927608</deployedseed>
-    <deployedseed>1517569361</deployedseed>
-    <deployedseed>394633159</deployedseed>
-    <deployedseed>1166541007</deployedseed>
-    <deployedseed>1612147840</deployedseed>
-    <deployedseed>1887415918</deployedseed>
-    <deployedseed>1263092799</deployedseed>
-    <deployedseed>227941849</deployedseed>
-    <deployedseed>1039547565</deployedseed>
-    <deployedseed>1785228432</deployedseed>
-    <deployedseed>1556170674</deployedseed>
-    <deployedseed>367882025</deployedseed>
-    <deployedseed>315293920</deployedseed>
-    <deployedseed>779351624</deployedseed>
-    <deployedseed>2009490920</deployedseed>
-    <deployedseed>359681841</deployedseed>
-    <deployedseed>324227798</deployedseed>
-    <deployedseed>333797203</deployedseed>
-    <deployedseed>2069828570</deployedseed>
-    <deployedseed>523028544</deployedseed>
-    <deployedseed>1161919826</deployedseed>
-    <deployedseed>330453545</deployedseed>
-    <deployedseed>1442197965</deployedseed>
-    <deployedseed>1219278785</deployedseed>
-    <deployedseed>1699437040</deployedseed>
-    <deployedseed>151835633</deployedseed>
-    <deployedseed>165182857</deployedseed>
-    <deployedseed>714417384</deployedseed>
-    <deployedseed>1308896474</deployedseed>
-    <deployedseed>2141411597</deployedseed>
-    <deployedseed>454893294</deployedseed>
-    <deployedseed>407711050</deployedseed>
-    <deployedseed>707938329</deployedseed>
-    <deployedseed>1853216720</deployedseed>
-    <deployedseed>1453874275</deployedseed>
-    <deployedseed>1061515991</deployedseed>
-    <deployedseed>868071887</deployedseed>
-    <deployedseed>294264910</deployedseed>
-    <deployedseed>1618469582</deployedseed>
-    <deployedseed>570094246</deployedseed>
-    <deployedseed>1683712825</deployedseed>
-    <deployedseed>587578932</deployedseed>
-    <deployedseed>1259179716</deployedseed>
-    <deployedseed>1880371089</deployedseed>
-    <deployedseed>370905702</deployedseed>
-    <deployedseed>1554233490</deployedseed>
-    <deployedseed>45175166</deployedseed>
-    <deployedseed>34410169</deployedseed>
-    <deployedseed>1908161946</deployedseed>
-    <deployedseed>478722182</deployedseed>
-    <deployedseed>351929752</deployedseed>
-    <deployedseed>408295627</deployedseed>
-    <deployedseed>1950509502</deployedseed>
-    <deployedseed>287207249</deployedseed>
-    <deployedseed>1133273829</deployedseed>
-    <deployedseed>693329987</deployedseed>
-    <deployedseed>1182868222</deployedseed>
-    <deployedseed>897850115</deployedseed>
-    <deployedseed>560730858</deployedseed>
-    <deployedseed>1298333234</deployedseed>
+    <deployedseed>515744771</deployedseed>
+    <deployedseed>224538205</deployedseed>
+    <deployedseed>768322006</deployedseed>
+    <deployedseed>1898540870</deployedseed>
+    <deployedseed>1603314383</deployedseed>
+    <deployedseed>203834465</deployedseed>
+    <deployedseed>1076565844</deployedseed>
+    <deployedseed>389531727</deployedseed>
+    <deployedseed>136160587</deployedseed>
+    <deployedseed>580275245</deployedseed>
+    <deployedseed>846402468</deployedseed>
+    <deployedseed>1974513162</deployedseed>
+    <deployedseed>369245643</deployedseed>
+    <deployedseed>1625634839</deployedseed>
+    <deployedseed>544297540</deployedseed>
+    <deployedseed>2048102450</deployedseed>
+    <deployedseed>156514785</deployedseed>
+    <deployedseed>39761772</deployedseed>
+    <deployedseed>2058195658</deployedseed>
+    <deployedseed>1436263184</deployedseed>
+    <deployedseed>700940892</deployedseed>
+    <deployedseed>1170547679</deployedseed>
+    <deployedseed>1186342810</deployedseed>
+    <deployedseed>210615980</deployedseed>
+    <deployedseed>572862932</deployedseed>
+    <deployedseed>488965200</deployedseed>
+    <deployedseed>1201266605</deployedseed>
+    <deployedseed>932610397</deployedseed>
+    <deployedseed>296273172</deployedseed>
+    <deployedseed>708519755</deployedseed>
+    <deployedseed>856027048</deployedseed>
+    <deployedseed>1096772188</deployedseed>
+    <deployedseed>1506657831</deployedseed>
+    <deployedseed>1266262706</deployedseed>
+    <deployedseed>1439868994</deployedseed>
+    <deployedseed>170961340</deployedseed>
+    <deployedseed>467853198</deployedseed>
+    <deployedseed>1102634374</deployedseed>
+    <deployedseed>1037736798</deployedseed>
+    <deployedseed>576661414</deployedseed>
+    <deployedseed>1400299280</deployedseed>
+    <deployedseed>1046524241</deployedseed>
+    <deployedseed>683910734</deployedseed>
+    <deployedseed>207578229</deployedseed>
+    <deployedseed>1958998067</deployedseed>
+    <deployedseed>1429638529</deployedseed>
+    <deployedseed>1386277371</deployedseed>
+    <deployedseed>1331762273</deployedseed>
+    <deployedseed>1053929527</deployedseed>
+    <deployedseed>1979876845</deployedseed>
+    <deployedseed>1666671395</deployedseed>
+    <deployedseed>1637666423</deployedseed>
+    <deployedseed>440046483</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the student inputs the correct answers.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>disp_ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>disp_ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

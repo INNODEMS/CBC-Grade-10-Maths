@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Calculating the area of a hexagonal greenhouse base</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>An agricultural project requires laying a concrete base for a new hexagonal greenhouse. The base is a regular hexagon where each side measures <b>{@s@} m</b>, and the apothem (perpendicular distance from the center to a side) is <b>{@a@} m</b>.</p>
+
+[[jsxgraph width="500px" height="300px"]]
+    var s = {#s#};
+    var a = {#a#};
+    var n = 6;
+    
+    // Geometric scaling for a regular hexagon
+    var R = s; 
+    var ratio = 500 / 300;
+    
+    // Base the scaling on vertical height to prevent top/bottom clipping
+    var spanY = R * 2.5;
+    var spanX = spanY * ratio;
+
+    var board = JXG.JSXGraph.initBoard(BOARDID, {
+        boundingbox: [-spanX/2, spanY/2, spanX/2, -spanY/2], 
+        axis: false, 
+        showCopyright: false,
+        keepAspectRatio: true,
+        showNavigation: false
+    });
+
+    // Vertices - rotated to ensure a flat bottom edge
+    var points = [];
+    for (var i = 0; i < n; i++) {
+        var theta = -Math.PI/2 - Math.PI/n + (2 * Math.PI * i / n);
+        points.push(board.create('point', [R * Math.cos(theta), R * Math.sin(theta)], {visible: false}));
+    }
+
+    board.create('polygon', points, {
+        fillColor: '#e8f5e9', 
+        strokeColor: '#2e7d32', 
+        strokeWidth: 2
+    });
+
+    var center = board.create('point', [0, 0], {name: '', visible: false});
+    var pA = points[0];
+    var pB = points[1];
+    var mid = board.create('midpoint', [pA, pB], {visible: false});
+
+    // Central triangle and apothem
+    board.create('segment', [center, pA], {dash: 1, strokeColor: '#81c784'});
+    board.create('segment', [center, pB], {dash: 1, strokeColor: '#81c784'});
+    board.create('segment', [center, mid], {dash: 2, strokeColor: '#c62828'});
+
+    // Right angle marker
+    var rad = R * 0.15;
+    board.create('angle', [pB, mid, center], {type: 'square', radius: rad, strokeColor: '#c62828', name: ''});
+
+    // Dynamic Pixel-Gap Labels
+    var gapY = spanY * 0.04;
+    var gapX = spanX * 0.02;
+
+    board.create('text', [0, mid.Y() - gapY, s + " m"], {anchorX: 'middle', anchorY: 'top', fontSize: 14});
+    board.create('text', [gapX, mid.Y()/2, a + " m"], {anchorX: 'left', anchorY: 'middle', fontSize: 14, strokeColor: '#c62828'});
+[[/jsxgraph]]
+
+<p>Calculate the total area of the greenhouse base.</p>
+<p>\(\text{Area} =\) [[input:ans1]] <b>\(\text{m}^2\)</b> [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p><b>Step 1: Find the area of one central triangle</b></p>
+<p>A regular hexagon can be divided into 6 identical triangles from its center. For one of these triangles:</p>
+<ul>
+  <li>\(\text{Base} = \text{side length} = {@s@}\text{ m}\)</li>
+  <li>\(\text{Height (apothem)} = {@a@}\text{ m}\)</li>
+</ul>
+<p>
+\[ \begin{aligned}
+\text{Area of one triangle} &= \frac{1}{2} \times \text{base} \times \text{height} \\
+&= \frac{1}{2} \times {@s@} \times {@a@} \\
+&= {@m3@} \text{ m}^2
+\end{aligned} \]
+</p>
+
+<p><b>Step 2: Find the total area of the hexagon</b></p>
+<p>Since the hexagon is made of 6 equal triangles, multiply the area of one triangle by 6:</p>
+<p>
+\[ \begin{aligned}
+\text{Total Area} &= 6 \times \text{area of one triangle} \\
+&= 6 \times {@m3@} \\
+&= {@ta@} \text{ m}^2
+\end{aligned} \]
+</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.1</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026063000</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Force side length to be an EVEN number */
+s : rand_with_step(4, 12, 2); 
+
+/* Calculate exact apothem and round to 2 decimal places for the student */
+a_exact : s * sqrt(3) / 2;
+a : decimalplaces(float(a_exact), 2);
+
+/* Area Calculations */
+ta : float(6 * (1/2) * s * a);
+
+/* Common Mistakes for PRT */
+m1 : float(6 * s);          /* Perimeter */
+m2 : float(6 * s * a);      /* Forgot 1/2 */
+m3 : float((1/2) * s * a);  /* Forgot x6 */</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text><![CDATA[<p>Side: {@s@}, Apothem: {@a@}, Area: {@ta@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text/>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Float safe grading</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Caught missing 1/2 factor</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>m2</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You forgot the \(\frac{1}{2}\) factor. The area of one of the inner triangles is \(\frac{1}{2} \times \text{base} \times \text{height}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Caught missing x6 multiplier</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>m3</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Almost there! You found the area of exactly <b>one</b> of the central triangles. Remember, a hexagon is made of 6 equal triangles.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Caught perimeter mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>m1</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You calculated the perimeter (\(6 \times \text{side}\)). To find the area, you must also use the apothem.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>194658902</deployedseed>
+    <deployedseed>1849099681</deployedseed>
+    <deployedseed>1721954468</deployedseed>
+    <deployedseed>937449166</deployedseed>
+    <deployedseed>1683218710</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>[ prt1-1-T ]</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -5,42 +5,60 @@
       <text>Application of linear motion in emergency braking</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>A vehicle is travelling along a straight road at a constant velocity of \({@v_initial@}\) m/s. The driver observes a hazard and has a reaction time (thinking time) of \({@t_thinking@}\) s before applying the brakes. Once the brakes are applied, the vehicle comes to a complete rest in \({@t_braking@}\) s.</p>
+      <text><![CDATA[<p>A vehicle is travelling along a straight road at a constant velocity of <b>\({@v_initial@}\) m/s</b>. The driver observes a hazard and has a reaction time (thinking time) of <b>\({@t_thinking@}\) s</b> before applying the brakes. Once the brakes are applied, the vehicle comes to a complete rest in <b>\({@t_braking@}\) s</b>.</p>
+
+<p><i>(For the calculations below, give your answers correct to <b>2 decimal places</b>.)</i></p>
 
 <ol>
-    <li>Calculate the distance travelled during the thinking time (the period of constant velocity). [[input:ans1]]  [[validation:ans1]] [[feedback:prt1]] m</li>
-    <li>Determine the acceleration of the vehicle during the braking phase. [[input:ans2]] m/s² [[validation:ans2]] [[feedback:prt2]] </li>
-    <li>Calculate the total displacement of the vehicle from the moment the hazard was seen until it came to a stop. [[input:ans3]] m [[validation:ans3]] [[feedback:prt3]] </li>
-</ol>
-
-<p><i>( Ensure you include the correct sign for acceleration.)</i></p>]]></text>
+    <li>Calculate the distance travelled during the thinking time (the period of constant velocity).<br>
+    [[input:ans1]] <b>m</b> [[validation:ans1]] [[feedback:prt1]]</li>
+    <br>
+    <li>Determine the acceleration of the vehicle during the braking phase. <i>(Ensure you include the correct sign)</i><br>
+    [[input:ans2]] <b>m/s²</b> [[validation:ans2]] [[feedback:prt2]] </li>
+    <br>
+    <li>Calculate the total displacement of the vehicle from the moment the hazard was seen until it came to a stop.<br>
+    [[input:ans3]] <b>m</b> [[validation:ans3]] [[feedback:prt3]] </li>
+</ol>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked Solution</h3>
-<p>1. Thinking Distance (Constant Velocity)</p>
-<p>Since the velocity is constant during the reaction time, we use the standard speed-distance formula:</p>
-\(\begin{align}
-s_1 &= v \times t \\
-&= {@v_initial@} \times {@t_thinking@} \\
-&= {@ta1@} \text{ m}
-\end{align}\)
 
-<p>2. Acceleration</p>
+<h4>1. Thinking Distance (Constant Velocity)</h4>
+<p>Since the velocity is constant during the reaction time, we use the standard speed-distance formula:</p>
+<p>
+\[ \begin{aligned}
+s_{\text{thinking}} &= v \times t \\
+&= {@v_initial@} \times {@t_thinking@} \\
+&= {@ta1_float@} \text{ m}
+\end{aligned} \]
+</p>
+
+<h4>2. Acceleration</h4>
 <p>Acceleration is the rate of change of velocity. Given that the final velocity \(v\) is 0:</p>
-\(\begin{align}
+<p>
+\[ \begin{aligned}
 a &= \frac{v - u}{t} \\
 &= \frac{0 - {@v_initial@}}{{@t_braking@}} \\
-&= \mathbf{{@ta2@} \text{ m/s}^2}
-\end{align}\)
+&= {@ta2_float@} \text{ m/s}^2
+\end{aligned} \]
+</p>
 
-<p>3. Total Displacement</p>
+<h4>3. Total Displacement</h4>
 <p>The total displacement is the sum of the distance travelled while thinking and the distance travelled while braking:</p>
-\(\begin{align}
-\text{Total } s &= s_{\text{thinking}} + s_{\text{braking}} \\
+<p>
+\[ \begin{aligned}
 s_{\text{braking}} &= ut + \frac{1}{2}at^2 \\
-&= {@v_initial@} \times {@t_braking@} +\frac{1}{2} \times {@ta2@} \times {@t_braking@}^2\\
-\text{Total } s &= {@ta3@} \text{ m}
-\end{align}\)]]></text>
+&= ({@v_initial@} \times {@t_braking@}) + \left(\frac{1}{2} \times {@ta2_float@} \times {@t_braking@}^2\right) \\
+&= {@dist_braking_float@} \text{ m}
+\end{aligned} \]
+</p>
+<p>
+\[ \begin{aligned}
+\text{Total } s &= s_{\text{thinking}} + s_{\text{braking}} \\
+&= {@ta1_float@} + {@dist_braking_float@} \\
+&= {@ta3_float@} \text{ m}
+\end{aligned} \]
+</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -66,23 +84,27 @@ accel: (0 - v_initial) / t_braking;
 /* Phase 3: Total Displacement (Sum of both phases) */
 /* Using s = ut + 0.5at^2 for the braking phase */
 dist_braking: (v_initial * t_braking) + (0.5 * accel * t_braking^2);
-total_displacement: dist_braking;
+total_displacement: dist_thinking + dist_braking; /* FIXED BUG: Previously only contained braking distance */
 
-/* 3. Teacher Answers (Teacher values) */
-ta1: dist_thinking;
-ta2: accel;
-ta3: total_displacement;</text>
+/* Float variables for grading and display */
+ta1_float: float(dist_thinking);
+ta2_float: float(accel);
+dist_braking_float: float(dist_braking);
+ta3_float: float(total_displacement);
+
+disp_ta1: dispdp(ta1_float, 2);
+disp_ta2: dispdp(ta2_float, 2);
+disp_ta3: dispdp(ta3_float, 2);
+
+/* Mistake catchers */
+mistake_accel: float(-accel);
+mistake_dist: float(dist_braking);</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@t_thinking@}</p>
-<p>{@v_initial@}</p>
-<p>{@t_braking@}</p>
-<p>{@ta1@}</p>
-<p>{@ta2@}</p>
-<p>{@ta3@}</p>]]></text>
+      <text><![CDATA[<p>v: {@v_initial@}, t_th: {@t_thinking@}, t_br: {@t_braking@} | s_th: {@disp_ta1@}, a: {@disp_ta2@}, Total s: {@disp_ta3@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -112,8 +134,8 @@ ta3: total_displacement;</text>
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>ta1</tans>
-      <boxsize>10</boxsize>
+      <tans>disp_ta1</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -130,8 +152,8 @@ ta3: total_displacement;</text>
     <input>
       <name>ans2</name>
       <type>algebraic</type>
-      <tans>ta2</tans>
-      <boxsize>10</boxsize>
+      <tans>disp_ta2</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -148,8 +170,8 @@ ta3: total_displacement;</text>
     <input>
       <name>ans3</name>
       <type>algebraic</type>
-      <tans>ta3</tans>
-      <boxsize>10</boxsize>
+      <tans>disp_ta3</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -173,16 +195,16 @@ ta3: total_displacement;</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Check thinking distance mathematically</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>ta1</tans>
-        <testoptions>0.001</testoptions>
+        <tans>ta1_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
-        <truenextnode>-1</truenextnode>
+        <truenextnode>1</truenextnode>
         <trueanswernote>prt1-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
@@ -196,6 +218,31 @@ ta3: total_displacement;</text>
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description>Check strict 2 d.p. formatting</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans1</sans>
+        <tans>ta1_float</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your mathematical value is correct, but you must format it strictly to <b>2 decimal places</b>. (e.g., add .00 if it is a whole number).</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
     <prt>
       <name>prt2</name>
@@ -207,16 +254,16 @@ ta3: total_displacement;</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Check acceleration mathematically</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>ta2</tans>
-        <testoptions>0.001</testoptions>
+        <tans>ta2_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
-        <truenextnode>-1</truenextnode>
+        <truenextnode>2</truenextnode>
         <trueanswernote>prt2-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
@@ -224,10 +271,60 @@ ta3: total_displacement;</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt2-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Catch missing negative sign</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_accel</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You forgot the negative sign. Because the vehicle is slowing down to a stop, its acceleration must be negative.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Check strict 2 d.p. formatting</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans2</sans>
+        <tans>ta2_float</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your mathematical value is correct, but you must format it strictly to <b>2 decimal places</b>. (e.g., add .00 if it is a whole number).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -241,16 +338,16 @@ ta3: total_displacement;</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Check total displacement mathematically</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans3</sans>
-        <tans>ta3</tans>
-        <testoptions>0.001</testoptions>
+        <tans>ta3_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
-        <truenextnode>-1</truenextnode>
+        <truenextnode>2</truenextnode>
         <trueanswernote>prt3-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
@@ -258,32 +355,158 @@ ta3: total_displacement;</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt3-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description>Catch missing thinking distance</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans3</sans>
+        <tans>mistake_dist</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You only calculated the braking distance. The <b>total</b> displacement must also include the distance travelled during the reaction (thinking) time.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Check strict 2 d.p. formatting</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans3</sans>
+        <tans>ta3_float</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your mathematical value is correct, but you must format it strictly to <b>2 decimal places</b>. (e.g., add .00 if it is a whole number).</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>1272627558</deployedseed>
-    <deployedseed>1172675312</deployedseed>
-    <deployedseed>95906685</deployedseed>
-    <deployedseed>752009154</deployedseed>
-    <deployedseed>246889776</deployedseed>
-    <deployedseed>1263806797</deployedseed>
-    <deployedseed>703663778</deployedseed>
-    <deployedseed>1060179341</deployedseed>
-    <deployedseed>415339778</deployedseed>
-    <deployedseed>1191841716</deployedseed>
-    <deployedseed>501801492</deployedseed>
-    <deployedseed>1791644662</deployedseed>
-    <deployedseed>74017537</deployedseed>
-    <deployedseed>720923124</deployedseed>
-    <deployedseed>743983032</deployedseed>
-    <deployedseed>2083749830</deployedseed>
-    <deployedseed>1136830868</deployedseed>
-    <deployedseed>1313378756</deployedseed>
-    <deployedseed>1090926344</deployedseed>
-    <deployedseed>536547393</deployedseed>
+    <deployedseed>1063921887</deployedseed>
+    <deployedseed>2049201611</deployedseed>
+    <deployedseed>1803381531</deployedseed>
+    <deployedseed>1935981404</deployedseed>
+    <deployedseed>214672253</deployedseed>
+    <deployedseed>942842917</deployedseed>
+    <deployedseed>2016992102</deployedseed>
+    <deployedseed>1011960451</deployedseed>
+    <deployedseed>948082118</deployedseed>
+    <deployedseed>1763994983</deployedseed>
+    <deployedseed>1167326071</deployedseed>
+    <deployedseed>1681887555</deployedseed>
+    <deployedseed>296309950</deployedseed>
+    <deployedseed>212981336</deployedseed>
+    <deployedseed>1081635354</deployedseed>
+    <deployedseed>1874768057</deployedseed>
+    <deployedseed>2129701545</deployedseed>
+    <deployedseed>1225571829</deployedseed>
+    <deployedseed>846144660</deployedseed>
+    <deployedseed>131969601</deployedseed>
+    <deployedseed>353036636</deployedseed>
+    <deployedseed>111969447</deployedseed>
+    <deployedseed>28059359</deployedseed>
+    <deployedseed>1505470910</deployedseed>
+    <deployedseed>2055924271</deployedseed>
+    <deployedseed>401228770</deployedseed>
+    <deployedseed>1189765685</deployedseed>
+    <deployedseed>896408894</deployedseed>
+    <deployedseed>2053444703</deployedseed>
+    <deployedseed>1861923631</deployedseed>
+    <deployedseed>68003934</deployedseed>
+    <deployedseed>554322813</deployedseed>
+    <deployedseed>798652754</deployedseed>
+    <deployedseed>1367315371</deployedseed>
+    <deployedseed>1624693169</deployedseed>
+    <deployedseed>358254632</deployedseed>
+    <deployedseed>387041320</deployedseed>
+    <deployedseed>587732410</deployedseed>
+    <deployedseed>55516144</deployedseed>
+    <deployedseed>121430206</deployedseed>
+    <deployedseed>414372395</deployedseed>
+    <deployedseed>927723869</deployedseed>
+    <deployedseed>2139975731</deployedseed>
+    <deployedseed>1353822231</deployedseed>
+    <deployedseed>1754126610</deployedseed>
+    <deployedseed>1436524125</deployedseed>
+    <deployedseed>360941650</deployedseed>
+    <deployedseed>1705384437</deployedseed>
+    <deployedseed>861947580</deployedseed>
+    <deployedseed>624691853</deployedseed>
+    <deployedseed>130513086</deployedseed>
+    <deployedseed>489446315</deployedseed>
+    <deployedseed>1721945150</deployedseed>
+    <deployedseed>2016014140</deployedseed>
+    <deployedseed>1085698762</deployedseed>
+    <deployedseed>2112617217</deployedseed>
+    <deployedseed>1376360055</deployedseed>
+    <deployedseed>1423733536</deployedseed>
+    <deployedseed>83766916</deployedseed>
+    <deployedseed>787180476</deployedseed>
+    <deployedseed>1636468793</deployedseed>
+    <deployedseed>2004715811</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Correct answers strictly formatted to 2 decimals</description>
+      <testinput>
+        <name>ans1</name>
+        <value>disp_ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>disp_ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>disp_ta3</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-3-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

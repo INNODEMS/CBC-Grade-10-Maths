@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Calculating the area of a parallelogram using Pythagoras' theorem</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>A section of a water channel is shaped like a parallelogram. The total base length is <b>{@b@} m</b>, and the slanted side measures <b>{@s@} m</b>.</p>
+<p>To find the perpendicular height, a line is drawn straight down, creating a small right-angled triangle with a base of <b>{@offset@} m</b>.</p>
+
+[[jsxgraph width="500px" height="300px"]]
+    var b = {#b#};
+    var h = {#h#};
+    var offset = {#offset#};
+    var s = {#s#};
+    
+    var ratio = 500 / 300;
+    var spanX = (b + offset) * 1.2;
+    var spanY = spanX / ratio;
+    
+    if (spanY < h * 1.5) {
+        spanY = h * 1.5;
+        spanX = spanY * ratio;
+    }
+
+    var board = JXG.JSXGraph.initBoard(BOARDID, {
+        boundingbox: [-spanX*0.1, spanY*0.9, spanX*0.9, -spanY*0.1], 
+        axis: false, 
+        showCopyright: false,
+        keepAspectRatio: true,
+        showNavigation: false
+    });
+
+    var p0 = board.create('point', [0, 0], {visible: false});
+    var p1 = board.create('point', [b, 0], {visible: false});
+    var p2 = board.create('point', [b + offset, h], {visible: false});
+    var p3 = board.create('point', [offset, h], {visible: false});
+
+    board.create('polygon', [p0, p1, p2, p3], {
+        fillColor: '#eceff1', 
+        strokeColor: '#455a64', 
+        strokeWidth: 2
+    });
+    
+    var h_bot = board.create('point', [offset, 0], {visible: false});
+    board.create('segment', [p3, h_bot], {dash: 2, strokeColor: '#d32f2f'});
+    
+    // Highlight the offset segment
+    board.create('segment', [p0, h_bot], {strokeWidth: 4, strokeColor: '#f57c00'});
+    
+    var rad = spanY * 0.04;
+    board.create('angle', [p1, h_bot, p3], {type: 'square', radius: rad, strokeColor: '#d32f2f', name: ''});
+    
+    var gapY = spanY * 0.04;
+    var gapX = spanX * 0.02;
+
+    // Labels (Fixed syntax error here)
+    board.create('text', [offset/2, gapY*0.5, offset + " m"], {anchorX: 'middle', anchorY: 'bottom', fontSize: 13, strokeColor: '#f57c00'});
+    board.create('text', [b/2, -gapY, "Total Base = " + b + " m"], {anchorX: 'middle', anchorY: 'top', fontSize: 14});
+    board.create('text', [offset + gapX, h/2, "Height = ?"], {anchorX: 'left', anchorY: 'middle', fontSize: 14, strokeColor: '#d32f2f'});
+    board.create('text', [offset/2 - gapX, h/2, s + " m"], {anchorX: 'right', anchorY: 'middle', fontSize: 14, strokeColor: '#455a64'});
+[[/jsxgraph]]
+
+<p>Calculate the total area of the parallelogram.</p>
+<p>\(\text{Total Area} =\) [[input:ans1]] <b>\(\text{m}^2\)</b> [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<p><b>Step 1: Find the perpendicular height</b></p>
+<p>The slanted side, the small base offset, and the height form a right-angled triangle. We can use Pythagoras' theorem (\(a^2 + b^2 = c^2\)) to find the missing height:</p>
+<p>
+\[ \begin{aligned}
+\text{Height}^2 + ({@offset@})^2 &= ({@s@})^2 \\
+\text{Height}^2 + {@offset^2@} &= {@s^2@} \\
+\text{Height}^2 &= {@s^2@} - {@offset^2@} \\
+\text{Height} &= \sqrt{{@s^2 - offset^2@}} \\
+\text{Height} &= {@h@} \text{ m}
+\end{aligned} \]
+</p>
+
+<p><b>Step 2: Find the Area of the Parallelogram</b></p>
+<p>Now that we have the perpendicular height, we can calculate the area by multiplying it by the total base of the parallelogram.</p>
+<p>
+\[ \begin{aligned}
+\text{Area} &= \text{Total Base} \times \text{perpendicular height} \\
+&= {@b@} \times {@h@} \\
+&= {@ta@} \text{ m}^2
+\end{aligned} \]
+</p>
+
+<p>\(\text{Therefore, the total area of the channel is } {@ta@} \text{ m}^2.\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.1</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026063000</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Generate Pythagorean triple */
+m : rand(2) + 2;
+n : rand(m-1) + 1;
+k : rand(2) + 2;
+
+raw_a : k * (m^2 - n^2);
+raw_b : k * (2*m*n);
+
+/* Randomly assign which leg is the offset vs the height */
+swap : rand(2);
+offset : if swap = 1 then raw_a else raw_b;
+h : if swap = 1 then raw_b else raw_a;
+
+s : k * (m^2 + n^2);
+
+/* Total base */
+b : offset + 5 + rand(10);
+
+ta : b * h;
+
+/* Common Mistakes */
+m1 : b * s;          /* Used slant directly instead of finding h */
+m2 : (b - offset) * h; /* Incorrectly subtracted offset from the total base */</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text><![CDATA[<p>Base: {@b@}, Slant: {@s@}, Offset: {@offset@}, Height: {@h@}, Area: {@ta@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text/>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Float safe check for correct area</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Caught slant distractor</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>m1</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You multiplied the total base directly by the slanted side. You must first use Pythagoras' theorem to find the perpendicular height.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Caught base subtraction mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>m2</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You successfully found the height, but you subtracted the small offset from the base. The formula for the area requires the <b>Total Base</b> of the parallelogram.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1719929584</deployedseed>
+    <deployedseed>715215978</deployedseed>
+    <deployedseed>1835189548</deployedseed>
+    <deployedseed>804701230</deployedseed>
+    <deployedseed>2127322046</deployedseed>
+    <deployedseed>1918485275</deployedseed>
+    <deployedseed>1791238290</deployedseed>
+    <deployedseed>1728526068</deployedseed>
+    <deployedseed>757101797</deployedseed>
+    <deployedseed>986881856</deployedseed>
+    <deployedseed>33162020</deployedseed>
+    <deployedseed>2143737597</deployedseed>
+    <deployedseed>565614533</deployedseed>
+    <deployedseed>1974204851</deployedseed>
+    <deployedseed>1805279796</deployedseed>
+    <deployedseed>1777658480</deployedseed>
+    <deployedseed>1372644413</deployedseed>
+    <deployedseed>1863661596</deployedseed>
+    <deployedseed>1345536146</deployedseed>
+    <deployedseed>1008566079</deployedseed>
+    <deployedseed>1519716411</deployedseed>
+    <deployedseed>1918156224</deployedseed>
+    <deployedseed>2059254313</deployedseed>
+    <deployedseed>1799928250</deployedseed>
+    <deployedseed>1673773917</deployedseed>
+    <deployedseed>1361494737</deployedseed>
+    <deployedseed>1753647860</deployedseed>
+    <deployedseed>1661439771</deployedseed>
+    <deployedseed>823661287</deployedseed>
+    <deployedseed>1167712308</deployedseed>
+    <deployedseed>299817916</deployedseed>
+    <deployedseed>206286607</deployedseed>
+    <deployedseed>1255209610</deployedseed>
+    <deployedseed>1096896829</deployedseed>
+    <deployedseed>1892332703</deployedseed>
+    <deployedseed>1852524666</deployedseed>
+    <deployedseed>946469219</deployedseed>
+    <deployedseed>1272643145</deployedseed>
+    <deployedseed>1090261045</deployedseed>
+    <deployedseed>546323113</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>
