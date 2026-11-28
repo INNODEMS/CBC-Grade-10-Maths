@@ -10,7 +10,7 @@ var board = JXG.JSXGraph.initBoard('jsxgraph-area-scale-factors', {
 /* ----------------------------
    1. Scale Factor Slider (1 → 5)
 ---------------------------- */
-var k = board.create('slider', [[1, 26], [18, 26], [1, 2, 5]], {
+var k = board.create('slider', [[1, 26], [18, 26], [0.5, 2, 3]], {
     name: 'linear scale factor (k)',
     snapWidth: 0.1,
     size: 6,
@@ -40,10 +40,9 @@ var polyOriginal = board.create('polygon', [P, Q, R, S], {
    3. Perpendicular Height (Original)
 ---------------------------- */
 
-var H = board.create('point', [
-    function(){ return R.X(); },
-    function(){ return P.Y(); }
-], {visible: false});
+// Foot of the perpendicular from R to the base line PQ (works even if PQ is tilted)
+var basePQ = board.create('line', [P, Q], {visible: false});
+var H = board.create('orthogonalprojection', [R, basePQ], {visible: false});
 
 board.create('segment', [R, H], {
     strokeWidth: 3,
@@ -107,10 +106,8 @@ var polyImage = board.create('polygon', [Pp, Qp, Rp, Sp], {
    6. Perpendicular Height (Image)
 ---------------------------- */
 
-var Hp = board.create('point', [
-    function(){ return Rp.X(); },
-    function(){ return 0; }
-], {visible:false});
+var basePQp = board.create('line', [Pp, Qp], {visible: false});
+var Hp = board.create('orthogonalprojection', [Rp, basePQp], {visible: false});
 
 board.create('segment', [Rp, Hp], {
     strokeWidth: 3,
@@ -137,7 +134,7 @@ board.create('text', [30, -3,
 
 board.create('text', [
     function(){ return Rp.X()+1; },
-    function(){ return Rp.Y()/2; },
+    function(){ return (Rp.Y() + Hp.Y())/2; },
     function(){ return "h' = " + Rp.Dist(Hp).toFixed(2); }
 ], {fontSize:18, color:'blue'});
 

@@ -73,19 +73,20 @@ board.create('angle', [A, iA, m1], {
 /* ----------------------------
    5. Dynamic Math Labels
 ---------------------------- */
-board.create('text', [-9.5, 9], [function(){
+board.create('text', [-9.5, 9, function(){
     return "Distance from A to Mirror: " + A.Dist(iA).toFixed(2) + " units";
 }], {fontSize: 16, color: 'blue'});
 
-board.create('text', [-9.5, 8], [function(){
+board.create('text', [-9.5, 8, function(){
     return "Distance from A' to Mirror: " + A_prime.Dist(iA).toFixed(2) + " units";
 }], {fontSize: 16, color: '#008000'});
 
-board.create('text', [-9.5, 6.5], [function(){
+board.create('text', [-9.5, 6.5, function(){
     if (A.Dist(iA).toFixed(2) === A_prime.Dist(iA).toFixed(2)) {
         return "Properties: Equidistant & Perpendicular!";
     }
-}], {fontSize: 16, color: '#CC0000', cssClass: 'bold'});
+    return "";
+}], {fontSize: 16, color: '#CC0000', fontWeight: 'bold'});
 
 
 
