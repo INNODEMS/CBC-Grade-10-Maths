@@ -41,12 +41,15 @@ base: rand([2,3,5,7]);
 exp:  rand([3,4,5]);
 
 /* Actual number */
-number: base^exp;
+number: base ^ exp;
+
+ta: (base^exp);
 
 /* Common mistakes */
 m1: base * exp;      /* multiplication instead of exponent */
 m2: exp ^ base;      /* reversed exponent */
 m3: base + exp;      /* addition */
+
 </text>
     </questionvariables>
     <specificfeedback format="html">
@@ -90,7 +93,7 @@ m3: base + exp;      /* addition */
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>base^exp</tans>
+      <tans>ta</tans>
       <boxsize>15</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
@@ -117,8 +120,8 @@ m3: base + exp;      /* addition */
         <name>0</name>
         <description>Checks for the correct answer</description>
         <answertest>AlgEquiv</answertest>
-        <sans>isidx and is(ev(ans1, simp) = number)</sans>
-        <tans>true</tans>
+        <sans>ans1</sans>
+        <tans>ta</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>

@@ -5,94 +5,87 @@
       <text>Interpreting a given displacement time graph</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>
-Use the displacement–time graph below to answer the following questions.
-</p>
+      <text><![CDATA[<p>Use the displacement–time graph below to answer the following questions.</p>
 
-[[jsxgraph width="700px" height="450px"]]
-var board = JXG.JSXGraph.initBoard(divid, {
-    boundingbox: [-1, 65, 11, -5],
-    axis: true,
-    grid: true,
-    showNavigation: false,
-    showCopyright: false,
-   defaultAxes: {
-    x: { 
-        name: 'Time (s)', 
-        withLabel: true,
-        label: { position: 'cb',
-offset: [0, 5] }
-    },
-    y: { 
-        name: 'Displacement (m)', 
-        withLabel: true,
-        label: { 
-             position: 'lm',
-            offset: [-30, 0],
-            rotate: 90 
+<div style="max-width: 700px; width: 100%;">
+[[jsxgraph width="100%" height="450px"]]
+    var t_mark = {#t_mark#};
+    var s_mark = {#s_mark#};
+    var t_end = {#t_end#};
+    var s_end = {#s_end#};
+
+    // Dynamic proportional scaling with locked zoom/pan
+    var board = JXG.JSXGraph.initBoard(BOARDID, {
+        boundingbox: [-t_end*0.1, s_end*1.15, t_end*1.1, -s_end*0.15],
+        axis: true,
+        grid: true,
+        showNavigation: false,
+        showCopyright: false,
+        pan: {enabled: false},
+        zoom: {enabled: false},
+        defaultAxes: {
+            x: { name: 'Time (s)', withLabel: true, label: {position: 'rt', offset: [-25, 15]} },
+            y: { name: 'Displacement (m)', withLabel: true, label: {position: 'rt', offset: [-60, -10]} }
         }
-    }
-}
-});
+    });
 
-// Line: constant velocity
-var A = board.create('point', [0, 0], {fixed:true, size:2, name:''});
-var B = board.create('point', [{# t_end #}, {# s_end #}], {fixed:true, size:2, name:''});
+    // Explicit origin zero
+    board.create('text', [-t_end*0.015, -s_end*0.02, '0'], {
+        anchorX: 'right', anchorY: 'top', fontSize: 14, fixed: true, highlight: false
+    });
 
-board.create('segment', [A, B], {strokeWidth:2});
+    // Line: constant velocity
+    var A = board.create('point', [0, 0], {fixed:true, size:0, name:'', highlight: false});
+    var B = board.create('point', [t_end, s_end], {fixed:true, size:0, name:'', highlight: false});
+    board.create('segment', [A, B], {strokeWidth:3, strokeColor: 'blue', fixed: true, highlight: false});
 
-// Highlighted point
-var P = board.create('point', [{# t_mark #}, {# s_mark #}], {
-    fixed:true,
-    size:3,
-    color:'black',
-    name:''
-});
+    // Highlighted marker point
+    var P = board.create('point', [t_mark, s_mark], {
+        fixed:true, size:4, color:'black', name:'', highlight: false
+    });
 
-// Guide lines
-board.create('dashline', [[{# t_mark #}, 0], P]);
-board.create('dashline', [[0, {# s_mark #}], P]);
+    // Dashed Guide lines
+    board.create('segment', [[t_mark, 0], P], {strokeColor: 'red', dash: 2, fixed: true, highlight: false});
+    board.create('segment', [[0, s_mark], P], {strokeColor: 'red', dash: 2, fixed: true, highlight: false});
 
-// Numeric labels
-board.create('text', [{# t_mark #}, -4, '{# t_mark #} s']);
-board.create('text', [-0.8, {# s_mark #}, '{# s_mark #} m'], {anchorX:'right'});
+    // Numeric labels
+    board.create('text', [t_mark, -s_end*0.04, t_mark + ' s'], {anchorX:'middle', fixed: true, highlight: false});
+    board.create('text', [-t_end*0.015, s_mark, s_mark + ' m'], {anchorX:'right', fixed: true, highlight: false});
+    
+    // End point marker
+    var P_end = board.create('point', [t_end, s_end], {
+        fixed:true, size:4, color:'black', name:'', highlight: false
+    });
 [[/jsxgraph]]
+</div>
+<br>
+<p><b>(a)</b> What type of motion does the graph represent?</p>
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
 
+<p><b>(b)</b> What is the displacement of the car at \(t = {@t_mark@}\) seconds?</p>
+<p>[[input:ans2]] <b>m</b> [[validation:ans2]] [[feedback:prt2]]</p>
 
-<hr>
+<p><b>(c)</b> What is the total displacement at \(t = {@t_end@}\) seconds?</p>
+<p>[[input:ans3]] <b>m</b> [[validation:ans3]] [[feedback:prt3]]</p>
 
-<p><strong>(a)</strong> What type of motion does the graph represent? Explain your answer.</p>
-<p>
-[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]
-</p>
-
-<p><strong>(b)</strong> What is the displacement of the car at \(t = 8\) seconds?</p>
-<p>
-[[input:ans2]] m [[validation:ans2]] [[feedback:prt2]]
-</p>
-
-<p><strong>(c)</strong> What is the total displacement at \(t = 10\) seconds?</p>
-<p>
-[[input:ans3]] m [[validation:ans3]] [[feedback:prt3]]
-</p>
-
-<p><strong>(d)</strong> Determine the velocity of the car from the graph.</p>
-<p>
-[[input:ans4]] m/s [[validation:ans4]] [[feedback:prt4]]
-</p>]]></text>
+<p><b>(d)</b> Determine the velocity of the car from the graph.</p>
+<p>[[input:ans4]] <b>m/s</b> [[validation:ans4]] [[feedback:prt4]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked Solution</h3>
-
 <ul>
-<li>The graph shows a straight line with a constant slope, indicating uniform motion. This means the car is moving at a constant velocity with no acceleration.</li>
-<li>At \(t = 8\) s, the displacement is \(48\) m.</li>
-<li>At \(t = 10\) s, the displacement is \(60\) m.</li>
-<li>The velocity is given by the slope:
-\[
-v = \frac{48}{8} = 6\ \text{m/s}.
-\]
-</li>
+  <li>The graph shows a straight line starting from the origin with a constant slope, indicating uniform motion. This means the car is moving at a <b>constant velocity</b> with zero acceleration.</li>
+  <li>At \(t = {@t_mark@} \text{ s}\), following the red dashed line shows the displacement is <b>{@s_mark@} m</b>.</li>
+  <li>At \(t = {@t_end@} \text{ s}\), the end of the line reaches a displacement of <b>{@s_end@} m</b>.</li>
+  <li>The velocity is given by the slope of the line (change in displacement divided by change in time):
+  <p>
+  \[ \begin{aligned} 
+  v &= \frac{\text{Change in Displacement}}{\text{Change in Time}} \\
+  &= \frac{{@s_mark@} - 0}{{@t_mark@} - 0} \\
+  &= {@ta_v@} \text{ m/s} 
+  \end{aligned} \]
+  </p>
+  </li>
 </ul>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
@@ -103,23 +96,19 @@ v = \frac{48}{8} = 6\ \text{m/s}.
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[/* Fixed parameters matching the graph */
-t_mark : 8;        /* seconds */
-s_mark : 48;       /* metres */
-t_end  : 10;       /* seconds */
+      <text><![CDATA[/* Randomize velocity and times to keep integer math clean */
+v : rand([3, 4, 5, 6, 8]);        /* m/s */
+t_mark : rand([4, 5, 6, 8]);      /* seconds */
+t_end : t_mark + rand([2, 4, 6]); /* seconds */
 
-/* Constant velocity */
-v : s_mark / t_mark;
-
-/* Total displacement at t = 10 s */
+/* Calculate derived displacements */
+s_mark : v * t_mark;
 s_end : v * t_end;
 
-/* Teacher answers */
-ta_s8     : s_mark;
-ta_s10    : s_end;
-ta_v      : v;
-
-
+/* Float Teacher answers for safe grading */
+ta_s_mark : float(s_mark);
+ta_s_end : float(s_end);
+ta_v : float(v);
 
 /* MCQ options for part (a) */
 mc_motion : [
@@ -127,17 +116,13 @@ mc_motion : [
   [2, false, castext("Constant acceleration")],
   [3, false, castext("Increasing acceleration")],
   [4, false, castext("Object at rest")]
-];
-
-]]></text>
+];]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@ta_s8@}</p>
-<p>{@ta_v @}</p>
-<p>{@t_s10 @}</p>]]></text>
+      <text><![CDATA[<p>v: {@ta_v@} | t1: {@t_mark@}, s1: {@ta_s_mark@} | t2: {@t_end@}, s2: {@ta_s_end@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -185,7 +170,7 @@ mc_motion : [
     <input>
       <name>ans2</name>
       <type>algebraic</type>
-      <tans>ta_s8</tans>
+      <tans>ta_s_mark</tans>
       <boxsize>6</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
@@ -193,7 +178,7 @@ mc_motion : [
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -203,7 +188,7 @@ mc_motion : [
     <input>
       <name>ans3</name>
       <type>algebraic</type>
-      <tans>ta_s10 </tans>
+      <tans>ta_s_end</tans>
       <boxsize>6</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
@@ -211,7 +196,7 @@ mc_motion : [
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -221,7 +206,7 @@ mc_motion : [
     <input>
       <name>ans4</name>
       <type>algebraic</type>
-      <tans>ta_v </tans>
+      <tans>ta_v</tans>
       <boxsize>6</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
@@ -229,7 +214,7 @@ mc_motion : [
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -246,7 +231,7 @@ mc_motion : [
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Checks MCQ</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>1</tans>
@@ -266,7 +251,7 @@ mc_motion : [
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>You have failed to identify the type of motion from the graph, remember a constant acceleration has a changing velocity while Increasing acceleration would show as a curve with increasing slope and an object at rest would show as a horizontal line indicating velocity is zero. Kindly check the worked solution below.</p>]]></text>
+          <text><![CDATA[<p>A straight line on a displacement-time graph with a constant slope represents constant velocity. If it were constant acceleration, the line would curve upwards. If the object were at rest, the line would be horizontal.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -280,11 +265,11 @@ mc_motion : [
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks first displacement</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>ta_s8</tans>
-        <testoptions/>
+        <tans>ta_s_mark</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -300,7 +285,7 @@ mc_motion : [
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt2-1-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>You have failed to correctly read the displacement at the time \(t = 8\). Kindly check the worked solution below.</p>]]></text>
+          <text><![CDATA[<p>Locate \(t = {@t_mark@}\) on the horizontal Time axis, follow the red dashed line up to the blue line, and read the corresponding value on the vertical Displacement axis.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -314,11 +299,11 @@ mc_motion : [
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks total displacement</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans3</sans>
-        <tans>ta_s10 </tans>
-        <testoptions/>
+        <tans>ta_s_end</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -331,10 +316,35 @@ mc_motion : [
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt3-1-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>You've entered the velocity, not the displacement. Check the vertical axis label: it's displacement (m), not velocity.</p>]]></text>
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Caught velocity mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans3</sans>
+        <tans>ta_v</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You entered the <b>velocity</b>, not the displacement. Check the vertical axis label: it reads Displacement (m).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Locate \(t = {@t_end@}\) on the horizontal Time axis, move up to the blue line, and read the corresponding value on the vertical Displacement axis.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -348,11 +358,11 @@ mc_motion : [
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>AlgEquiv</answertest>
+        <description>Checks correct velocity</description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans4</sans>
-        <tans>ta_v </tans>
-        <testoptions/>
+        <tans>ta_v</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -365,12 +375,121 @@ mc_motion : [
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt4-1-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>You have failed to give the correct velocity from the graph. Remember velocity is the slope of displacement-time graph</p>]]></text>
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Caught displacement mistake</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans4</sans>
+        <tans>ta_s_mark</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You entered a displacement value. To find the velocity, you must calculate the <b>slope</b> of the line (change in displacement \(\div\) change in time).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>To find the velocity, you must calculate the slope of the line: \(\frac{\text{Change in Displacement}}{\text{Change in Time}}\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
+    <deployedseed>2083856736</deployedseed>
+    <deployedseed>841665512</deployedseed>
+    <deployedseed>1694218138</deployedseed>
+    <deployedseed>602877710</deployedseed>
+    <deployedseed>1798603792</deployedseed>
+    <deployedseed>1518725039</deployedseed>
+    <deployedseed>1750281193</deployedseed>
+    <deployedseed>398835835</deployedseed>
+    <deployedseed>1994956605</deployedseed>
+    <deployedseed>640019757</deployedseed>
+    <deployedseed>1089018230</deployedseed>
+    <deployedseed>1549502451</deployedseed>
+    <deployedseed>505710501</deployedseed>
+    <deployedseed>1297828456</deployedseed>
+    <deployedseed>108968899</deployedseed>
+    <deployedseed>206266685</deployedseed>
+    <deployedseed>581584817</deployedseed>
+    <deployedseed>900160091</deployedseed>
+    <deployedseed>2074360462</deployedseed>
+    <deployedseed>911388782</deployedseed>
+    <deployedseed>2147164907</deployedseed>
+    <deployedseed>1756237142</deployedseed>
+    <deployedseed>1889622157</deployedseed>
+    <deployedseed>1444456905</deployedseed>
+    <deployedseed>1613166259</deployedseed>
+    <deployedseed>163653685</deployedseed>
+    <deployedseed>2130092888</deployedseed>
+    <deployedseed>1468381445</deployedseed>
+    <deployedseed>2068247267</deployedseed>
+    <deployedseed>903714205</deployedseed>
+    <deployedseed>11921902</deployedseed>
+    <deployedseed>719667752</deployedseed>
+    <deployedseed>1013412475</deployedseed>
+    <deployedseed>1092112641</deployedseed>
+    <deployedseed>24932957</deployedseed>
+    <deployedseed>753951533</deployedseed>
+    <deployedseed>480018441</deployedseed>
+    <deployedseed>29805006</deployedseed>
+    <deployedseed>1949053568</deployedseed>
+    <deployedseed>1765693516</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case for the correct answers</description>
+      <testinput>
+        <name>ans1</name>
+        <value>1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_s_mark</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta_s_end</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta_v</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

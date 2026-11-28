@@ -5,34 +5,70 @@
       <text>Finding the time and distance covered by two motorist travelling towards each other</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>
-A motorist left <strong>Nakuru</strong> for <strong>Nairobi</strong>, a distance of
-{@D@} km, at {@t1_time_str@} am and travelled at an average speed of {@v1@} km/h.</p>
-<p>Another motorist left <strong>Nairobi</strong> for <strong>Nakuru</strong> at {@t2_time_str@} am and travelled at {@v2@} km/h.
-</p>
+      <text><![CDATA[<p>A motorist left <strong>Nakuru</strong> for <strong>Nairobi</strong>, a distance of <b>{@D@} km</b>, at <b>{@t1_time_str@} am</b> and travelled at an average speed of <b>{@v1@} km/h</b>.</p>
+
+<p>Another motorist left <strong>Nairobi</strong> for <strong>Nakuru</strong> at <b>{@t2_time_str@} am</b> and travelled at <b>{@v2@} km/h</b>.</p>
+
+<p><i>(For the calculations below, give your answers correct to <b>2 decimal places</b>.)</i></p>
+
 <ol type="a">
-<li>Give answers to 2 decimal places where necessary. Find the time they met:<br><br>\({@t2_time_str@}\,\, \text{am} + \)[[input:ans1]] hours [[validation:ans1]] [[feedback:prt1]]</li>
-<br>
-<li>How far from Nairobi did they meet?:<br><br> [[input:ans2]] km [[validation:ans2]] [[feedback:prt2]]</li>
+    <li>Find the time they met:<br><br>
+    <b>{@t2_time_str@} am</b> + [[input:ans1]] <b>hours</b> [[validation:ans1]] [[feedback:prt1]]</li>
+    <br>
+    <li>How far from Nairobi did they meet?<br><br>
+    [[input:ans2]] <b>km</b> [[validation:ans2]] [[feedback:prt2]]</li>
 </ol>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
-      <text><![CDATA[<h3>Worked solution</h3>
-<p>The first motorist starts earlier than the second. During the delay of
-\({@delay_h@} \text{ hours}\) the first motorist travels: </p>
-<p>\({@v1@} \text{km/h} \times {@delay_h@} \text{h} = {@d_headstart@} \text{ km}\)</p>
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>The first motorist starts earlier than the second. During the delay of {@delay_h_float@} hours, the first motorist travels:</p>
+<p>
+\[ \begin{aligned}
+\text{Distance} &= \text{Speed} \times \text{Time} \\
+&= {@v1@} \times {@delay_h_float@} \\
+&= {@d_headstart_float@} \text{ km}
+\end{aligned} \]
+</p>
+
 <p>When the second motorist starts, the remaining distance between them is:</p>
-<p>\({@D@} \text{ km}  - {@d_headstart@} \text{ km} = {@d_remaining@} \text{ km}\)</p>
-<p>Since the motorists are travelling towards each other, their Relative speed is:</p>
-<p>\({@v1@} + {@v2@} = {@v_rel@} \text{ km/h}\)</p>
-<p>The time taken from the second motorist’s departure until they meet is:</p>
-<p>\(\frac{{@d_remaining@}}{{@v_rel@}} = {@t_after_2@} \text{ hours}\)</p>
-<p>Therefore, the time they is:</p>
-<p>\( {@t2_time_str@}\) am \(+ {@ta1@}\) hours</p>
-<p> or</p>
-<p> \( {@t1_time_str@}\) am \(+{@delay_h + t_after_2@}\) hours </p>
-<p>Distance from Nairobi to the meeting point is:</p>
-<p>\({@v2@} \times {@t_after_2@} = {@ta2@} \text{ km}\)</p>]]></text>
+<p>
+\[ \begin{aligned}
+\text{Remaining Distance} &= {@D@} - {@d_headstart_float@} \\
+&= {@d_remaining_float@} \text{ km}
+\end{aligned} \]
+</p>
+
+<p>Since the motorists are travelling towards each other, their relative speed is the sum of their individual speeds:</p>
+<p>
+\[ \begin{aligned}
+\text{Relative Speed} &= {@v1@} + {@v2@} \\
+&= {@v_rel@} \text{ km/h}
+\end{aligned} \]
+</p>
+
+<p>The time taken from the second motorist’s departure ({@t2_time_str@} am) until they meet is:</p>
+<p>
+\[ \begin{aligned}
+\text{Time} &= \frac{\text{Remaining Distance}}{\text{Relative Speed}} \\
+&= \frac{{@d_remaining_float@}}{{@v_rel@}} \\
+&\approx {@disp_ta1@} \text{ hours}
+\end{aligned} \]
+</p>
+
+<p>The distance from Nairobi to the meeting point (which is the distance travelled by the second motorist) is:</p>
+<p>
+\[ \begin{aligned}
+\text{Distance} &= \text{Speed} \times \text{Time} \\
+&= {@v2@} \times {@ta1_float@} \\
+&\approx {@disp_ta2@} \text{ km}
+\end{aligned} \]
+</p>
+
+<p>Therefore, writing to two decimal places, the answers are:</p>
+<ul>
+    <li>Time added: <b>{@disp_ta1@} hours</b></li>
+    <li>Distance from Nairobi: <b>{@disp_ta2@} km</b></li>
+</ul>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -74,10 +110,6 @@ t_after_2 : d_remaining / v_rel;
 /* Distance from Nairobi */
 d_from_nairobi : v2 * t_after_2;
 
-/* Teacher answers */
-ta1 : t_after_2;
-ta2 : d_from_nairobi;
-
 /* Helper to format minutes as two digits */
 twodig(n) := if n &lt; 10 then sconcat("0", string(n)) else string(n);
 
@@ -90,27 +122,29 @@ t2_h : floor(t2_start);
 t2_m : 60*(t2_start - t2_h);
 t2_time_str : sconcat(string(t2_h), ":", twodig(t2_m));
 
-/*mistake*/
-v_rel_wrong : v2 - v1;  /* Should be v1 + v2 */
-mistake_ta1 : d_remaining / v_rel_wrong;
-/* WRONG CODE - Using full distance D */
-t_after_2_wrong2 : D / (v1 + v2);  /* Should be d_remaining */
-/* WRONG CODE - Using first motorist's speed */
-d_from_nairobi_wrong : v1 * t_after_2;  /* Should be v2 */
-/* WRONG CODE - Using delay time instead of travel time */
-d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
+/* Float conversions for robust grading and display */
+delay_h_float : float(delay_h);
+d_headstart_float : float(d_headstart);
+d_remaining_float : float(d_remaining);
 
-</text>
+ta1_float : float(t_after_2);
+ta2_float : float(d_from_nairobi);
+
+disp_ta1 : dispdp(ta1_float, 2);
+disp_ta2 : dispdp(ta2_float, 2);
+
+/* Mistake catchers as floats */
+v_rel_wrong : v1 - v2;  /* Should be v1 + v2 */
+mistake1_float : float(d_remaining / v_rel_wrong);
+mistake2_float : float(D / (v1 + v2));  /* Using full distance D */
+mistake3_float : float(v1 * t_after_2); /* Using first motorist's speed */
+mistake4_float : float(v2 * delay_h);   /* Using delay time instead of travel time */]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@ta1@}</p>
-<p>{@ta2@}</p>
-<p>{@D@}</p>
-<p>{@v1@} </p>
-<p>{@v2@} </p>]]></text>
+      <text><![CDATA[<p>Time: {@disp_ta1@}, Dist: {@disp_ta2@} | D: {@D@}, v1: {@v1@}, v2: {@v2@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -140,8 +174,8 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>ta1</tans>
-      <boxsize>6</boxsize>
+      <tans>disp_ta1</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -158,8 +192,8 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
     <input>
       <name>ans2</name>
       <type>algebraic</type>
-      <tans>ta2</tans>
-      <boxsize>6</boxsize>
+      <tans>disp_ta2</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -183,16 +217,16 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for the correct time </description>
+        <description>Checks for the correct time mathematically</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>ta1</tans>
-        <testoptions>0.006</testoptions>
+        <tans>ta1_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
-        <truenextnode>-1</truenextnode>
+        <truenextnode>3</truenextnode>
         <trueanswernote>prt1-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
@@ -208,11 +242,11 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       </node>
       <node>
         <name>1</name>
-        <description>Checks for incorrect time</description>
+        <description>Checks for incorrect relative speed mistake</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>mistake_ta1</tans>
-        <testoptions>0.006</testoptions>
+        <tans>mistake1_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -220,7 +254,7 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You subtracted the speeds, but they're moving <em>toward</em> each other, not in the same direction. When objects move toward each other, their relative speed is the <em>sum</em> of their speeds.</p]]></text>
+          <text><![CDATA[<p>You subtracted the speeds, but they're moving <em>toward</em> each other, not in the same direction. When objects move toward each other, their relative speed is the <em>sum</em> of their speeds.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -233,11 +267,11 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       </node>
       <node>
         <name>2</name>
-        <description>Checks for incorrect time</description>
+        <description>Checks for full distance mistake</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>t_after_2_wrong2</tans>
-        <testoptions>0.006</testoptions>
+        <tans>mistake2_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -245,7 +279,7 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-3-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p> You used the full distance {@D@} km, but the first motorist already travelled {@d_headstart@} km during the delay.</p>]]></text>
+          <text><![CDATA[<p>You used the full distance ({@D@} km), but the first motorist already travelled {@d_headstart_float@} km during the delay. You must use the <em>remaining</em> distance.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -254,6 +288,31 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
         <falseanswernote>prt1-3-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Check 2 decimal place formatting</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans1</sans>
+        <tans>ta1_float</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your mathematical value is correct, but you must write your answer correct to <b>2 decimal places</b>. (e.g., add .00 if it is a whole number).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -267,16 +326,16 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for correct distance</description>
+        <description>Checks for correct distance mathematically</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>ta2</tans>
-        <testoptions>0.006</testoptions>
+        <tans>ta2_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
-        <truenextnode>-1</truenextnode>
+        <truenextnode>3</truenextnode>
         <trueanswernote>prt2-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
@@ -292,11 +351,11 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       </node>
       <node>
         <name>1</name>
-        <description>Checks for incorrect distance</description>
+        <description>Checks for incorrect speed used</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>d_from_nairobi_wrong</tans>
-        <testoptions>0.006</testoptions>
+        <tans>mistake3_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -304,7 +363,7 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You used the first motorist's speed ({@v1@} km/h), but we want distance from Nairobi where the <em>second</em> motorist started.</p]]></text>
+          <text><![CDATA[<p>You used the first motorist's speed ({@v1@} km/h), but we want the distance from Nairobi where the <em>second</em> motorist started.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -317,11 +376,11 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
       </node>
       <node>
         <name>2</name>
-        <description>Checks for incorrect distance</description>
+        <description>Checks for incorrect time used</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>d_from_nairobi_wrong2</tans>
-        <testoptions>0.006</testoptions>
+        <tans>mistake4_float</tans>
+        <testoptions>0.05</testoptions>
         <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -329,7 +388,7 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-3-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You used ({@delay_h@} hours), but we need the time they actually drove toward each other.</p]]></text>
+          <text><![CDATA[<p>You used the delay time ({@delay_h_float@} hours), but we need the time they actually drove toward each other.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -340,120 +399,115 @@ d_from_nairobi_wrong2 : v2 * delay_h;  /* Should be t_after_2 */
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>3</name>
+        <description>Check 2 decimal place formatting</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans2</sans>
+        <tans>ta2_float</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your mathematical value is correct, but you must write your answer correct to <b>2 decimal places</b>.</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>717606511</deployedseed>
-    <deployedseed>1519014274</deployedseed>
-    <deployedseed>1004705187</deployedseed>
-    <deployedseed>1148950646</deployedseed>
-    <deployedseed>1609829561</deployedseed>
-    <deployedseed>1213422018</deployedseed>
-    <deployedseed>759999993</deployedseed>
-    <deployedseed>1664442652</deployedseed>
-    <deployedseed>1174640957</deployedseed>
-    <deployedseed>739447133</deployedseed>
-    <deployedseed>1399084978</deployedseed>
-    <deployedseed>676632200</deployedseed>
-    <deployedseed>1099645941</deployedseed>
-    <deployedseed>754152600</deployedseed>
-    <deployedseed>685193216</deployedseed>
-    <deployedseed>911339155</deployedseed>
-    <deployedseed>837681500</deployedseed>
-    <deployedseed>1258673416</deployedseed>
-    <deployedseed>1299686412</deployedseed>
-    <deployedseed>1638195976</deployedseed>
-    <deployedseed>726757849</deployedseed>
-    <deployedseed>968866303</deployedseed>
-    <deployedseed>837095078</deployedseed>
-    <deployedseed>547366791</deployedseed>
-    <deployedseed>1749279108</deployedseed>
-    <deployedseed>967062384</deployedseed>
-    <deployedseed>1497015372</deployedseed>
-    <deployedseed>1378296395</deployedseed>
-    <deployedseed>979310407</deployedseed>
-    <deployedseed>613082465</deployedseed>
-    <deployedseed>1318373644</deployedseed>
-    <deployedseed>378667788</deployedseed>
-    <deployedseed>562586663</deployedseed>
-    <deployedseed>93987964</deployedseed>
-    <deployedseed>378145507</deployedseed>
-    <deployedseed>1498445454</deployedseed>
-    <deployedseed>2054946476</deployedseed>
-    <deployedseed>920521616</deployedseed>
-    <deployedseed>503323904</deployedseed>
-    <deployedseed>1180447128</deployedseed>
-    <deployedseed>1837151348</deployedseed>
-    <deployedseed>667561112</deployedseed>
-    <deployedseed>629080866</deployedseed>
-    <deployedseed>870981913</deployedseed>
-    <deployedseed>1398492664</deployedseed>
-    <deployedseed>1145580257</deployedseed>
-    <deployedseed>1005710159</deployedseed>
-    <deployedseed>931977777</deployedseed>
-    <deployedseed>334807029</deployedseed>
-    <deployedseed>1858298252</deployedseed>
-    <deployedseed>621104336</deployedseed>
-    <deployedseed>476975425</deployedseed>
-    <deployedseed>1436097663</deployedseed>
-    <deployedseed>300577380</deployedseed>
-    <deployedseed>1651125372</deployedseed>
-    <deployedseed>2133925684</deployedseed>
-    <deployedseed>238893470</deployedseed>
-    <deployedseed>1651586616</deployedseed>
-    <deployedseed>555727364</deployedseed>
-    <deployedseed>474219992</deployedseed>
-    <deployedseed>328189068</deployedseed>
-    <deployedseed>217708050</deployedseed>
-    <deployedseed>1480067357</deployedseed>
-    <deployedseed>1999409455</deployedseed>
-    <deployedseed>1641908702</deployedseed>
-    <deployedseed>1346823730</deployedseed>
-    <deployedseed>758443238</deployedseed>
-    <deployedseed>1901524558</deployedseed>
-    <deployedseed>2104569736</deployedseed>
-    <deployedseed>1797151144</deployedseed>
-    <deployedseed>793900973</deployedseed>
-    <deployedseed>2011218928</deployedseed>
-    <deployedseed>2107989841</deployedseed>
-    <deployedseed>1050636942</deployedseed>
-    <deployedseed>1754935429</deployedseed>
-    <deployedseed>374215952</deployedseed>
-    <deployedseed>222160219</deployedseed>
-    <deployedseed>1403346159</deployedseed>
-    <deployedseed>1849287453</deployedseed>
-    <deployedseed>873049300</deployedseed>
-    <deployedseed>746409174</deployedseed>
-    <deployedseed>1723604027</deployedseed>
-    <deployedseed>255867097</deployedseed>
-    <deployedseed>1176686988</deployedseed>
-    <deployedseed>1926554284</deployedseed>
-    <deployedseed>363987017</deployedseed>
-    <deployedseed>1275193521</deployedseed>
-    <deployedseed>1044550400</deployedseed>
-    <deployedseed>579122883</deployedseed>
-    <deployedseed>1599259407</deployedseed>
-  <qtest>
+    <deployedseed>394098491</deployedseed>
+    <deployedseed>1595497331</deployedseed>
+    <deployedseed>1715550180</deployedseed>
+    <deployedseed>806936432</deployedseed>
+    <deployedseed>685115639</deployedseed>
+    <deployedseed>2100926442</deployedseed>
+    <deployedseed>7573008</deployedseed>
+    <deployedseed>1317005139</deployedseed>
+    <deployedseed>258748280</deployedseed>
+    <deployedseed>1715704700</deployedseed>
+    <deployedseed>1322149934</deployedseed>
+    <deployedseed>319631958</deployedseed>
+    <deployedseed>804152623</deployedseed>
+    <deployedseed>679327350</deployedseed>
+    <deployedseed>794875757</deployedseed>
+    <deployedseed>591306963</deployedseed>
+    <deployedseed>219666768</deployedseed>
+    <deployedseed>1647976397</deployedseed>
+    <deployedseed>386234830</deployedseed>
+    <deployedseed>374203376</deployedseed>
+    <deployedseed>1738969815</deployedseed>
+    <deployedseed>63630663</deployedseed>
+    <deployedseed>2112162415</deployedseed>
+    <deployedseed>977100162</deployedseed>
+    <deployedseed>1227291642</deployedseed>
+    <deployedseed>1661248902</deployedseed>
+    <deployedseed>643259860</deployedseed>
+    <deployedseed>698603617</deployedseed>
+    <deployedseed>1199608829</deployedseed>
+    <deployedseed>78613580</deployedseed>
+    <deployedseed>107638606</deployedseed>
+    <deployedseed>1148603866</deployedseed>
+    <deployedseed>399445241</deployedseed>
+    <deployedseed>1345451439</deployedseed>
+    <deployedseed>1542259056</deployedseed>
+    <deployedseed>464630810</deployedseed>
+    <deployedseed>1767925109</deployedseed>
+    <deployedseed>1292805204</deployedseed>
+    <deployedseed>869211881</deployedseed>
+    <deployedseed>483778997</deployedseed>
+    <deployedseed>2074258777</deployedseed>
+    <deployedseed>273840067</deployedseed>
+    <deployedseed>1155896939</deployedseed>
+    <deployedseed>1886905104</deployedseed>
+    <deployedseed>723598810</deployedseed>
+    <deployedseed>238495130</deployedseed>
+    <deployedseed>789652467</deployedseed>
+    <deployedseed>73473788</deployedseed>
+    <deployedseed>1691547304</deployedseed>
+    <deployedseed>305605704</deployedseed>
+    <deployedseed>1680691651</deployedseed>
+    <deployedseed>1430819396</deployedseed>
+    <deployedseed>432043605</deployedseed>
+    <deployedseed>1078329657</deployedseed>
+    <deployedseed>1184975989</deployedseed>
+    <deployedseed>1213469408</deployedseed>
+    <deployedseed>711736501</deployedseed>
+    <deployedseed>686455352</deployedseed>
+    <deployedseed>1239666727</deployedseed>
+    <deployedseed>1603699425</deployedseed>
+    <qtest>
       <testcase>1</testcase>
-      <description>Correct</description>
+      <description>Correct answers strictly formatted to 2 decimals</description>
       <testinput>
         <name>ans1</name>
-        <value>ta1</value>
+        <value>disp_ta1</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ta2</value>
+        <value>disp_ta2</value>
       </testinput>
       <expected>
         <name>prt1</name>
-        <expectedscore>1</expectedscore>
-        <expectedpenalty>0</expectedpenalty>
-        <expectedanswernote>prt1-1-T</expectedanswernote>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-4-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
-        <expectedscore>1</expectedscore>
-        <expectedpenalty>0</expectedpenalty>
-        <expectedanswernote>prt2-1-T</expectedanswernote>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-4-T</expectedanswernote>
       </expected>
-      </qtest>
+    </qtest>
   </question>
 </quiz>
