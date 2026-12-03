@@ -59,7 +59,7 @@ ta1: base + height + hypotenuse;
 
 /* 3. Define a Negative Scale Factor */
 /* Note: We use a non-integer to make it challenging */
-sf: -0.5 - (2.5 * rand(3)); /* -0.5, -1.0, or -1.5 */
+sf: rand([-1/2, -3/2, -2, -3]);
 
 /* 4. Teacher Answer: Perimeter of Image */
 /* Perimeter scales by the absolute value of k */
@@ -206,5 +206,53 @@ ta2: ta1 * abs(sf);</text>
     <deployedseed>45122618</deployedseed>
     <deployedseed>250427656</deployedseed>
     <deployedseed>1850980060</deployedseed>
+  <qtest>
+      <testcase>1</testcase>
+      <description>Correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      </qtest>
+  <qtest>
+      <testcase>2</testcase>
+      <description>Negative perimeter</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>-ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
+        <expectedanswernote>prt2-1-F</expectedanswernote>
+      </expected>
+      </qtest>
   </question>
 </quiz>

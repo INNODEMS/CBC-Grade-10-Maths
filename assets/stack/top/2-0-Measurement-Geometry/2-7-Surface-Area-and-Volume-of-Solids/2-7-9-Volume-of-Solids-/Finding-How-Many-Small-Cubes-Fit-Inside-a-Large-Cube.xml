@@ -2,90 +2,33 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Finding How Many Small Cubes Fit Inside a Large Cube</text>
+      <text>How many small cubes fit inside a large cube</text>
     </name>
-    <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>A large cubic box has a side length of \({@large_side @} \, \text{cm}\). How many smaller cubic boxes, each with a side length of  \({@small_side@} \, \text{cm}\), can fit inside the large box?</p>
-
-
-
-<p>\(\text{Volume of the large box}=\)[[input:ans1]]\(\text{cm}^2\) [[validation:ans1]][[feedback:prt1]]</p>
-
-<p>\(\text{Volume of the small box}=\)[[input:ans2]]\(\text{cm}^2\) [[validation:ans2]][[feedback:prt2]]</p>
-
-<p>\(\text{Number of small boxes}=\)[[input:ans3]]\(\text{cm}\) [[validation:ans3]][[feedback:prt3]]</p>]]></text>
+    <questiontext format="html">
+      <text><![CDATA[<p>A large cubic box has a side length of {@Ls@} cm. Small cubic blocks each of side {@s@} cm are packed into it with no gaps.</p>
+<p>(a) Volume of the large box: [[input:ans1]] [[validation:ans1]] [[feedback:prt1]] cm³</p>
+<p>(b) Volume of one small block: [[input:ans2]] [[validation:ans2]] [[feedback:prt2]] cm³</p>
+<p>(c) Number of blocks that fit: [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p>]]></text>
     </questiontext>
-    <generalfeedback format="moodle_auto_format">
-      <text><![CDATA[<p>Given:</p>
-<p><ul>
-<li>Large cube side \(= {@large_side@}\, \text{cm}\)</li>
-<li>Small cube side  \(= {@small_side@}\, \text{cm}\)</li>
-</ul></p>
-
-<p>Volume of a cube with side (\(S\))
-a is <br> \(V=S^3\)</p>
-<h>\(\textbf{Volume of the large box}\)</h>
-<p>\( \begin{align}
-\text{Volume} &= {@large_side@}^3 \\
-&= {@large_side@}\times {@large_side@} \times {@large_side@} \\
-&={@V_large@}\,\text{cm}^3 \\
-\text{Therefore},\\
-\text{Volume of large box}&={@V_large@}\, \text{cm}^3
-
-
-\end{align}
-\)</p>
-
-
-<h>\(\textbf{Volume of the small box}\)</h>
-<p>\( \begin{align}
-\text{Volume} &= {@small_side@}^3 \\
-&= {@small_side@}\times {@small_side@} \times {@small_side@} \\
-&={@V_small@}\,\text{cm}^3 \\
-\text{Therefore},\\
-\text{Volume of small box}&={@V_small@}\, \text{cm}^3
-
-
-\end{align}
-\)</p>
-
-<h>\(\textbf{How many small boxes fit inside the large box}\)</h>
-<p>Divide the big volume by the small volume:</p>
-<p>\(\begin{align}
-{@V_large@} \div {@V_small@} &= {@num_cubes@} \\
-& \approx {@Number@} \\
-\text{Therefore},\\
-\text{Number of small boxes}&={@Number@}
-\end{align}\)</p>]]></text>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>(a) \({@Ls@}^3 = {@Ls^3@}\) cm³. (b) \({@s@}^3 = {@s^3@}\) cm³.</p>
+<p>(c) \({@Ls^3@} \div {@s^3@} = {@k^3@}\). (Check: {@k@} blocks fit along each edge, and \({@k@}^3 = {@k^3@}\).)</p>]]></text>
     </generalfeedback>
-    <defaultgrade>1</defaultgrade>
+    <defaultgrade>3</defaultgrade>
     <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025073100</text>
+      <text>2026062900</text>
     </stackversion>
     <questionvariables>
-      <text>/* Randomize side lengths */
-large_side : (rand(30) + 1) * 30;   /* Large cube side: multiples of 20 cm */
-small_side : (rand(20) + 1) * 3;    /* Small cube side: multiples of 10 cm */
-
-/* Calculate volumes */
-V_large : large_side^3;
-V_small : small_side^3;
-
-/* Number of small cubes (whole number division) */
-num_cubes : V_large / V_small;
-Number:round(num_cubes);</text>
+      <text>s: rand([2, 3, 4, 5, 6, 10]); k: rand_with_step(3, 8, 1); Ls: k*s;</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>\(\text{Side of the larger and smaller box are  }=[{@large_side@}\,\text{cm},\,{@small_side@}\,\text{cm}] \,\text{respectively}\)</p>
-<p>\(\text{Volume of large box}= {@V_large@}\,\text{cm}^3\)</p>
-<p>\(\text{Volume of small box}= {@V_small@}\,\text{cm}^3\)</p>
-<p>\(\text{Number of small boxes}={@Number@}\)</p>]]></text>
+      <text><![CDATA[<p>{@[s,k]@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
       <text/>
@@ -94,17 +37,17 @@ Number:round(num_cubes);</text>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+      <text><![CDATA[<p><i class="fa fa-check"></i> Correct answer, well done.</p>]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+      <text><![CDATA[<p><i class="fa fa-adjust"></i> Your answer is partially correct.</p>]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+      <text><![CDATA[<p><i class="fa fa-times"></i> Incorrect answer.</p>]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
-    <multiplicationsign>none</multiplicationsign>
+    <multiplicationsign>dot</multiplicationsign>
     <sqrtsign>1</sqrtsign>
     <complexno>i</complexno>
     <inversetrig>cos-1</inversetrig>
@@ -115,56 +58,56 @@ Number:round(num_cubes);</text>
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>V_large</tans>
-      <boxsize>8</boxsize>
+      <tans>Ls^3</tans>
+      <boxsize>10</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
-      <syntaxhint/>
+      <syntaxhint></syntaxhint>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
-      <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
-      <options/>
+      <showvalidation>1</showvalidation>
+      <options></options>
     </input>
     <input>
       <name>ans2</name>
       <type>algebraic</type>
-      <tans>V_small</tans>
-      <boxsize>8</boxsize>
+      <tans>s^3</tans>
+      <boxsize>10</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
-      <syntaxhint/>
+      <syntaxhint></syntaxhint>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
-      <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
-      <options/>
+      <showvalidation>1</showvalidation>
+      <options></options>
     </input>
     <input>
       <name>ans3</name>
       <type>algebraic</type>
-      <tans>Number</tans>
-      <boxsize>8</boxsize>
+      <tans>k^3</tans>
+      <boxsize>10</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
-      <syntaxhint/>
+      <syntaxhint></syntaxhint>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
-      <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
-      <options/>
+      <showvalidation>1</showvalidation>
+      <options></options>
     </input>
     <prt>
       <name>prt1</name>
@@ -176,21 +119,46 @@ Number:round(num_cubes);</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for the correct volume of the large box.</description>
-        <answertest>AlgEquiv</answertest>
+        <description></description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>V_large</tans>
-        <testoptions/>
+        <tans>Ls^3</tans>
+        <testoptions>0.01</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-1-T</trueanswernote>
+        <trueanswernote>prt1-0-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>6*Ls^2</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the surface area. Volume of a cube \(= s^3\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
@@ -210,17 +178,17 @@ Number:round(num_cubes);</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for the correct Volume of the smaller box.</description>
-        <answertest>AlgEquiv</answertest>
+        <description></description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>V_small</tans>
-        <testoptions/>
+        <tans>s^3</tans>
+        <testoptions>0.01</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt2-1-T</trueanswernote>
+        <trueanswernote>prt2-0-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
@@ -228,7 +196,7 @@ Number:round(num_cubes);</text>
         <falsescore>0</falsescore>
         <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt2-1-F</falseanswernote>
+        <falseanswernote>prt2-0-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
@@ -244,11 +212,36 @@ Number:round(num_cubes);</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for the correct number of small boxes placed.</description>
-        <answertest>AlgEquiv</answertest>
+        <description></description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans3</sans>
-        <tans>Number</tans>
-        <testoptions/>
+        <tans>k^3</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-0-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans3</sans>
+        <tans>ans1/ans2</tans>
+        <testoptions>0.01</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -256,65 +249,129 @@ Number:round(num_cubes);</text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt3-1-T</trueanswernote>
         <truefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>Correct, using your volumes.</p>]]></text>
         </truefeedback>
-        <falsescoremode>=</falsescoremode>
+        <falsescoremode>+</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>2</falsenextnode>
         <falseanswernote>prt3-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans3</sans>
+        <tans>k</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is how many fit along one edge; there are \({@k@}\) along each of the three edges.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>1540630113</deployedseed>
-    <deployedseed>1042680555</deployedseed>
-    <deployedseed>1906981426</deployedseed>
-    <deployedseed>1616013486</deployedseed>
-    <deployedseed>966598676</deployedseed>
-    <deployedseed>310971446</deployedseed>
-    <deployedseed>1621630285</deployedseed>
-    <deployedseed>932619256</deployedseed>
-    <deployedseed>895923582</deployedseed>
-    <deployedseed>888076983</deployedseed>
-    <deployedseed>367434806</deployedseed>
-    <deployedseed>51506653</deployedseed>
-    <deployedseed>1463568290</deployedseed>
-    <deployedseed>1544956097</deployedseed>
-    <deployedseed>943806612</deployedseed>
+    <deployedseed>2047949320</deployedseed>
+    <deployedseed>515717352</deployedseed>
+    <deployedseed>969183727</deployedseed>
+    <deployedseed>1995364627</deployedseed>
+    <deployedseed>2088043352</deployedseed>
+    <deployedseed>2086559246</deployedseed>
+    <deployedseed>1873992637</deployedseed>
+    <deployedseed>831471040</deployedseed>
+    <deployedseed>1031440976</deployedseed>
+    <deployedseed>1792641424</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description>Test case assuming the teacher's input gets full marks.</description>
+      <description>All correct</description>
       <testinput>
         <name>ans1</name>
-        <value>V_large</value>
+        <value>float(Ls^3)</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>V_small</value>
+        <value>float(s^3)</value>
       </testinput>
       <testinput>
         <name>ans3</name>
-        <value>Number</value>
+        <value>float(k^3)</value>
       </testinput>
       <expected>
         <name>prt1</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-1-T</expectedanswernote>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-0-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-1-T</expectedanswernote>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt2-0-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt3-1-T</expectedanswernote>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt3-0-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Known mistake</description>
+      <testinput>
+        <name>ans1</name>
+        <value>float(6*Ls^2)</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>float(s^3)</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>float(k^3)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Known mistake</description>
+      <testinput>
+        <name>ans1</name>
+        <value>float(Ls^3)</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>float(s^3)</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>float(k)</value>
+      </testinput>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
+        <expectedanswernote>prt3-2-T</expectedanswernote>
       </expected>
     </qtest>
   </question>

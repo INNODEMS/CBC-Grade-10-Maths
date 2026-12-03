@@ -221,14 +221,14 @@ pB_prime: [bx_p, by_p];</text>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text/>
+        <text>same_turn: is(mod(ans2 - ta2, 360) = 0);</text>
       </feedbackvariables>
       <node>
         <name>0</name>
         <description/>
         <answertest>AlgEquiv</answertest>
-        <sans>ans2</sans>
-        <tans>ta2</tans>
+        <sans>same_turn</sans>
+        <tans>true</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
@@ -289,5 +289,53 @@ pB_prime: [bx_p, by_p];</text>
     <deployedseed>1391228881</deployedseed>
     <deployedseed>2121991457</deployedseed>
     <deployedseed>1265219446</deployedseed>
+  <qtest>
+      <testcase>1</testcase>
+      <description>Correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      </qtest>
+  <qtest>
+      <testcase>2</testcase>
+      <description>Same turn written the other way (e.g. -90 for 270)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2 - 360</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      </qtest>
   </question>
 </quiz>

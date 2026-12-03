@@ -100,7 +100,7 @@ Step 6: Factor the common bracket.
     <questionvariables>
       <text>/* Random factors */
 a: rand(4) + 2;   /* coefficient of x */
-b: rand(4) + 1;
+b: rand_with_prohib(1, 5, sublist([2,3,4,5], lambda([t], is(gcd(t, a) &gt; 1))));
 c: rand(4) + 1;
 
 /* Construct quadratic */
@@ -186,10 +186,10 @@ The question requires the learner to factorise a non-monic quadratic expression 
       <node>
         <name>0</name>
         <description>checks for the correct</description>
-        <answertest>EqualComAss</answertest>
+        <answertest>FacForm</answertest>
         <sans>ans1</sans>
         <tans>correct</tans>
-        <testoptions/>
+        <testoptions>x</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>

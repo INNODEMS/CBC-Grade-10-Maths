@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Deciding whether two rectangles are similar</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Rectangle A measures {@a@} cm by {@b@} cm. Rectangle B measures {@float(c)@} cm by {@float(d)@} cm.</p>
+<p>Are the two rectangles similar? [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Ratios of matching sides: \(\frac{ {@float(c)@} }{ {@a@} } = {@float(c/a)@}\) and \(\frac{ {@float(d)@} }{ {@b@} } = {@float(d/b)@}\).</p>
+<p>{@if caso = 1 then "The ratios are equal, so the rectangles are similar." else "The ratios are different, so the rectangles are not similar (all angles are 90° in both, but that is not enough)."@}</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.1</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026062900</text>
+    </stackversion>
+    <questionvariables>
+      <text>caso: rand(2);
+a: rand_with_step(2, 6, 1); b: rand_with_prohib(3, 9, [a]);
+k: rand([2, 3, 5/2]);
+c: k*a;
+d: if caso = 1 then k*b else k*b + rand([1,2]);
+ans: if caso = 1 then "Similar" else "Not similar";
+opts: [["Similar", is(caso = 1)], ["Not similar", is(caso = 0)]];</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text><![CDATA[<p>{@[caso,a,b,c,d]@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text/>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<p><i class="fa fa-check"></i> Correct answer, well done.</p>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<p><i class="fa fa-adjust"></i> Your answer is partially correct.</p>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<p><i class="fa fa-times"></i> Incorrect answer.</p>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>dropdown</type>
+      <tans>opts</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ans</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-0-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Compare the ratios of matching sides: \(\frac{ {@float(c)@} }{ {@a@} }\) and \(\frac{ {@float(d)@} }{ {@b@} }\). Similar shapes need the <em>same</em> ratio for every pair of sides.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>601827183</deployedseed>
+    <deployedseed>796903778</deployedseed>
+    <deployedseed>996794102</deployedseed>
+    <deployedseed>1356878226</deployedseed>
+    <deployedseed>1943250454</deployedseed>
+    <deployedseed>178143487</deployedseed>
+    <deployedseed>1736810946</deployedseed>
+    <deployedseed>643995372</deployedseed>
+    <deployedseed>556162468</deployedseed>
+    <deployedseed>945762182</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>first(mcq_correct(opts))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-0-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

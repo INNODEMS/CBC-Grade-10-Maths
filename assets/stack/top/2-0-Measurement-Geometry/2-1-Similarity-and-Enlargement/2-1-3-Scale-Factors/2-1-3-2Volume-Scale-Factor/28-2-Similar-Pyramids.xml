@@ -326,7 +326,7 @@ greenVol:greenArea*greenHeight/3;]]></text>
     <input>
       <name>ans3</name>
       <type>algebraic</type>
-      <tans>dp(greenVol,2)</tans>
+      <tans>decimalplaces(greenVol,2)</tans>
       <boxsize>10</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
@@ -580,10 +580,10 @@ node6_test: if abs(ans3-redVol/lenRat)<=0.1 or abs(ans3-redVol/lenRat^2)<=0.1 th
       <node>
         <name>0</name>
         <description/>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans3</sans>
-        <tans>dp(greenVol,2)</tans>
-        <testoptions/>
+        <tans>decimalplaces(greenVol,2)</tans>
+        <testoptions>0.006</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -616,14 +616,14 @@ node6_test: if abs(ans3-redVol/lenRat)<=0.1 or abs(ans3-redVol/lenRat^2)<=0.1 th
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt3-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p><br>Here is a worked solution:</p>
-<p>Because the two pyramids are similar, the ratio between their corresponding volumes is equal to the <b>cube</b> of the ratio between corresponding lengths:</p>
-<p>\(\frac{V_G}{V_R} = (\frac{h_G}{h_R})^3\)</p>
-<p>Using the measurements given:</p>
-<p>\(\frac{V_G}{{@float(redVol)@}} = (\frac{{@float(greenHeight)@}}{{@float(redHeight)@}})^3\)</p>
-<p>\(V_G = {@float(redVol)@} \times ({@greenHeight/redHeight@})^3\)</p>
-<p>\(V_G = {@dp(greenVol,5)@}...\)</p>
-<p>\(V_G = {@dp(greenVol,2)@} {cm}^3\) <i>(tp 2pd)</i></p>]]></text>
+          <text>&lt;p&gt;&lt;br&gt;Here is a worked solution:&lt;/p&gt;
+&lt;p&gt;Because the two pyramids are similar, the ratio between their corresponding volumes is equal to the &lt;b&gt;cube&lt;/b&gt; of the ratio between corresponding lengths:&lt;/p&gt;
+&lt;p&gt;\(\frac{V_G}{V_R} = (\frac{h_G}{h_R})^3\)&lt;/p&gt;
+&lt;p&gt;Using the measurements given:&lt;/p&gt;
+&lt;p&gt;\(\frac{V_G}{{@float(redVol)@}} = (\frac{{@float(greenHeight)@}}{{@float(redHeight)@}})^3\)&lt;/p&gt;
+&lt;p&gt;\(V_G = {@float(redVol)@} \times ({@greenHeight/redHeight@})^3\)&lt;/p&gt;
+&lt;p&gt;\(V_G = {@decimalplaces(greenVol,5)@}...\)&lt;/p&gt;
+&lt;p&gt;\(V_G = {@decimalplaces(greenVol,2)@} {cm}^3\) &lt;i&gt;(tp 2pd)&lt;/i&gt;&lt;/p&gt;</text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -773,7 +773,7 @@ node6_test: if abs(ans3-redVol/lenRat)<=0.1 or abs(ans3-redVol/lenRat^2)<=0.1 th
       </testinput>
       <testinput>
         <name>ans3</name>
-        <value>dp(greenVol,2)</value>
+        <value>decimalplaces(greenVol,2)</value>
       </testinput>
       <expected>
         <name>prt1</name>
@@ -791,7 +791,7 @@ node6_test: if abs(ans3-redVol/lenRat)<=0.1 or abs(ans3-redVol/lenRat^2)<=0.1 th
         <name>prt3</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>0</expectedanswernote>
+        <expectedanswernote>prt3-2-T</expectedanswernote>
       </expected>
     </qtest>
   </question>

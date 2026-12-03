@@ -2,97 +2,52 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Expressing an exponential number in logarithmic form</text>
+      <text>Expressing an index statement in logarithmic form</text>
     </name>
-    <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>A computing device stores data in powers of a specific base. In one task, it processes a total of \({@number@}\) units using base \({@base@}\). </p>
-<p>Write the logarithmic form of the statement:</p>
-
-<p>\[
-{@base@}^{@exp@} = {@number@}
-\]</p>
-
-<p>Express your answer as: \(\log_{a}(b)\).</p>
-
-<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    <questiontext format="html">
+      <text><![CDATA[<p>Write the statement \({@base@}^{@e@} = {@number@}\) in logarithmic form by filling in the three boxes:</p>
+<p>\(\log\) base [[input:ans1]] [[validation:ans1]] [[feedback:prt1]] of [[input:ans2]] [[validation:ans2]] equals [[input:ans3]] [[validation:ans3]]</p>]]></text>
     </questiontext>
-    <generalfeedback format="moodle_auto_format">
-      <text><![CDATA[<h3>Worked Solution</h3>
-
-<p>The exponential form is:</p>
-
-<p>\[
-{@base@}^{@exp@} = {@number@}.
-\]</p>
-
-<p>To convert from exponential to logarithmic form, we use:</p>
-
-<p>\[
-a^b = c \quad \longrightarrow \quad \log_a(c) = b.
-\]</p>
-
-<p>Therefore:</p>
-
-<p>\[
-\log_{ {@base@} }({@number@}) = {@exp@}.
-\]</p>]]></text>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>\(a^k = N\) is the same statement as \(\log_a N = k\): the logarithm is the power.</p>
+<p>So \({@base@}^{@e@} = {@number@}\) becomes \(\log_{@base@} {@number@} = {@e@}\).</p>]]></text>
     </generalfeedback>
-    <defaultgrade>2</defaultgrade>
+    <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2026063000</text>
+      <text>2026062900</text>
     </stackversion>
     <questionvariables>
-      <text>/* Random base for logarithm */
-base: rand([2,3,5,10]);
-
-/* Random exponent */
-exp: rand([2,3,4,5,6]);
-
-/* Resulting number */
-number: base^exp;
-
-/* Correct logarithmic expression in STACK form */
-log_expr: log(number)/log(base);
-
-/* Common mistakes */
-m1: log(exp)/log(base);        /* wrong input */
-m2: log(base)/log(number);     /* reversed */
-m3: exp^base;                  /* nonsense algebraic error */
-</text>
+      <text>base: rand([2,3,5,10]);
+e: if base = 10 then rand([2,3,4,5]) else rand([2,3,4,5,6]);
+number: base^e;</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>{@base@}^{@exp@} = {@number@}</p>
-<p>Logarithmic: log_base(number) = exponent</p>]]></text>
+      <text><![CDATA[<p>{@[base,e]@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
-      <text><![CDATA[<p id="author">Michael Onyimbo</p>
-<p id="concept"></p>
-<p id="reviewer"></p>
-<p id="reviewer"></p>
-
-<p id="description"> The question requires the learner to convert an exponential statement into its equivalent logarithmic form by identifying the base, the result, and the corresponding exponent.</p>]]></text>
+      <text/>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+      <text><![CDATA[<p><i class="fa fa-check"></i> Correct answer, well done.</p>]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+      <text><![CDATA[<p><i class="fa fa-adjust"></i> Your answer is partially correct.</p>]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+      <text><![CDATA[<p><i class="fa fa-times"></i> Incorrect answer.</p>]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
-    <multiplicationsign>none</multiplicationsign>
+    <multiplicationsign>dot</multiplicationsign>
     <sqrtsign>1</sqrtsign>
     <complexno>i</complexno>
     <inversetrig>cos-1</inversetrig>
@@ -103,20 +58,56 @@ m3: exp^base;                  /* nonsense algebraic error */
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>log(number)/log(base)</tans>
-      <boxsize>15</boxsize>
+      <tans>base</tans>
+      <boxsize>4</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
-      <syntaxhint/>
+      <syntaxhint></syntaxhint>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
-      <allowwords/>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
       <forbidfloat>1</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
-      <options/>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>number</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>e</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
     </input>
     <prt>
       <name>prt1</name>
@@ -124,56 +115,111 @@ m3: exp^base;                  /* nonsense algebraic error */
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text/>
+        <text>ok: is(ans1 = base and ans2 = number and ans3 = e);
+swap: is(ans1 = base and ans2 = e and ans3 = number);</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for the correct answer</description>
+        <description></description>
         <answertest>AlgEquiv</answertest>
-        <sans>ans1</sans>
-        <tans>log(number)/log(base)</tans>
-        <testoptions/>
+        <sans>ok</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-1-T</trueanswernote>
+        <trueanswernote>prt1-0-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>swap</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The logarithm <em>is</em> the power. \(a^k = N\) means \(\log_a N = k\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The base of the power is the base of the logarithm.</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>2065750636</deployedseed>
-    <deployedseed>916985200</deployedseed>
-    <deployedseed>1370623816</deployedseed>
-    <deployedseed>1665816775</deployedseed>
-    <deployedseed>851641330</deployedseed>
-    <deployedseed>463721273</deployedseed>
-    <deployedseed>1975449274</deployedseed>
-    <deployedseed>1207162177</deployedseed>
-    <deployedseed>2036983640</deployedseed>
-    <deployedseed>79543480</deployedseed>
-    <deployedseed>2013661981</deployedseed>
+    <deployedseed>49116337</deployedseed>
+    <deployedseed>1171777198</deployedseed>
+    <deployedseed>1113992363</deployedseed>
+    <deployedseed>1392747833</deployedseed>
+    <deployedseed>1707660446</deployedseed>
+    <deployedseed>888260245</deployedseed>
+    <deployedseed>4011382</deployedseed>
+    <deployedseed>1868685677</deployedseed>
+    <deployedseed>1631410127</deployedseed>
+    <deployedseed>1751848860</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description>Test case assuming the teacher's input gets full marks.</description>
+      <description></description>
       <testinput>
         <name>ans1</name>
-        <value>log(number)/log(base)</value>
+        <value>base</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>number</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>e</value>
       </testinput>
       <expected>
         <name>prt1</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-0-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>base</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>e</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>number</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
         <expectedanswernote>prt1-1-T</expectedanswernote>
       </expected>
     </qtest>

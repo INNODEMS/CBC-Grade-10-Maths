@@ -79,7 +79,7 @@ var brd = JXG.JSXGraph.initBoard(divid, {
 );
 
 [[/jsxgraph]]
-<p>Correct to the nearest whole, find:</p>
+<p>Find the vertical height correct to 2 decimal places and the volume correct to the nearest cm³:</p>
 <ol type="i">
   <li>
     <p>The vertical height of the pyramid.</p>
@@ -184,14 +184,14 @@ var brd = JXG.JSXGraph.initBoard(divid, {
       <text>2025073100</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[/* Randomize one side of the square base */
+      <text>/* Randomize one side of the square base */
 a : rand_with_step(4, 14, 4);     /* base side length in cm */
 
 /* Half of base side */
 half_a : a / 2;
 
-/* Randomize slant height L such that L > half_a */
-L : half_a + rand_with_step(2, 30, 2);   /* ensures L > half_a */
+/* Randomize slant height L such that L &gt; half_a */
+L : half_a + rand_with_step(2, 30, 2);   /* ensures L &gt; half_a */
 
 /* Use Pythagoras to find vertical height h */
 h : sqrt(L^2 - half_a^2);
@@ -205,11 +205,11 @@ V : (1/3) * Base_area * h;
 /* Convert to decimal and round */
 height_val : float(h);
 Height_pyramid : decimalplaces(height_val, 4);
-height_pyramid:round(Height_pyramid);
+height_pyramid:float(decimalplaces(height_val, 2));
 
 volume_val : float(V);
 Volume_pyramid : decimalplaces(volume_val, 4);
-volume_pyramid:round(Volume_pyramid);]]></text>
+volume_pyramid:round(Volume_pyramid);</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
@@ -256,7 +256,7 @@ volume_pyramid:round(Volume_pyramid);]]></text>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -274,7 +274,7 @@ volume_pyramid:round(Volume_pyramid);]]></text>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -292,10 +292,10 @@ volume_pyramid:round(Volume_pyramid);]]></text>
       <node>
         <name>0</name>
         <description>Checks for the croect vertical height of the pyramid.</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>height_pyramid</tans>
-        <testoptions/>
+        <testoptions>0.006</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -326,10 +326,10 @@ volume_pyramid:round(Volume_pyramid);]]></text>
       <node>
         <name>0</name>
         <description>Checks for the correct volume of the pyramid.</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
         <tans>volume_pyramid</tans>
-        <testoptions/>
+        <testoptions>1</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>

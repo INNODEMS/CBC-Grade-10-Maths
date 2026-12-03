@@ -78,7 +78,7 @@
       <text>2025073100</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[/* Grouped data: 5 rainfall classes, width 10 */
+      <text>/* Grouped data: 5 rainfall classes, width 10 */
 lb: [0,10,20,30,40];
 ub: [9,19,29,39,49];
 cw: 10;  nc: 5;
@@ -100,12 +100,12 @@ modal_interval: [lb[mode_idx], ub[mode_idx]];
 /* Median (grouped interpolation; L = lower class limit - see audit report Decision 1) */
 med_pos: N/2;
 med_idx: 1;
-for i:1 thru nc do (if cf[i] >= med_pos then (med_idx: i, return()));
-L_med: lb[med_idx];
+for i:1 thru nc do (if cf[i] &gt;= med_pos then (med_idx: i, return()));
+L_med: lb[med_idx] - 0.5;   /* lower class boundary, as in the book */
 cf_prev: if med_idx=1 then 0 else cf[med_idx-1];
 f_med: freq[med_idx];
 median_est: float(L_med + ((med_pos - cf_prev)/f_med)*cw);
-median_disp: round(median_est*100)/100.0;]]></text>
+median_disp: round(median_est*100)/100.0;</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
@@ -1106,7 +1106,7 @@ median_disp: round(median_est*100)/100.0;]]></text>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt_median-1-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Use Median = L + ((N/2 &minus; CF)/f) &times; C with the median class. Round to 2 d.p.</p>]]></text>
+          <text><![CDATA[<p>Use Median = L + ((N/2 &minus; CF)/f) &times; C, where L is the lower class boundary of the median class with the median class. Round to 2 d.p.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>

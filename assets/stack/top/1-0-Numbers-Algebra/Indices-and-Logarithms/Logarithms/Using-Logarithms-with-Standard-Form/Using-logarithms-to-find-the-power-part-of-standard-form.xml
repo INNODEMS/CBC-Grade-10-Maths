@@ -2,93 +2,57 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Using logarithms to find the power part of standard form</text>
+      <text>Reading standard form from a logarithm</text>
     </name>
-    <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>A scientific calculator displays a number as \({@value2@}\) Use logarithms to determine its standard form in the form: 
-\( A \times 10^B \) </p>
-
-<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    <questiontext format="html">
+      <text><![CDATA[<p>The logarithm of a number \(N\) is \(\log_{10} N = {@lgd@}\).</p>
+<p>Write \(N\) in standard form \(A \times 10^B\) with \(1 \le A &lt; 10\).</p>
+<p>(a) \(B =\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<p>(b) \(A =\) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]] (to 2 significant figures)</p>]]></text>
     </questiontext>
-    <generalfeedback format="moodle_auto_format">
-      <text><![CDATA[<h3>Worked Solution</h3>
-
-<p>We use logarithms to find the exponent B.</p>
-
-<p>\[
-\log_{10}({@value2@}) 
-= \log_{10}({@coef2@}) + {@exp2@}
-\]</p>
-
-<p>Thus:</p>
-
-<p>\[
-A = {@coef2@}, \quad B = {@exp2@}.
-\]</p>
-
-<p>Therefore the standard form is:</p>
-
-<p>\[
-{@coef2@} \times 10^{@exp2@}.
-\]</p>]]></text>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Split the logarithm into a whole-number part and a positive decimal part: \({@lgd@} = {@B@} + {@decimalplaces(lg_val - B,4)@}\).</p>
+<p>The whole-number part is the power of 10: \(B = {@B@}\).</p>
+<p>The antilogarithm of the decimal part gives \(A\): \(10^{ {@decimalplaces(lg_val - B,4)@} } \approx {@A@}\).</p>
+<p>So \(N \approx {@A@} \times 10^{@B@}\).</p>]]></text>
     </generalfeedback>
-    <defaultgrade>1</defaultgrade>
+    <defaultgrade>2</defaultgrade>
     <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025073100</text>
+      <text>2026062900</text>
     </stackversion>
     <questionvariables>
-      <text>/* Large number between 10^4 and 10^8 */
-exp2: rand([4,5,6,7,8]);
-coef2: rand_with_step(1.2,9.8,0.2);
-
-/* Construct value */
-value2: coef2 * 10^exp2;
-
-/* Standard form targets */
-A2: coef2;
-B2: exp2;
-
-/* Log components */
-log_value: log(value2)/log(10);
-
-/* Wrong answers */
-m1: log(coef2)/log(10);        /* ignores power */
-m2: exp2;                      /* forgets coefficient */
-m3: coef2 + exp2;              /* confusion */
-</text>
+      <text>B: rand([-3,-2,2,3,4,5,6,7]);
+A: rand_with_step(11, 98, 1)/10;
+lg_val: float(log(A)/log(10)) + B;
+lgd: decimalplaces(lg_val, 4);</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text><![CDATA[<p>A × 10^B where 1 ≤ A &lt; 10</p>]]></text>
+      <text><![CDATA[<p>{@[A,B]@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
-      <text><![CDATA[<p id="author">Michael Onyimbo</p>
-<p id="concept"></p>
-<p id="reviewer"></p>
-<p id="reviewer"></p>
-
-<p id="description">The question requires the learner to use base-ten logarithms to identify the power of ten when converting a large number into standard form.</p>]]></text>
+      <text/>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+      <text><![CDATA[<p><i class="fa fa-check"></i> Correct answer, well done.</p>]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+      <text><![CDATA[<p><i class="fa fa-adjust"></i> Your answer is partially correct.</p>]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+      <text><![CDATA[<p><i class="fa fa-times"></i> Incorrect answer.</p>]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
-    <multiplicationsign>none</multiplicationsign>
+    <multiplicationsign>dot</multiplicationsign>
     <sqrtsign>1</sqrtsign>
     <complexno>i</complexno>
     <inversetrig>cos-1</inversetrig>
@@ -99,20 +63,38 @@ m3: coef2 + exp2;              /* confusion */
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>A2*10^B2</tans>
-      <boxsize>15</boxsize>
+      <tans>B</tans>
+      <boxsize>4</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
-      <syntaxhint/>
+      <syntaxhint></syntaxhint>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
-      <allowwords/>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>float(A)</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
-      <options/>
+      <showvalidation>1</showvalidation>
+      <options></options>
     </input>
     <prt>
       <name>prt1</name>
@@ -124,21 +106,46 @@ m3: coef2 + exp2;              /* confusion */
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for correct answer</description>
+        <description></description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
-        <tans>A2*10^B2</tans>
-        <testoptions/>
+        <tans>B</tans>
+        <testoptions></testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-1-T</trueanswernote>
+        <trueanswernote>prt1-0-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>B+1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The characteristic is the whole-number part of the logarithm when the decimal part is positive: \(\log_{10} N = {@B@} + {@decimalplaces(lg_val - B,4)@}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
@@ -148,19 +155,121 @@ m3: coef2 + exp2;              /* confusion */
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>1132393781</deployedseed>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>NumRelative</answertest>
+        <sans>ans2</sans>
+        <tans>A</tans>
+        <testoptions>0.02</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-0-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>NumRelative</answertest>
+        <sans>ans2</sans>
+        <tans>10^lg_val</tans>
+        <testoptions>0.02</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is \(N\) itself. \(A\) is the antilogarithm of the decimal part only.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>125551405</deployedseed>
+    <deployedseed>1163905264</deployedseed>
+    <deployedseed>560849173</deployedseed>
+    <deployedseed>65396342</deployedseed>
+    <deployedseed>2080596833</deployedseed>
+    <deployedseed>1910429731</deployedseed>
+    <deployedseed>1721369684</deployedseed>
+    <deployedseed>1693204225</deployedseed>
+    <deployedseed>1265020594</deployedseed>
+    <deployedseed>1449499327</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description>Test case assuming the teacher's input gets full marks.</description>
+      <description></description>
       <testinput>
         <name>ans1</name>
-        <value>A2*10^B2</value>
+        <value>B</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>float(A)</value>
       </testinput>
       <expected>
         <name>prt1</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-0-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt2-0-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>B+1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>float(10^lg_val)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
         <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
       </expected>
     </qtest>
   </question>

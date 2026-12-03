@@ -5,7 +5,7 @@
       <text>Determining  the diameter of a Sphere, given the surface area</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[A company is designing a spherical water tank. The total external surface area of the tank, which will be painted, is \({@A@}\,\text{m}^2\). Using this information, determine the diameter of the spherical tank.
+      <text><![CDATA[A company is designing a spherical water tank. The total external surface area of the tank, which will be painted, is \({@A@}\,\text{m}^2\). Using this information, determine the diameter of the spherical tank. (Use \(\pi = \dfrac{22}{7}\).)
 <p>\(\text{Diameter of the water tank}=\)[[input:ans1]]\(\,\text{m}\)[[validation:ans1]][[feedback:prt1]]</p>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
@@ -59,7 +59,7 @@ r &=  \frac{\sqrt{7 \times {@A@}}}{\sqrt{88}}        \\
     </stackversion>
     <questionvariables>
       <text>/* Randomize the radius */
-r : rand_with_step(7,140,7);
+r : rand_with_step(7,35,7)/10;   /* 0.7 m to 3.5 m: a realistic tank */
 D:2*r;
 /* Use pi = 22/7 */
 pi_val : 22/7;
@@ -116,7 +116,7 @@ wrong_diameter: D/2;</text>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -134,10 +134,10 @@ wrong_diameter: D/2;</text>
       <node>
         <name>0</name>
         <description>Checks for the correct Diameter of the water tank.</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>D</tans>
-        <testoptions/>
+        <testoptions>0.01</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -159,10 +159,10 @@ wrong_diameter: D/2;</text>
       <node>
         <name>1</name>
         <description/>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>wrong_diameter</tans>
-        <testoptions/>
+        <testoptions>0.01</testoptions>
         <quiet>0</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>

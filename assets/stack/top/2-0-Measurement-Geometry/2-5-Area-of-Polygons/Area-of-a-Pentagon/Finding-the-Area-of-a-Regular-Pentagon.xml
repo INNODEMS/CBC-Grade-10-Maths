@@ -108,24 +108,11 @@ h &= {@height@}\text{ cm}
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text>/* Generate Pythagorean triples to ensure height and area are perfectly clean integers */
-m : rand(4) + 2; 
-n : rand(m-1) + 1;
-k : rand(4) + 2; 
-
-/* Assign dimensions */
-half_base : k * (m^2 - n^2);
-height : k * (2*m*n);
-
-/* Randomly swap half_base and height for variety */
-if rand(2) = 1 then (
-    temp : half_base,
-    half_base : height,
-    height : temp
-);
-
-slant : k * (m^2 + n^2);
-base_length : 2 * half_base;
+      <text>/* Side of the regular pentagon; the other lengths follow from it (central angle 72°) */
+base_length : rand_with_step(6, 20, 2);
+half_base : base_length/2;
+slant : float(decimalplaces(float(half_base/sin(%pi/5)), 2));      /* centre to vertex, 2 d.p. */
+height : float(half_base/tan(%pi/5));                               /* apothem (exact value) */
 
 /* Calculations */
 area_triangle : (1/2) * base_length * height;
@@ -196,10 +183,10 @@ m3 : area_triangle;                       /* Forgot to multiply by 5 */</text>
       <node>
         <name>0</name>
         <description>Checks for correct total area</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumRelative</answertest>
         <sans>ans1</sans>
         <tans>ta</tans>
-        <testoptions/>
+        <testoptions>0.005</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -221,10 +208,10 @@ m3 : area_triangle;                       /* Forgot to multiply by 5 */</text>
       <node>
         <name>1</name>
         <description>Mistake: Used slant as height</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumRelative</answertest>
         <sans>ans1</sans>
         <tans>m1</tans>
-        <testoptions/>
+        <testoptions>0.005</testoptions>
         <quiet>0</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -246,10 +233,10 @@ m3 : area_triangle;                       /* Forgot to multiply by 5 */</text>
       <node>
         <name>2</name>
         <description>Mistake: Used half base as height</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumRelative</answertest>
         <sans>ans1</sans>
         <tans>m2</tans>
-        <testoptions/>
+        <testoptions>0.005</testoptions>
         <quiet>0</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
@@ -271,10 +258,10 @@ m3 : area_triangle;                       /* Forgot to multiply by 5 */</text>
       <node>
         <name>3</name>
         <description>Mistake: Forgot to multiply by 5</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumRelative</answertest>
         <sans>ans1</sans>
         <tans>m3</tans>
-        <testoptions/>
+        <testoptions>0.005</testoptions>
         <quiet>0</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0.2</truescore>

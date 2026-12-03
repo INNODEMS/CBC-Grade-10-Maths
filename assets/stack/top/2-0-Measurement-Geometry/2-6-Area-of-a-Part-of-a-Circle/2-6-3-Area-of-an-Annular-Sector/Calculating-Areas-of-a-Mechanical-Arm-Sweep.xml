@@ -5,7 +5,7 @@
       <text>Calculating Areas of a Mechanical Arm Sweep</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>A mechanical arm sweeps through \({@theta@}\). The outer radius is \({@R@}\,\text{m}\) and the inner radius is \({@r@}\,\text{m}\). Calculate the following areas:</p>
+      <text><![CDATA[<p>A mechanical arm sweeps through \({@theta@}^\circ\). Use \(\pi = \dfrac{22}{7}\). The outer radius is \({@R@}\,\text{m}\) and the inner radius is \({@r@}\,\text{m}\). Calculate the following areas:</p>
 
 <ol type='a'>
     <li>
@@ -16,7 +16,7 @@
         <p>The area of the larger circle formed by the arm. [[input:ans2]]\(\,\text{m}^2\)[[validation:ans2]][[feedback:prt2]]</p>
     </li>
     <li>
-        <p>The area of the region swept by the mechanical arm. [[input:ans3]]\(\,\text{m}^2\) [[validation:ans3]][[feedback:prt3]]</p>
+        <p>The area of the region swept by the mechanical arm, to the nearest square metre. [[input:ans3]]\(\,\text{m}^2\) [[validation:ans3]][[feedback:prt3]]</p>
     </li>
 </ol>
 
@@ -144,7 +144,7 @@ A_swept_3sf: round(A_swept);</text>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -162,7 +162,7 @@ A_swept_3sf: round(A_swept);</text>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -180,7 +180,7 @@ A_swept_3sf: round(A_swept);</text>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -198,10 +198,10 @@ A_swept_3sf: round(A_swept);</text>
       <node>
         <name>0</name>
         <description>Checks for the correct area.</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
         <tans>A_inner</tans>
-        <testoptions/>
+        <testoptions>0.01</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -232,10 +232,10 @@ A_swept_3sf: round(A_swept);</text>
       <node>
         <name>0</name>
         <description>Checks for the correct area.</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
         <tans>A_outer</tans>
-        <testoptions/>
+        <testoptions>0.01</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -266,10 +266,10 @@ A_swept_3sf: round(A_swept);</text>
       <node>
         <name>0</name>
         <description>Checks for the correct area of the regio swept.</description>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans3</sans>
         <tans>A_swept_3sf</tans>
-        <testoptions/>
+        <testoptions>0.5</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>

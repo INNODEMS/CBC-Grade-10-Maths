@@ -69,7 +69,7 @@
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[/* 1. SETUP CLASSES AND RAW DATA */
+      <text>/* 1. SETUP CLASSES AND RAW DATA */
 /* Define class intervals: 10-19, 20-29, ... 70-79 */
 lower_bounds: [10, 20, 30, 40, 50, 60, 70];
 upper_bounds: [19, 29, 39, 49, 59, 69, 79];
@@ -84,7 +84,7 @@ raw_data_sorted: sort(raw_data);
 
 /* 2. BIN THE DATA (Count Frequencies) */
 /* Function to count how many numbers fall in a range [a, b] */
-count_in_range(list, a, b) := length(sublist(list, lambda([x], x >= a and x <= b)));
+count_in_range(list, a, b) := length(sublist(list, lambda([x], x &gt;= a and x &lt;= b)));
 
 /* Create the list of correct frequencies */
 freqs: makelist(count_in_range(raw_data, lower_bounds[i], upper_bounds[i]), i, 1, num_classes);
@@ -117,11 +117,11 @@ for f in freqs do (running: running + f, cum_freqs: endcons(running, cum_freqs))
 med_pos: sum_f / 2;
 med_idx: 1;
 for i:1 thru num_classes do (
-    if cum_freqs[i] >= med_pos then (med_idx: i, return())
+    if cum_freqs[i] &gt;= med_pos then (med_idx: i, return())
 );
 
 /* Median Variables */
-L_med: lower_bounds[med_idx]; /* Using lower bound of class (e.g. 30). Note: strictly speaking boundaries are x.5, but standard school math often uses integer lower bound. Adjust to L_med - 0.5 if your curriculum requires continuous boundaries. */
+L_med: lower_bounds[med_idx] - 0.5;   /* lower class boundary, as in the book */ /* Using lower bound of class (e.g. 30). Note: strictly speaking boundaries are x.5, but standard school math often uses integer lower bound. Adjust to L_med - 0.5 if your curriculum requires continuous boundaries. */
 f_med: freqs[med_idx];
 cf_prev: if med_idx = 1 then 0 else cum_freqs[med_idx - 1];
 h: class_width;
@@ -136,7 +136,7 @@ raw_median: float((raw_data_sorted[n_students/2] + raw_data_sorted[n_students/2 
 
 /* 4. DISPLAY HELPERS - comma-separated string that wraps */
 data_str: sconcat(raw_data[1]);
-for i:2 thru n_students do data_str: sconcat(data_str, ",  ", raw_data[i]);]]></text>
+for i:2 thru n_students do data_str: sconcat(data_str, ",  ", raw_data[i]);</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
@@ -486,7 +486,7 @@ for i:2 thru n_students do data_str: sconcat(data_str, ",  ", raw_data[i]);]]></
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt_median-1-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>That is the median of the <em>raw</em> scores. Here you must estimate it from the table using interpolation: Median = L + ((N/2 &minus; CF)/f) &times; C.</p>]]></text>
+          <text><![CDATA[<p>That is the median of the <em>raw</em> scores. Here you must estimate it from the table using interpolation: Median = L + ((N/2 &minus; CF)/f) &times; C, where L is the lower class boundary of the median class.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -519,7 +519,7 @@ for i:2 thru n_students do data_str: sconcat(data_str, ",  ", raw_data[i]);]]></
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt_median-2-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Find the median class (where the cumulative frequency first reaches N/2), then Median = L + ((N/2 &minus; CF)/f) &times; C. Round to 2 d.p.</p>]]></text>
+          <text><![CDATA[<p>Find the median class (where the cumulative frequency first reaches N/2), then Median = L + ((N/2 &minus; CF)/f) &times; C, where L is the lower class boundary of the median class. Round to 2 d.p.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>

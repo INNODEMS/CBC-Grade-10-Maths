@@ -33,7 +33,7 @@ board.create('arrow', [pB, pA], {strokeColor: 'green', dash: 2, withLabel: true}
 
 <ol start="2">
     <li>
-<p>Calculate the magnitude of the resultant vector above.</p>
+<p>Calculate the magnitude of the resultant vector above (exact surd or to 2 decimal places).</p>
 <p>\(|\mathbf{a} - \mathbf{b}| = \) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p>
 </li>
 </ol>]]></text>
@@ -160,7 +160,7 @@ ta3: sqrt(mag_sq);</text>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -246,10 +246,10 @@ ta3: sqrt(mag_sq);</text>
       <node>
         <name>0</name>
         <description/>
-        <answertest>AlgEquiv</answertest>
+        <answertest>NumAbsolute</answertest>
         <sans>ans3</sans>
         <tans>ta3</tans>
-        <testoptions/>
+        <testoptions>0.01</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
@@ -289,5 +289,39 @@ ta3: sqrt(mag_sq);</text>
     <deployedseed>1981614758</deployedseed>
     <deployedseed>2027150491</deployedseed>
     <deployedseed>1428750347</deployedseed>
+  <qtest>
+      <testcase>1</testcase>
+      <description>Correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      </qtest>
   </question>
 </quiz>

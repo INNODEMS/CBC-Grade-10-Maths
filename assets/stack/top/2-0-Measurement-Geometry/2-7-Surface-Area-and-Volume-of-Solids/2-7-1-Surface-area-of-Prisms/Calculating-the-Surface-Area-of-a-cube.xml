@@ -7,18 +7,8 @@
     <questiontext format="html">
       <text><![CDATA[<p>Look at the cube shown below. Each edge of the cube measures {@side@} \(\text{cm}\).</p>
 
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Sector OAB</title>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraphcore.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraph.css" />
-</head>
-<body>
-
-    <div id="box" class="jxgbox" style="width: 500px; height: 500px;"></div>
-    <script type="text/javascript">
-        const board = JXG.JSXGraph.initBoard('box', {
+[[jsxgraph width='420px' height='420px']]
+const board = JXG.JSXGraph.initBoard(divid, {
             boundingbox: [-2, 5, 5, -2], showCopyright: false,
             
             axis: false, showNavigation: false, keepAspectRatio:true
@@ -49,13 +39,7 @@
         board.create('text', [1.2, -0.2, "{#side#} cm"]);
         board.create('text', [3.5, 2, "{#side#} cm"]);
         board.create('text', [3, 0.4, "{#side#} cm"]);
-    </script>
-
-
-
-
-</body>
-</html>
+[[/jsxgraph]]
 <p>Calculate the total surface area of the cube in:</p>
 <p><ol type="a"><li><p>\(\text{Square centimeters} =\)[[input:ans1]]\(\text{cm}^2\) [[feedback:prt1]]</p></li>
 <li>\(\text{Square meters}=\)[[input:ans2]]\(\text{m}^2\) [[feedback:prt2]]</li></ol></p>
@@ -68,11 +52,11 @@
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<p>Given the side = {@side@} \(\text{cm}\):</p>
-<p>Surface Area (SA) of a cube = 6 × (side)² or \(5 l^2\) where \(l\) is the side of the cube.</p>
+<p>Surface Area (SA) of a cube = 6 × (side)² or \(6 l^2\) where \(l\) is the side of the cube.</p>
 <p>Substitute the value in the formula of the cube.</p>
 <p>\( \begin{align}       \text{SA} &=6 \times {@side@}^2 \\
 &= 6 \times  ({@side@} \times  {@side@})\\
-&= 6 \times  {@side@} \\
+&= 6 \times  {@side^2@} \\
 &= {@surface_area_cm2@}\, \text{cm}^2
   \end{align} \)</p>
 
@@ -366,8 +350,8 @@ because the cube is opened, where \(\l) is the side length of the cube.</p>]]></
         <tans>MSurface2_m2</tans>
         <testoptions/>
         <quiet>0</quiet>
-        <truescoremode>+</truescoremode>
-        <truescore>0.2</truescore>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-3-T</trueanswernote>
@@ -494,14 +478,14 @@ because the cube is opened, where \(\l) is the side length of the cube.</p>]]></
       </testinput>
       <expected>
         <name>prt1</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
         <expectedanswernote>prt1-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
-        <expectedscore>0.2000000</expectedscore>
-        <expectedpenalty/>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
         <expectedanswernote>prt2-3-T</expectedanswernote>
       </expected>
     </qtest>

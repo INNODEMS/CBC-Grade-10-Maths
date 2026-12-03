@@ -37,7 +37,7 @@
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[/* --- DESIGN BACKWARDS: build the table so every part has a clean answer --- */
+      <text>/* --- DESIGN BACKWARDS: build the table so every part has a clean answer --- */
 n_marks: 6;
 /* 6 distinct marks (non-consecutive) from 2..12, sorted ascending */
 allmarks: makelist(i, i, 2, 12);
@@ -45,14 +45,15 @@ perm6: random_permutation(allmarks);
 vals: sort( makelist( perm6[i], i, 1, n_marks) );
 /* Frequencies with a UNIQUE maximum (so 'most common' is unambiguous) */
 base: makelist(rand(4)+1, i, 1, n_marks);   /* 1..4 each */
-mode_pos: rand(n_marks)+1;
+mode_pos: rand(n_marks-1)+1;   /* not the last row, so the mode differs from the highest mark */
 freqs: makelist( if i=mode_pos then lmax(base)+rand(2)+1 else base[i], i, 1, n_marks);
+if freqs[mode_pos] = vals[mode_pos] then freqs[mode_pos]: freqs[mode_pos] + 1;   /* keep 'frequency' and 'mark' different */
 /* Answers */
 N: apply("+", freqs);                 /* (a) total */
 mode_val: vals[mode_pos];             /* (b) most common mark */
 max_freq: freqs[mode_pos];            /* its frequency (a common wrong answer) */
 k: vals[3];                           /* threshold for (c): a middle mark */
-ans_more: apply("+", makelist( if vals[i] > k then freqs[i] else 0, i, 1, n_marks));  /* (c) */
+ans_more: apply("+", makelist( if vals[i] &gt; k then freqs[i] else 0, i, 1, n_marks));  /* (c) */
 inc_k: ans_more + freqs[3];           /* wrong 'at least k' answer */
 rng: vals[n_marks] - vals[1];         /* (d) range */
 /* teacher answers */
@@ -61,7 +62,7 @@ ta_ans2: mode_val;
 ta_ans3: ans_more;
 ta_ans4: rng;
 /* variant note */
-variantnote: sconcat("N=", N, ", mode=", mode_val, ", >", k, "->", ans_more, ", range=", rng);]]></text>
+variantnote: sconcat("N=", N, ", mode=", mode_val, ", &gt;", k, "-&gt;", ans_more, ", range=", rng);</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>

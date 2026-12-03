@@ -59,7 +59,8 @@ v1 : rand(6) + 12;        /* 12–17 km/h */
 v2 : v1 + rand(5) + 3;   /* always faster */
 
 /* Delay between starts (hours) */
-delay_h : (rand(8) + 1) * 1/9;   
+delay_min : 15*(rand(4) + 1);   /* 15, 30, 45 or 60 minutes */
+delay_h : delay_min/60;   
 
 /* Head start distance */
 head_start : v1 * delay_h;

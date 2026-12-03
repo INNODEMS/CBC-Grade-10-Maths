@@ -2,89 +2,54 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Antilogarithms</text>
+      <text>Antilogarithm of a decimal logarithm</text>
     </name>
-    <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>
-Find the antilogarithm of:
-\[
-{@n@}
-\]
-</p>
-
-<p>
-[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]
-</p>]]></text>
+    <questiontext format="html">
+      <text><![CDATA[<p>Given that \(\log_{10} x = {@float(L)@}\), use antilogarithm tables or a calculator to find \(x\). Give your answer to 4 significant figures.</p>
+<p>\(x =\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
     </questiontext>
-    <generalfeedback format="moodle_auto_format">
-      <text><![CDATA[<h3>Worked Solution</h3>
-
-<p>
-The antilogarithm means raising 10 to the given number.
-</p>
-
-<p>
-\[
-\text{antilog}({@n@}) = 10^{@n@}
-\]
-</p>
-
-<p>
-\[
-= {@ans@}
-\]
-</p>]]></text>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Split the logarithm: \({@float(L)@} = {@B@} + {@float(mant)@}\).</p>
+<p>The antilogarithm of the decimal part is \(10^{ {@float(mant)@} } \approx {@float(significantfigures(10^mant,4))@}\).</p>
+<p>The whole-number part {@B@} places the decimal point: \(x \approx {@float(significantfigures(10^mant,4))@} \times 10^{@B@} = {@float(significantfigures(N,4))@}\).</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2026063000</text>
+      <text>2026062900</text>
     </stackversion>
     <questionvariables>
-      <text>/* random integer exponent */
-n: rand(9) + 1;
-
-/* answer */
-ans: 10^n;
-
-/* mistakes */
-m1: n*10;
-m2: n^10;
-m3: 10^(n-1);</text>
+      <text>B: rand([-2,-1,0,1,2,3]);
+mant: rand_with_step(1001, 9899, 1)/10000;
+L: B + mant;
+N: float(10^L);</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text>{@ans@}</text>
+      <text><![CDATA[<p>{@float(L)@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
-      <text><![CDATA[<p id="author">Michael Onyimbo</p>
-<p id="concept">Antilogarithms</p>
-<p id="reviewer"></p>
-<p id="reviewer"></p>
-
-<p id="description">
-The question requires the learner to find the antilogarithm of a number by expressing it as a power of 10.
-</p>]]></text>
+      <text/>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+      <text><![CDATA[<p><i class="fa fa-check"></i> Correct answer, well done.</p>]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+      <text><![CDATA[<p><i class="fa fa-adjust"></i> Your answer is partially correct.</p>]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+      <text><![CDATA[<p><i class="fa fa-times"></i> Incorrect answer.</p>]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
-    <multiplicationsign>none</multiplicationsign>
+    <multiplicationsign>dot</multiplicationsign>
     <sqrtsign>1</sqrtsign>
     <complexno>i</complexno>
     <inversetrig>cos-1</inversetrig>
@@ -95,20 +60,20 @@ The question requires the learner to find the antilogarithm of a number by expre
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>ans</tans>
-      <boxsize>15</boxsize>
+      <tans>float(significantfigures(N,4))</tans>
+      <boxsize>12</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
-      <syntaxhint/>
+      <syntaxhint></syntaxhint>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
-      <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
-      <options/>
+      <showvalidation>1</showvalidation>
+      <options></options>
     </input>
     <prt>
       <name>prt1</name>
@@ -120,17 +85,17 @@ The question requires the learner to find the antilogarithm of a number by expre
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>checks for the correct answer</description>
-        <answertest>AlgEquiv</answertest>
+        <description></description>
+        <answertest>NumRelative</answertest>
         <sans>ans1</sans>
-        <tans>ans</tans>
-        <testoptions/>
+        <tans>N</tans>
+        <testoptions>0.002</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-1-T</trueanswernote>
+        <trueanswernote>prt1-0-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
@@ -138,77 +103,71 @@ The question requires the learner to find the antilogarithm of a number by expre
         <falsescore>0</falsescore>
         <falsepenalty/>
         <falsenextnode>1</falsenextnode>
-        <falseanswernote>prt1-1-F</falseanswernote>
+        <falseanswernote>prt1-0-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
       <node>
         <name>1</name>
-        <description>multiplies instead of power</description>
-        <answertest>AlgEquiv</answertest>
+        <description></description>
+        <answertest>NumRelative</answertest>
         <sans>ans1</sans>
-        <tans>m1</tans>
-        <testoptions/>
+        <tans>10^mant</tans>
+        <testoptions>0.002</testoptions>
         <quiet>0</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-2-T</trueanswernote>
+        <trueanswernote>prt1-1-T</trueanswernote>
         <truefeedback format="html">
-          <text>Antilogarithm means raising 10 to a power, not multiplying.</text>
+          <text><![CDATA[<p>You found the antilogarithm of the decimal part only. Multiply by \(10^{@B@}\) for the whole-number part.</p>]]></text>
         </truefeedback>
-        <falsescoremode>-</falsescoremode>
-        <falsescore>0</falsescore>
-        <falsepenalty/>
-        <falsenextnode>2</falsenextnode>
-        <falseanswernote>prt1-2-F</falseanswernote>
-        <falsefeedback format="html">
-          <text/>
-        </falsefeedback>
-      </node>
-      <node>
-        <name>2</name>
-        <description>wrong power order</description>
-        <answertest>AlgEquiv</answertest>
-        <sans>ans1</sans>
-        <tans>m2</tans>
-        <testoptions/>
-        <quiet>0</quiet>
-        <truescoremode>+</truescoremode>
-        <truescore>0</truescore>
-        <truepenalty/>
-        <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-3-T</trueanswernote>
-        <truefeedback format="html">
-          <text>The base is 10, and the exponent is {@n@}.</text>
-        </truefeedback>
-        <falsescoremode>-</falsescoremode>
+        <falsescoremode>+</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt1-3-F</falseanswernote>
+        <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>1580879594</deployedseed>
-    <deployedseed>55669441</deployedseed>
-    <deployedseed>2050517314</deployedseed>
-    <deployedseed>875043216</deployedseed>
+    <deployedseed>372717113</deployedseed>
+    <deployedseed>190847366</deployedseed>
+    <deployedseed>548853239</deployedseed>
+    <deployedseed>2010503833</deployedseed>
+    <deployedseed>1836994211</deployedseed>
+    <deployedseed>937562385</deployedseed>
+    <deployedseed>1930207370</deployedseed>
+    <deployedseed>556303951</deployedseed>
+    <deployedseed>1090813318</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description>Test case assuming the teacher's input gets full marks.</description>
+      <description></description>
       <testinput>
         <name>ans1</name>
-        <value>ans</value>
+        <value>float(significantfigures(N,4))</value>
       </testinput>
       <expected>
         <name>prt1</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-0-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>float(10^mant)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
         <expectedanswernote>prt1-1-T</expectedanswernote>
       </expected>
     </qtest>

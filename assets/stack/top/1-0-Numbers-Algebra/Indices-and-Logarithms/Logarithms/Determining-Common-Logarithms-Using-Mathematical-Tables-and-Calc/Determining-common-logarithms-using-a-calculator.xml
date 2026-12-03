@@ -4,84 +4,51 @@
     <name>
       <text>Determining common logarithms using a calculator</text>
     </name>
-    <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p> During a mathematics lesson, a Grade 10 learner uses a calculator to find the common logarithm of the number
-\({@num@}\). Find <strong>\(\log_{10}({@num@})\)</strong>.</p>
-
-<p><em>Enter your answer as a single whole number.</em></p>
+    <questiontext format="html">
+      <text><![CDATA[<p>Use the <code>log</code> key on your calculator to find \(\log_{10} {@float(x)@}\). Give your answer correct to 4 decimal places.</p>
 <p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
     </questiontext>
-    <generalfeedback format="moodle_auto_format">
-      <text><![CDATA[<h3>Worked Solution</h3>
-
-<p>
-The common logarithm is a logarithm to base 10.
-</p>
-
-<p>
-\[
-\log_{10}({@num@}) = {@correct_ans@}
-\]
-</p>
-
-<p>
-This means that:
-</p>
-
-<p>
-\[
-10^{{@correct_ans@}} = {@num@}
-\]
-</p>
-
-<p>
-The value can be obtained using a calculator or logarithm tables.
-</p>]]></text>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Enter <code>log {@float(x)@} =</code>. The calculator gives \({@lx@}\ldots\), so \(\log_{10} {@float(x)@} \approx {@decimalplaces(lx,4)@}\).</p>
+<p>Check: \({@float(x)@} = {@float(m)@} \times 10^{@k@}\), so the whole-number part of the logarithm is {@floor(lx)@}.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025073100</text>
+      <text>2026062900</text>
     </stackversion>
     <questionvariables>
-      <text>/* Select a power of 10 */
-num: rand([10,100,1000]);
-
-/* Evaluate the common logarithm numerically */
-correct_ans: ev(log10(num));
-</text>
+      <text>m: rand_with_step(1001, 9999, 1)/1000;
+k: rand_with_step(-2, 3, 1);
+x: m*10^k;
+lx: float(log(x)/log(10));</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text>{@correct_ans@}</text>
+      <text><![CDATA[<p>{@float(x)@}</p>]]></text>
     </questionnote>
     <questiondescription format="html">
-      <text><![CDATA[<p id="author">Michael Onyimbo</p>
-<p id="concept">Grade 10 Numbers and Algebra – Common Logarithms</p>
-<p id="reviewer"></p>
-<p id="reviewer"></p>
-
-<p id="description"> The question requires the learner to determine the common logarithm of a given number using a calculator, reinforcing the concept of logarithms to base 10.</p>]]></text>
+      <text/>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+      <text><![CDATA[<p><i class="fa fa-check"></i> Correct answer, well done.</p>]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+      <text><![CDATA[<p><i class="fa fa-adjust"></i> Your answer is partially correct.</p>]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+      <text><![CDATA[<p><i class="fa fa-times"></i> Incorrect answer.</p>]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
-    <multiplicationsign>none</multiplicationsign>
+    <multiplicationsign>dot</multiplicationsign>
     <sqrtsign>1</sqrtsign>
     <complexno>i</complexno>
     <inversetrig>cos-1</inversetrig>
@@ -91,21 +58,21 @@ correct_ans: ev(log10(num));
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
-      <type>numerical</type>
-      <tans>correct_ans</tans>
-      <boxsize>15</boxsize>
+      <type>algebraic</type>
+      <tans>float(decimalplaces(lx,4))</tans>
+      <boxsize>10</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
-      <syntaxhint/>
+      <syntaxhint></syntaxhint>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords>log,lg</forbidwords>
-      <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
-      <options/>
+      <showvalidation>1</showvalidation>
+      <options></options>
     </input>
     <prt>
       <name>prt1</name>
@@ -117,17 +84,17 @@ correct_ans: ev(log10(num));
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for the correct answer</description>
-        <answertest>AlgEquiv</answertest>
+        <description></description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>correct_ans</tans>
-        <testoptions>0</testoptions>
+        <tans>lx</tans>
+        <testoptions>0.00011</testoptions>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-1-T</trueanswernote>
+        <trueanswernote>prt1-0-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
@@ -135,36 +102,74 @@ correct_ans: ev(log10(num));
         <falsescore>0</falsescore>
         <falsepenalty/>
         <falsenextnode>1</falsenextnode>
-        <falseanswernote>prt1-1-F</falseanswernote>
+        <falseanswernote>prt1-0-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
       <node>
         <name>1</name>
-        <description>mistake1</description>
-        <answertest>AlgEquiv</answertest>
+        <description></description>
+        <answertest>NumAbsolute</answertest>
         <sans>ans1</sans>
-        <tans>num</tans>
-        <testoptions>0</testoptions>
+        <tans>float(log(x))</tans>
+        <testoptions>0.0011</testoptions>
         <quiet>0</quiet>
-        <truescoremode>=</truescoremode>
+        <truescoremode>+</truescoremode>
         <truescore>0</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-2-T</trueanswernote>
+        <trueanswernote>prt1-1-T</trueanswernote>
         <truefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>You used the <code>ln</code> key (natural logarithm). Use the <code>log</code> key for base 10.</p>]]></text>
         </truefeedback>
-        <falsescoremode>-</falsescoremode>
+        <falsescoremode>+</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt1-2-F</falseanswernote>
+        <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
     </prt>
+    <deployedseed>1563325362</deployedseed>
+    <deployedseed>1087315892</deployedseed>
+    <deployedseed>1034986364</deployedseed>
+    <deployedseed>376384246</deployedseed>
+    <deployedseed>509305007</deployedseed>
+    <deployedseed>606103340</deployedseed>
+    <deployedseed>87115716</deployedseed>
+    <deployedseed>1873842684</deployedseed>
+    <deployedseed>2103577538</deployedseed>
+    <deployedseed>1218228908</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>float(decimalplaces(lx,4))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1</expectedscore>
+        <expectedpenalty>0</expectedpenalty>
+        <expectedanswernote>prt1-0-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>float(log(x))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0</expectedscore>
+        <expectedpenalty>0.1</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>
