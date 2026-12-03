@@ -13,7 +13,7 @@ const SLIDER_STEP = 0.1;
 // ---------- 3. SLIDERS ----------
 const sr1 = board.create('slider', [[-10, 15], [-2, 15], [1, 5, 15]], { name: 'r₁', withLabel: false, snapWidth: SLIDER_STEP });
 const sr2 = board.create('slider', [[2, 15], [10, 15], [1, 5, 15]], { name: 'r₂', withLabel: false, snapWidth: SLIDER_STEP });
-const sd = board.create('slider', [[-4, 13], [4, 13], [1, 15, 20]], { name: 'd', withLabel: false, snapWidth: SLIDER_STEP });
+const sd = board.create('slider', [[-4, 13], [4, 13], [1, 7, 20]], { name: 'd', withLabel: false, snapWidth: SLIDER_STEP });
 
 // ---------- 4. SLIDER LABELS ----------
 board.create('text', [-10, 16, 'Radius 1 (r₁)'], { fontWeight: 'bold' });
@@ -71,8 +71,11 @@ board.create('text', [11, -9, function () {
         return "<div style='background:#fff;padding:10px;border:2px solid red;border-radius:6px;'>No shared region</div>";
     }
 
-    const radTheta = angleTheta.Value();
-    const radAlpha = angleAlpha.Value();
+    // Central angles of the common chord PQ, from the cosine rule.
+    // (Computed directly so they stay correct when a centre lies inside the other circle,
+    //  where the angle can be reflex.)
+    const radTheta = 2 * Math.acos((d * d + r1 * r1 - r2 * r2) / (2 * d * r1));
+    const radAlpha = 2 * Math.acos((d * d + r2 * r2 - r1 * r1) / (2 * d * r2));
 
     const areaSeg1 = 0.5 * r1 * r1 * (radTheta - Math.sin(radTheta));
     const areaSeg2 = 0.5 * r2 * r2 * (radAlpha - Math.sin(radAlpha));

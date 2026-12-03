@@ -125,11 +125,14 @@ return "<div style='background:white;padding:10px;border:1px solid #333;border-r
 
 // ANIMATION LOOP
 
-function animate(){
+let lastStamp = null;
+function animate(stamp){
 
-if(!running) return;
+if(!running){ lastStamp = null; return; }
 
-time += 0.03;
+// advance the clock by the real time elapsed, so the displayed time is in true seconds
+if(stamp !== undefined && lastStamp !== null){ time += Math.min((stamp - lastStamp)/1000, 0.1); }
+lastStamp = (stamp !== undefined) ? stamp : null;
 
 // stop if car exits screen
 if(getPos() > 100){
